@@ -91,6 +91,104 @@
     });
   });
 
+  /* ---------- live SHA-256 demos (blockchain chapter) ----------
+     <div class="hashbox" data-text="initial text"></div>
+     <div class="bc-demo" data-blocks="data 1|data 2|data 3" data-difficulty="3"></div> */
+  var sha256 = function (str) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+    });
+  };
+  var esc = function (s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;"); };
+  var hasCrypto = !!(window.crypto && crypto.subtle && window.TextEncoder);
+
+  document.querySelectorAll(".hashbox").forEach(function (hb) {
+    hb.innerHTML =
+      '<label>Input</label><input type="text" spellcheck="false" value="' + esc(hb.getAttribute("data-text") || "") + '">' +
+      '<label>SHA-256 hash</label><div class="hash-out"></div>';
+    var input = hb.querySelector("input"), out = hb.querySelector(".hash-out");
+    var update = function () {
+      if (!hasCrypto) { out.textContent = "(open the slides over https to run this demo)"; return; }
+      var v = input.value;
+      sha256(v).then(function (h) { if (input.value === v) out.textContent = h; });
+    };
+    input.addEventListener("input", update);
+    update();
+  });
+
+  document.querySelectorAll(".bc-demo").forEach(function (demo) {
+    var data = (demo.getAttribute("data-blocks") || "").split("|");
+    var zeros = new Array((parseInt(demo.getAttribute("data-difficulty"), 10) || 3) + 1).join("0");
+    var short = function (h) { return h.slice(0, 16) + "…"; };
+    var html = "";
+    data.forEach(function (d, i) {
+      if (i) html += '<div class="bc-link"></div>';
+      html += '<div class="bc-block">' +
+        '<div class="bc-head"><b>Block ' + (i + 1) + '</b><span class="bc-status"></span></div>' +
+        '<label>Data</label><textarea rows="2" spellcheck="false">' + esc(d) + "</textarea>" +
+        '<label>Previous hash</label><div class="bc-prev"></div>' +
+        '<label>Nonce</label><div class="bc-nonce">0</div>' +
+        '<label>This block\'s hash</label><div class="bc-hash"></div>' +
+        '<button type="button" class="bc-mine">Mine</button></div>';
+    });
+    demo.innerHTML = html;
+    var blocks = Array.prototype.slice.call(demo.querySelectorAll(".bc-block"));
+    var st = blocks.map(function () { return { nonce: 0, hash: "" }; });
+
+    // recompute every hash from block i onward (prev hash flows down the chain)
+    var refresh = function (from) {
+      var p = Promise.resolve();
+      blocks.forEach(function (b, i) {
+        if (i < from) return;
+        p = p.then(function () {
+          var prev = i ? st[i - 1].hash : new Array(65).join("0");
+          return sha256(i + "|" + prev + "|" + b.querySelector("textarea").value + "|" + st[i].nonce).then(function (h) {
+            st[i].hash = h;
+            b.querySelector(".bc-prev").textContent = short(prev);
+            b.querySelector(".bc-nonce").textContent = st[i].nonce.toLocaleString("en-US");
+            b.querySelector(".bc-hash").textContent = short(h);
+            var ok = h.indexOf(zeros) === 0;
+            b.classList.toggle("bad", !ok);
+            b.querySelector(".bc-status").textContent = ok ? "✓ valid" : "✗ invalid";
+          });
+        });
+      });
+      return p;
+    };
+    // proof-of-work: try nonces until the hash starts with the required zeros
+    var mine = function (i) {
+      var b = blocks[i], btn = b.querySelector(".bc-mine");
+      var prev = i ? st[i - 1].hash : new Array(65).join("0");
+      var text = i + "|" + prev + "|" + b.querySelector("textarea").value + "|";
+      var n = 0, tries = 0;
+      btn.disabled = true; btn.textContent = "Mining…";
+      var step = function () {
+        return sha256(text + n).then(function (h) {
+          tries++;
+          if (h.indexOf(zeros) === 0) {
+            st[i].nonce = n;
+            btn.disabled = false; btn.textContent = "Mined in " + tries.toLocaleString("en-US") + " tries";
+            return refresh(i);
+          }
+          n++;
+          return step();
+        });
+      };
+      return step();
+    };
+    if (!hasCrypto) { demo.insertAdjacentHTML("afterbegin", '<p class="small muted">(open the slides over https to run this demo)</p>'); return; }
+    blocks.forEach(function (b, i) {
+      b.querySelector("textarea").addEventListener("input", function () {
+        b.querySelector(".bc-mine").textContent = "Mine";
+        refresh(i);
+      });
+      b.querySelector(".bc-mine").addEventListener("click", function (e) { e.stopPropagation(); mine(i); });
+    });
+    // start with a valid, mined chain
+    blocks.reduce(function (p, b, i) { return p.then(function () { return mine(i); }); }, Promise.resolve())
+      .then(function () { blocks.forEach(function (b) { b.querySelector(".bc-mine").textContent = "Mine"; }); });
+  });
+
   /* ---------- fragments ---------- */
   function steps(s) {
     if (s._steps) return s._steps;
@@ -202,6 +300,7 @@
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target.tagName;
     if (t === "INPUT" || t === "TEXTAREA") return;
+    if (t === "BUTTON" && e.target.closest(".bc-demo") && (e.key === " " || e.key === "Enter")) return;
     switch (e.key) {
       case "ArrowRight": case "ArrowDown": case "PageDown": case " ": case "Enter": next(); break;
       case "ArrowLeft": case "ArrowUp": case "PageUp": case "Backspace": prev(); break;
