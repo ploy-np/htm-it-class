@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 4 · Databases · IT for Hotel Management</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="deck"
+      data-author="Asst Prof Dr Ploy N. Pratanwanich"
+      data-footer="912 312 · IT for Hotel Management · Ch 4"
+      data-pdf="pdf/ch04-databases.pdf"
+      data-home="index.html">
+<div class="stage">
+
+<!-- ===================================================== OPENING -->
+<section class="slide title-slide">
+  <div class="logos"><img src="assets/img/chula-emblem.png" alt="Chulalongkorn University"><span class="sep"></span><img src="assets/img/suic-logo.png" alt="Silpakorn University International College"></div>
+  <div class="title-block">
+    <div class="kicker">912 312 IT for Hotel Management · Chapter 4</div>
+    <h1>Databases</h1>
+    <div class="subtitle">Where guest data lives, and how hotels organise and use it</div>
+    <div class="rule"></div>
+    <div class="author">Asst Prof Dr Ploy N. Pratanwanich</div>
+    <div class="institute">Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</div>
+  </div>
+  <aside class="notes">Welcome. 60-minute session in 4 parts. Chapter 3 ended with "a hotel holds its guests' data". Today: where that data actually lives. (1) What is a database, and why not just a spreadsheet? (2) Relational databases: tables and keys. (3) NoSQL: when tables don't fit. (4) Databases at work: what they do for a hotel, who works with them, and big data. One running example throughout: the fictional Siam Breeze Hotel and its guest Yuki. Multiple-choice polls throughout; no pair work.</aside>
+</section>
+
+<section class="slide">
+  <h2>Which phone number is Yuki's?</h2>
+  <div class="content">
+    <p class="small muted" style="margin:0 0 14px">Siam Breeze Hotel keeps its guests in <b>three separate Excel files</b>, one per department.</p>
+    <div class="cols c3 stretch" style="gap:20px">
+      <table class="dt">
+        <caption><i data-icon="hotel"></i> FrontOffice.xlsx</caption>
+        <tr><th>Guest</th><th>Phone</th></tr>
+        <tr><td>Yuki Tanaka</td><td>+81 90 1234 5678</td></tr>
+        <tr><td>Somchai Jaidee</td><td>081 234 5678</td></tr>
+      </table>
+      <table class="dt">
+        <caption><i data-icon="utensils"></i> Restaurant.xlsx</caption>
+        <tr><th>Name</th><th>Tel.</th></tr>
+        <tr><td>Tanaka Yuki</td><td>+81 90 8765 4321</td></tr>
+        <tr><td>Somchai J.</td><td>0812345678</td></tr>
+      </table>
+      <table class="dt">
+        <caption><i data-icon="heart"></i> Spa.xlsx</caption>
+        <tr><th>Customer</th><th>Mobile</th></tr>
+        <tr><td>Y. Tanaka</td><td>+81 90 8765 4321</td></tr>
+        <tr><td>Somchai</td><td>–</td></tr>
+      </table>
+    </div>
+    <div class="think mt-lg">
+      <div class="label"><i data-icon="chat"></i> THINK · 1 MIN</div>
+      <p>Yuki calls to change her phone number. Which file do you update, and which number is right <i>today</i>?</p>
+      <p class="hint fragment">Honest answer: nobody knows. Same guest, three spellings, two numbers. This is the problem a database solves.</p>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Let students look at the three files for 30 seconds. Ask: "Is Tanaka Yuki the same person as Y. Tanaka?" (Probably, but a computer can't be sure.) "Which phone number is current?" Nobody can tell. Then ask: "Who has worked somewhere that kept customer lists in Excel or LINE groups?" Point out three problems we'll fix today: duplicates, inconsistent spelling, and no single source of truth. We'll come back to Yuki in Part 2 and Part 3.</aside>
+</section>
+
+<section class="slide">
+  <h2>By the end of today you can…</h2>
+  <div class="content">
+    <ol class="steps">
+      <li class="fragment"><span>explain what a <b>database</b> and a <b>DBMS</b> are, and when a spreadsheet is no longer enough</span></li>
+      <li class="fragment"><span>read a <b>relational</b> table: rows, columns, primary keys and foreign keys</span></li>
+      <li class="fragment"><span>pick the right <b>NoSQL</b> type for a job: key-value, document, column or graph</span></li>
+      <li class="fragment"><span>describe what databases do for a hotel, <b>who</b> works with them, and where <b>big data</b> lives</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~1 min. No programming needed. The aim is to understand the systems you will use every day at work (PMS, POS, CRM) and talk confidently with the IT team.</aside>
+</section>
+
+<!-- ===================================================== PART 1 -->
+<section class="slide divider" data-title="What is a database?">
+  <p class="tagline">From a pile of spreadsheets to one organised source of truth.</p>
+  <aside class="notes">Part 1 · ~12 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Database vs DBMS</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="database"></i></div>
+        <h3>Database</h3>
+        <p>An <b>organised collection of data</b>, stored so that a computer program can find it again later.</p>
+        <p class="small" style="margin-top:10px"><i>Like the shelves of a library.</i></p>
+      </div>
+      <div class="card hero fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="gear"></i></div>
+        <h3>DBMS <span class="small muted">(Database Management System)</span></h3>
+        <p>The <b>software between people and the database</b>. It stores, finds, protects and shares the data.</p>
+        <p class="small" style="margin-top:10px"><i>Like the librarian.</i></p>
+      </div>
+    </div>
+    <div class="fragment mt-lg" data-step="3">
+      <p class="small muted" style="margin:0 0 10px">A DBMS lets you do four things, known as <b>CRUD</b>:</p>
+      <div class="cols c4" style="gap:14px">
+        <div class="node green"><span><b>C</b>reate</span><small>a new booking</small></div>
+        <div class="node blue"><span><b>R</b>ead</span><small>look up a guest</small></div>
+        <div class="node yellow"><span><b>U</b>pdate</span><small>change Yuki's phone</small></div>
+        <div class="node red"><span><b>D</b>elete</span><small>remove a cancelled hold</small></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. The database is the data; the DBMS is the program that manages it. Nobody opens a database file directly: every app (booking website, front-desk system) asks the DBMS. Examples of DBMS products: MySQL, PostgreSQL, Oracle, Microsoft SQL Server, MongoDB; we'll see them later. CRUD covers almost everything any hotel system does with data. Ask: "When a guest checks out, which CRUD actions happen?" (Read the bill, Update the room to 'dirty', Create a payment record.)</aside>
+</section>
+
+<section class="slide">
+  <h2>Three tiers: what happens when a guest books</h2>
+  <div class="content">
+    <div class="flow stretch" style="gap:16px">
+      <div class="card blue fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="smartphone"></i></div>
+        <h3>1 · Presentation</h3>
+        <p>What people <b>see and click</b>: the booking website, the front-desk screen, the mobile app.</p>
+      </div>
+      <div class="arrow fragment" data-step="2"></div>
+      <div class="card yellow fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="gear"></i></div>
+        <h3>2 · Application</h3>
+        <p>The <b>business rules</b>: Is room 205 free on 12 Jan? What's the price? Send a confirmation email.</p>
+      </div>
+      <div class="arrow fragment" data-step="3"></div>
+      <div class="card hero fragment" data-step="3">
+        <div class="icon-lg"><i data-icon="database"></i></div>
+        <h3>3 · Data</h3>
+        <p>The <b>DBMS + database</b>: safely saves the booking and shares it with every other system.</p>
+      </div>
+    </div>
+    <div class="block mt-lg fragment" data-step="4">
+      <div class="block-title">Why split it into tiers?</div>
+      <div class="block-body">Each tier can change on its own: redesign the website without touching the guest data, or add a mobile app that uses the <b>same</b> database.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Walk through Yuki booking room 205: she clicks "Book" on the website (presentation), the application checks availability and calculates the price, the DBMS writes the booking. When the front desk opens their screen the next day, the booking is already there, because both screens talk to the same database. This is called three-tier architecture.</aside>
+</section>
+
+<section class="slide">
+  <h2>Spreadsheet vs database</h2>
+  <div class="content">
+    <table class="dt full compare">
+      <tr><th style="width:22%"></th><th style="width:39%"><i data-icon="table"></i> Spreadsheet</th><th><i data-icon="database"></i> Database</th></tr>
+      <tr class="fragment"><td class="rowhead">Size</td><td>Row limits; slows down with large files</td><td class="good">Millions to billions of records, still fast</td></tr>
+      <tr class="fragment"><td class="rowhead">Data types</td><td>Mostly numbers and text</td><td class="good">Also images, documents, dates, locations…</td></tr>
+      <tr class="fragment"><td class="rowhead">Updating</td><td>Same data copied in many sheets; update each one</td><td class="good">Stored <b>once</b>, linked everywhere</td></tr>
+      <tr class="fragment"><td class="rowhead">Accuracy</td><td>Anyone can type anything in any cell</td><td class="good">Rules check data on entry (type, format, length)</td></tr>
+      <tr class="fragment"><td class="rowhead">Many users</td><td>Conflicts and "final_v3.xlsx"</td><td class="good">Many staff read and write at the same time</td></tr>
+      <tr class="fragment"><td class="rowhead">Security</td><td>Whoever has the file sees everything</td><td class="good">Access by role: housekeeping ≠ finance</td></tr>
+    </table>
+    <p class="small muted center mt fragment">Spreadsheets are great for <b>one person analysing</b> data. Databases are for <b>a whole business running</b> on it.</p>
+  </div>
+  <aside class="notes">~3 min. One row per click. Connect each row back to the Yuki hook: copied data (Updating), "Tanaka Yuki" vs "Y. Tanaka" (Accuracy), three departments each with their own file (Many users). Spreadsheets are not bad: managers still export data from a database into Excel to make charts. The problem is using a spreadsheet as the system the business runs on.</aside>
+</section>
+
+<section class="slide">
+  <h2>Case: when the spreadsheet ran out of rows</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="num pink" style="font-size:38px">15,841</div><p class="lead" style="margin:0">COVID-19 cases missing from the official count</p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>England, Oct 2020:</b> labs sent test results as files that were loaded into Excel, using the old <b>.xls</b> format.</span></li>
+        <li class="fragment"><span>An .xls sheet holds only <b>65,536 rows</b>. Extra results were silently cut off. No error message.</span></li>
+        <li class="fragment"><span>About <b>16,000 positive cases</b> (25 Sep – 2 Oct) were left out, so their close contacts were <b>not traced in time</b>.</span></li>
+      </ul>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">Lesson</div>
+      <div class="block-body">A spreadsheet fails <b>quietly</b>. When data is big, shared and important, it belongs in a database.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Source: Public Health England / UK Health Secretary statement to Parliament and BBC reporting, 5 Oct 2020. Each test result took several rows, so the file filled up after about 1,400 cases per template. Today's .xlsx format allows about 1 million rows (1,048,576), but the lesson stands: a database would have rejected or stored every record. Hotel version: a group of 20 hotels merging all booking histories into one Excel file.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 1</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Which statement about a <span class="em">DBMS</span> is correct?</div>
+      <ol class="options" style="max-width:900px">
+        <li><b>A</b>It is the data itself, e.g. the list of guests</li>
+        <li class="correct fragment"><b>B</b>It is software that lets people create, read, update and delete data in a database</li>
+        <li><b>C</b>It is a bigger version of Excel</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 1</div>
+      <div class="block-body">A <b>database</b> is organised data; the <b>DBMS</b> is the software that manages it (CRUD). Apps → rules → data. Spreadsheets don't scale to a whole business.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. A is the database, not the DBMS. C: a DBMS is a different kind of software, built for many users, large data and rules.</aside>
+</section>
+
+<!-- ===================================================== PART 2 -->
+<section class="slide divider" data-title="Relational databases">
+  <p class="tagline">Tables that talk to each other.</p>
+  <aside class="notes">Part 2 · ~15 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>From a timetable to a table</h2>
+  <div class="content">
+    <p class="small muted" style="margin:0 0 14px">The hotel's events schedule is already a table. A relational database stores <b>everything</b> this way.</p>
+    <div class="cols wide-left">
+      <table class="dt full">
+        <tr><th>Day</th><th>Hour</th><th>Event type</th><th>Guests</th><th>Staff needed</th></tr>
+        <tr class="hit"><td>Mon</td><td>AM</td><td>Birthday</td><td>50</td><td>Yes</td></tr>
+        <tr><td>Tue</td><td>AM</td><td>Birthday</td><td>30</td><td>Yes</td></tr>
+        <tr><td>Mon</td><td>PM</td><td>Concert</td><td>100</td><td>No</td></tr>
+      </table>
+      <ul class="clean">
+        <li class="fragment"><span><b>Column</b> (field): one <b>kind</b> of data, e.g. "Guests" is always a number</span></li>
+        <li class="fragment"><span><b>Row</b> (record): one <b>thing</b>, here one event <span class="pill green">highlighted</span></span></li>
+        <li class="fragment"><span><b>Cell</b>: one <b>value</b>, e.g. 50</span></li>
+      </ul>
+    </div>
+    <div class="block mt-lg fragment">
+      <div class="block-title">Relational database</div>
+      <div class="block-body">Data organised as a set of <b>tables</b> (rows and columns), with <b>pre-defined relationships</b> between them.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Students already know tables from Excel. The difference: in a database, each column has a fixed data type (Guests must be a number, Day must be a valid day), and tables are linked to each other. That link is the "relational" part, on the next slide.</aside>
+</section>
+
+<section class="slide">
+  <h2>Keys link the tables</h2>
+  <div class="content">
+    <div class="cols stretch" style="gap:28px;align-items:start">
+      <table class="dt fragment" data-step="1">
+        <caption><i data-icon="users"></i> Guests</caption>
+        <tr><th class="pk">guest_id</th><th>name</th><th>country</th><th>phone</th></tr>
+        <tr><td class="pk">G001</td><td>Somchai Jaidee</td><td>Thailand</td><td>081 234 5678</td></tr>
+        <tr><td class="pk">G002</td><td>Yuki Tanaka</td><td>Japan</td><td>+81 90 1234 5678</td></tr>
+        <tr><td class="pk">G003</td><td>Emma Brown</td><td>UK</td><td>+44 7700 900123</td></tr>
+      </table>
+      <table class="dt fragment" data-step="1">
+        <caption><i data-icon="bed"></i> Rooms</caption>
+        <tr><th class="pk">room_no</th><th>type</th><th>price (฿)</th></tr>
+        <tr><td class="pk">101</td><td>Deluxe</td><td>3,200</td></tr>
+        <tr><td class="pk">205</td><td>Suite</td><td>6,500</td></tr>
+        <tr><td class="pk">310</td><td>Deluxe</td><td>3,200</td></tr>
+      </table>
+    </div>
+    <div class="cols wide-left mt" style="align-items:start">
+      <table class="dt fragment" data-step="2">
+        <caption><i data-icon="calendar"></i> Bookings</caption>
+        <tr><th class="pk">booking_id</th><th class="fk">guest_id</th><th class="fk">room_no</th><th>check_in</th><th>nights</th></tr>
+        <tr><td class="pk">B501</td><td class="fk">G002</td><td class="fk">205</td><td>12 Jan</td><td>3</td></tr>
+        <tr><td class="pk">B502</td><td class="fk">G001</td><td class="fk">101</td><td>14 Jan</td><td>1</td></tr>
+        <tr><td class="pk">B503</td><td class="fk">G002</td><td class="fk">310</td><td>20 Mar</td><td>2</td></tr>
+      </table>
+      <div>
+        <p class="small fragment" data-step="1" style="margin:0"><span class="pill pink">Primary key</span> a <b>unique ID</b> for each row. No two guests share G002.</p>
+        <p class="small fragment" data-step="2" style="margin:10px 0 0"><span class="pill blue">Foreign key</span> points to a primary key in <b>another table</b>.</p>
+        <p class="small fragment" data-step="3" style="margin:10px 0 0"><b>Yuki's phone is stored once.</b> Change it in Guests and both her bookings see the new number.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~4 min. Step 1: Guests and Rooms, each with a primary key (pink). Step 2: Bookings refers to them with foreign keys (blue): B501 means "guest G002 in room 205". Step 3: back to the hook. Yuki appears once, with one phone number; every department reads the same row. Ask: "Who is staying in room 205 on 12 Jan?" Students follow B501 → G002 → Yuki Tanaka. That is exactly what a database does, millions of times a day. Splitting data into linked tables so nothing is repeated is called normalisation. Integrity rule: the DBMS refuses a booking for guest G999 if G999 doesn't exist.</aside>
+</section>
+
+<section class="slide">
+  <h2>Asking the database a question: SQL</h2>
+  <div class="content">
+    <div class="cols stretch" style="gap:36px">
+      <div>
+        <p class="small muted" style="margin:0 0 10px"><b>SQL</b> (Structured Query Language) is how apps talk to a relational database. It reads almost like English:</p>
+        <div class="code"><span class="k">SELECT</span> name, phone
+<span class="k">FROM</span>   Guests
+<span class="k">WHERE</span>  country = <span class="s">'Japan'</span>;</div>
+        <table class="dt full mt fragment">
+          <tr><th>name</th><th>phone</th></tr>
+          <tr class="hit"><td>Yuki Tanaka</td><td>+81 90 1234 5678</td></tr>
+        </table>
+      </div>
+      <div class="fragment">
+        <p class="small muted" style="margin:0 0 10px"><b>Don't know SQL?</b> Ask an AI chatbot (Chapter 2) in plain English:</p>
+        <div class="chat">
+          <div class="bubble user"><div class="who"><i data-icon="user"></i> YOU</div>Which guests from Japan check in during January? Show name and room.</div>
+          <div class="bubble ai"><div class="who"><i data-icon="sparkle"></i> AI</div><span style="font-family:var(--mono);font-size:16px">SELECT g.name, b.room_no<br>FROM Bookings b JOIN Guests g<br>&nbsp;&nbsp;ON b.guest_id = g.guest_id<br>WHERE g.country = 'Japan'<br>&nbsp;&nbsp;AND MONTH(b.check_in) = 1;</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Read the query aloud: "select name and phone from the Guests table where the country is Japan." Students don't need to write SQL in this course; the point is that every report they see at work (arrivals list, in-house guests, revenue by nationality) is a query like this behind the scenes. The AI example JOINs two tables using the keys from the previous slide. Remind them of Chapter 2's responsible-use rule: check the result before trusting it, and never paste real guest data into a public chatbot (PDPA, Chapter 3).</aside>
+</section>
+
+<section class="slide">
+  <h2>Relational databases: strengths and limits</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card green fragment">
+        <h3><i data-icon="check"></i> Strengths</h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>Simple model:</b> everything is a table</li>
+          <li><b>Easy to ask:</b> one standard language, SQL</li>
+          <li><b>Accurate:</b> each fact stored once, no duplicates</li>
+          <li><b>Integrity rules:</b> every booking must point to a real guest</li>
+          <li><b>Many users</b> at once, and <b>access control</b> by role</li>
+        </ul>
+      </div>
+      <div class="card red fragment">
+        <h3><i data-icon="alert"></i> Limits</h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>Rigid:</b> tables must be designed before data goes in</li>
+          <li><b>Hard to scale</b> across many servers</li>
+          <li>Awkward for <b>complex relationships</b> and messy data (photos, reviews)</li>
+          <li><b>Slower</b> as tables and data grow very large</li>
+          <li><b>Cost:</b> licences plus skilled staff to maintain it</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Strengths make relational databases the default for money and bookings, where accuracy matters most. The limits are why NoSQL exists (Part 3). On cost: open-source options (MySQL, PostgreSQL) are free to use, but skilled staff and servers are not.</aside>
+</section>
+
+<section class="slide">
+  <h2>Where relational databases shine</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="coin"></i></div>
+        <h3>OLTP <span class="small muted">· running the hotel today</span></h3>
+        <p><b>Online Transaction Processing:</b> many small, fast changes, all day. Bookings, check-ins, room moves, payments.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="chart"></i></div>
+        <h3>OLAP <span class="small muted">· understanding the hotel</span></h3>
+        <p><b>Online Analytical Processing:</b> big questions over years of data, usually in a <b>data warehouse</b>. "Occupancy by month and nationality since 2022?"</p>
+      </div>
+    </div>
+    <div class="fragment mt-lg">
+      <p class="small muted" style="margin:0 0 10px">Popular relational DBMS:</p>
+      <p style="margin:0;display:flex;gap:12px;flex-wrap:wrap"><span class="pill blue">Oracle Database</span><span class="pill blue">MySQL</span><span class="pill blue">Microsoft SQL Server</span><span class="pill blue">PostgreSQL</span></p>
+      <p class="small muted" style="margin:14px 0 0">Many hotel property management systems (PMS), such as Oracle's OPERA, run on a relational database.</p>
+    </div>
+  </div>
+  <aside class="notes">~2 min. OLTP = the front desk's world; OLAP = the revenue manager's world. We'll meet the data warehouse again in Part 4. Students will likely use a PMS like OPERA in internships; behind its screens is a relational database with hundreds of linked tables.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 2</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">In the <b>Bookings</b> table, <span class="em">guest_id</span> points to a row in the <b>Guests</b> table. In Bookings, guest_id is a…</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>Primary key</li>
+        <li class="correct fragment"><b>B</b>Foreign key</li>
+        <li><b>C</b>Duplicate that should be deleted</li>
+        <li><b>D</b>SQL query</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 2</div>
+      <div class="block-body">Relational = linked <b>tables</b>. Primary keys identify rows; foreign keys link tables; <b>SQL</b> asks questions. Best for accurate, structured data like bookings and payments.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. In Guests, guest_id is the primary key; in Bookings, the same column is a foreign key. It is not a duplicate: it's the link that avoids copying Yuki's name and phone into every booking.</aside>
+</section>
+
+<!-- ===================================================== PART 3 -->
+<section class="slide divider" data-title="NoSQL: when tables don't fit">
+  <p class="tagline">Flexible, huge or highly connected data needs a different shape.</p>
+  <aside class="notes">Part 3 · ~11 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Why NoSQL?</h2>
+  <div class="content">
+    <p class="small muted" style="margin:0"><b>NoSQL</b> ("not only SQL") databases don't use fixed tables. Each type stores data in the shape that suits it best.</p>
+    <div class="cols c3 stretch mt">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="layers"></i></div><h3>Flexible</h3><p>No need to design tables first. Records can have <b>different fields</b>.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="server"></i></div><h3>Scales out</h3><p>Need more power? <b>Add more cheap servers</b> instead of buying one giant one.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="globe"></i></div><h3>Always available</h3><p>Copies in data centres worldwide: <b>fast</b> for every user, and it keeps running if one fails.</p></div>
+    </div>
+    <div class="block alert mt fragment">
+      <div class="block-title">But…</div>
+      <div class="block-body">No single standard language, fewer data checks (duplicates can slip in), and less mature backup tools.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Scaling: relational databases usually "scale up" (a bigger, more expensive server). NoSQL "scales out" (more ordinary servers), which is how Booking.com-sized platforms handle millions of searches. The trade-off: fewer guarantees that data is consistent, so money and bookings usually stay in relational databases.</aside>
+</section>
+
+<section class="slide">
+  <h2>Four types of NoSQL database</h2>
+  <div class="content">
+    <div class="cols stretch" style="gap:18px 28px">
+      <div class="card fragment">
+        <h3><i data-icon="key" class="pink"></i> Key-value</h3>
+        <p>A <b>key</b> → a <b>value</b>, like a coat-check ticket. Extremely fast lookups.</p>
+        <p class="small" style="margin-top:8px;color:var(--text)"><b>Hotel:</b> a website visitor's session and shopping cart · <span class="pill">Redis</span> <span class="pill">DynamoDB</span></p>
+      </div>
+      <div class="card fragment">
+        <h3><i data-icon="doc" class="pink"></i> Document</h3>
+        <p>Each record is a flexible <b>document</b> (JSON) whose fields can differ.</p>
+        <p class="small" style="margin-top:8px;color:var(--text)"><b>Hotel:</b> guest profiles with different preferences · <span class="pill">MongoDB</span> <span class="pill">CouchDB</span></p>
+      </div>
+      <div class="card fragment">
+        <h3><i data-icon="table" class="pink"></i> Column</h3>
+        <p>Data stored by <b>column</b>, not row. Handles huge, non-stop writes and fast totals.</p>
+        <p class="small" style="margin-top:8px;color:var(--text)"><b>Hotel:</b> door-lock and Wi-Fi logs, page-view counters · <span class="pill">Cassandra</span> <span class="pill">HBase</span></p>
+      </div>
+      <div class="card fragment">
+        <h3><i data-icon="graph" class="pink"></i> Graph</h3>
+        <p><b>Nodes</b> (people, places) joined by <b>relationships</b>.</p>
+        <p class="small" style="margin-top:8px;color:var(--text)"><b>Hotel:</b> "guests like you also booked…", spotting fraud rings · <span class="pill">Neo4j</span></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~4 min. One card per click. Key-value: like a coat check, you give ticket 42 and get your coat, no searching. Document: next slide. Column: a smart hotel produces millions of door-lock, energy and Wi-Fi events per day; column stores write them fast and sum them quickly. Graph: "Yuki stayed at Hotel A, liked the spa; guests who share her pattern also booked Hotel B." Banks use graphs to spot many bookings sharing one stolen card. Students don't need to memorise product names; recognise them if they hear them.</aside>
+</section>
+
+<section class="slide">
+  <h2>Same guest, two shapes</h2>
+  <div class="content">
+    <div class="cols stretch" style="gap:36px;align-items:start">
+      <div>
+        <p class="small muted" style="margin:0 0 10px"><i data-icon="table" class="pink"></i> <b>Relational:</b> a fixed column for everything</p>
+        <table class="dt full">
+          <tr><th class="pk">guest_id</th><th>name</th><th>pillow</th><th>floor</th><th>allergy</th><th>pet</th></tr>
+          <tr><td class="pk">G001</td><td>Somchai</td><td class="muted">–</td><td class="muted">–</td><td class="muted">–</td><td class="muted">–</td></tr>
+          <tr><td class="pk">G002</td><td>Yuki</td><td>soft</td><td>high</td><td>peanuts</td><td class="muted">–</td></tr>
+          <tr><td class="pk">G003</td><td>Emma</td><td class="muted">–</td><td class="muted">–</td><td class="muted">–</td><td>dog</td></tr>
+        </table>
+        <p class="small muted" style="margin-top:10px">Lots of empty cells. A new preference means <b>redesigning the table</b>.</p>
+      </div>
+      <div class="fragment">
+        <p class="small muted" style="margin:0 0 10px"><i data-icon="doc" class="pink"></i> <b>Document:</b> each guest has only what applies</p>
+        <div class="code">{
+  <span class="s">"guest_id"</span>: <span class="s">"G002"</span>,
+  <span class="s">"name"</span>: <span class="s">"Yuki Tanaka"</span>,
+  <span class="k">"preferences"</span>: {
+     <span class="s">"pillow"</span>: <span class="s">"soft"</span>, <span class="s">"floor"</span>: <span class="s">"high"</span> },
+  <span class="k">"allergies"</span>: [ <span class="s">"peanuts"</span> ],
+  <span class="k">"stays"</span>: 4
+}</div>
+      </div>
+    </div>
+    <div class="block info mt fragment">
+      <div class="block-title">Remember Chapter 3</div>
+      <div class="block-body">Yuki's peanut allergy is <b>health data</b>, which is sensitive under the PDPA. Whatever the database type, it needs explicit consent and tight access control.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Guest preferences are a classic case for documents: every guest is different, and marketing keeps inventing new fields (pet, dietary need, favourite newspaper). JSON is the same format apps use to send data over the internet, which is why document databases are popular with app developers. Close the loop to Ch 3: the format doesn't change the law.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 3</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">The hotel website must remember <b>millions</b> of visitors' shopping carts and load each one <span class="em">instantly</span> by visitor ID. Best fit?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>Graph database</li>
+        <li class="correct fragment"><b>B</b>Key-value database</li>
+        <li><b>C</b>A shared Excel file</li>
+        <li><b>D</b>Column database</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 3</div>
+      <div class="block-body"><b>Relational</b> for structured, linked, must-be-accurate data. <b>NoSQL</b> for flexible, huge or highly connected data. Most hotels and booking platforms use <b>both</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. Key (visitor ID) → value (cart): a direct lookup, the key-value sweet spot. Graph is for relationships; column for huge logs and totals.</aside>
+</section>
+
+<!-- ===================================================== PART 4 -->
+<section class="slide divider" data-title="Databases at work">
+  <p class="tagline">What databases do for a hotel, who works with them, and where big data lives.</p>
+  <aside class="notes">Part 4 · ~12 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>What a database does for a hotel</h2>
+  <div class="content">
+    <div class="cols c3 stretch" style="gap:18px">
+      <div class="card fragment"><h3><i data-icon="chart" class="pink"></i> Analyse &amp; save</h3><p>Automatic reports across departments, e.g. food waste per outlet, instead of copying spreadsheets by hand.</p></div>
+      <div class="card fragment"><h3><i data-icon="bolt" class="pink"></i> Automate tasks</h3><p>Confirmation emails, night audit, housekeeping lists: staff move to work that needs people.</p></div>
+      <div class="card fragment"><h3><i data-icon="shield" class="pink"></i> Secure data</h3><p>Logins, roles and encryption protect guest data (Chapter 3).</p></div>
+      <div class="card fragment"><h3><i data-icon="user" class="pink"></i> One guest profile</h3><p>Front desk, restaurant and spa see the <b>same</b> Yuki, with errors caught on entry.</p></div>
+      <div class="card fragment"><h3><i data-icon="target" class="pink"></i> Better personalisation</h3><p>Precise preferences ("soft pillow, high floor") ready before the guest arrives.</p></div>
+      <div class="card fragment"><h3><i data-icon="users" class="pink"></i> Manage employees</h3><p>Shifts, skills, payroll and HR records in one place.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Name the hotel systems that sit on these databases: PMS (property management: rooms, bookings, check-in), POS (restaurant and spa sales), CRM (customer relationship management: loyalty and marketing), RMS (revenue management: pricing), HR. When they share guest data, the hotel gets a "single customer view": the solution to the three-spreadsheet hook.</aside>
+</section>
+
+<section class="slide">
+  <h2>Who works with the database?</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="key"></i></div><h3>Database administrator</h3><p>The <b>gatekeeper</b>: grants access, monitors use, backs up, keeps it fast and safe.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="code"></i></div><h3>Application programmer</h3><p><b>Builds the apps</b> that use the data, e.g. the booking engine or the PMS.</p></div>
+      <div class="card hero fragment"><div class="icon-lg"><i data-icon="computer"></i></div><h3>Application user</h3><p>Uses those apps <b>every day</b>: a front-desk agent checking guests in.</p></div>
+      <div class="card hero fragment"><div class="icon-lg"><i data-icon="chart"></i></div><h3>End user</h3><p><b>Queries and reports</b> for decisions: a revenue or marketing manager.</p></div>
+    </div>
+    <p class="lead center mt-lg fragment">As hotel managers, <span class="em">you</span> will be the last two.</p>
+  </div>
+  <aside class="notes">~2 min. Knowing these roles helps at work: a wrong rate in the PMS? Ask the application team. A new staff member needs access? The DBA (usually via IT). A report you need doesn't exist? As an end user you can describe it, or, with AI's help, write the query yourself.</aside>
+</section>
+
+<section class="slide">
+  <h2>Big data: the 4 Vs</h2>
+  <div class="content">
+    <p class="small muted" style="margin:0"><b>Big data</b>: data so large, fast and varied that traditional tools can't store or process it efficiently.</p>
+    <div class="cols c4 stretch mt">
+      <div class="card blue fragment"><h3>Volume</h3><p>Huge amounts: every booking, click, review and door-lock event</p></div>
+      <div class="card green fragment"><h3>Velocity</h3><p>Created and needed <b>fast</b>: room prices and availability change by the minute</p></div>
+      <div class="card yellow fragment"><h3>Variety</h3><p>Many forms: tables, review text, photos, CCTV video, sensor readings</p></div>
+      <div class="card pink fragment"><h3>Variability</h3><p>Inconsistent: demand spikes at Songkran, messy or contradictory data</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Some sources add Veracity (can we trust it?) and Value (is it useful?). Hotel example: a 300-room hotel's smart locks, Wi-Fi, website and POS can produce millions of records a month. Variety is where NoSQL and data lakes help. Booking platforms use big data to change prices in real time (dynamic pricing).</aside>
+</section>
+
+<section class="slide">
+  <h2>Where big data lives</h2>
+  <div class="content">
+    <div class="flow stretch" style="gap:14px">
+      <div class="card fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="database"></i></div>
+        <h3>Databases</h3>
+        <p>Run <b>today's</b> operations: PMS, POS, website (OLTP).</p>
+      </div>
+      <div class="arrow fragment" data-step="2"></div>
+      <div class="card blue fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="box"></i></div>
+        <h3>Data warehouse</h3>
+        <p><b>Cleaned, structured</b> data from many sources in one place, for reports and dashboards.</p>
+        <p class="small" style="margin-top:8px"><i>An organised supermarket.</i></p>
+      </div>
+      <div class="card green fragment" data-step="3">
+        <div class="icon-lg"><i data-icon="layers"></i></div>
+        <h3>Data lake</h3>
+        <p><b>Raw data of every kind</b> (tables, text, images, logs), stored as-is and cheaply, until needed.</p>
+        <p class="small" style="margin-top:8px"><i>A lake: everything flows in.</i></p>
+      </div>
+    </div>
+    <div class="block info mt-lg fragment" data-step="4">
+      <div class="block-title"><i data-icon="cloud"></i> Cloud database</div>
+      <div class="block-body">Any of these can run <b>on a cloud platform</b>: no servers to buy, pay as you go, managed by a provider. Both relational (MySQL, PostgreSQL) and NoSQL (MongoDB). <b>More in Chapter 5.</b></div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Warehouse vs lake: the warehouse is ready to answer business questions (structured, cleaned); the lake keeps everything raw, which is flexible and cheap, useful for AI and future questions. They complement each other; a lake doesn't replace a warehouse or the operational databases. Cloud database is the bridge to next chapter: most new hotel systems (cloud PMS) keep their database in the cloud.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 4</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">The revenue manager wants <b>5 years</b> of bookings from the PMS, POS and website, <span class="em">cleaned and combined</span> for monthly reports. Where should this data live?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>A data lake</li>
+        <li class="correct fragment"><b>B</b>A data warehouse</li>
+        <li><b>C</b>A key-value database</li>
+        <li><b>D</b>The front desk's Excel file</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 4</div>
+      <div class="block-body">Databases automate, secure and personalise hotel work. You'll be an <b>application user</b> and <b>end user</b>. Big data flows into <b>warehouses</b> (clean) and <b>lakes</b> (raw), increasingly in the <b>cloud</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. "Cleaned and combined for reports" is the definition of a warehouse. A lake would hold the raw data, but it isn't report-ready.</aside>
+</section>
+
+<!-- ===================================================== CLOSE -->
+<section class="slide">
+  <h2>Key takeaways</h2>
+  <div class="content">
+    <ol class="steps done">
+      <li class="fragment"><span>A <b>database</b> is organised data; a <b>DBMS</b> manages it (CRUD). One source of truth beats many spreadsheets.</span></li>
+      <li class="fragment"><span><b>Relational</b> databases are linked tables: primary and foreign keys, queried with <b>SQL</b>. Best for bookings and money.</span></li>
+      <li class="fragment"><span><b>NoSQL</b> fits flexible, huge or connected data: key-value, document, column, graph.</span></li>
+      <li class="fragment"><span>Databases power every hotel system. Big data goes to <b>warehouses</b> and <b>lakes</b>, often in the <b>cloud</b>.</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~2 min. Tick off each part. Final link to the hook: with one Guests table, Yuki has one name and one phone number, and every department sees it.</aside>
+</section>
+
+<section class="slide">
+  <h2>References</h2>
+  <div class="content">
+    <ul class="clean small">
+          <li>UK Government / BBC News: PHE Excel COVID-19 data error (Oct 2020)</li>
+          <li>AWS: What is a relational database?; Oracle: What is a relational database (RDBMS)?</li>
+          <li>Airtable: What is a database?; AppDynamics: What is a DBMS?</li>
+          <li>Tracsoft; EarthSoft: databases vs spreadsheets</li>
+          <li>Lucidchart: What is a database schema?; Watt (2019), <i>Database Design</i>, 2nd ed.</li>
+          <li>javaTpoint: Types of databases; Vishwakarma (2017): Types of NoSQL databases</li>
+          <li>Guru99: What is big data?; Confluent: databases, data lakes and data warehouses</li>
+          <li>IBM: What is a cloud database?</li>
+        </ul>
+  </div>
+  <aside class="notes">Sources for the cases and material in this chapter. No need to present: this slide is for students who want to read further.</aside>
+</section>
+
+<section class="slide">
+  <h2>Coming up · Chapter 5</h2>
+  <div class="content">
+    <div>
+        <div class="big">Cloud Technology</div>
+        <p class="lead muted">Why hotels are moving their systems, and their databases, into the cloud.</p>
+      </div>
+  </div>
+  <aside class="notes">~1 min. Next chapter: cloud technology, including cloud databases and cloud PMS. Remind students where to find the slides and PDF on the course website.</aside>
+</section>
+
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/slides.js"></script>
+</body>
+</html>

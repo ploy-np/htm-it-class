@@ -5,6 +5,10 @@ HTML slides that run in the browser. They are hosted with GitHub Pages and style
 ```
 index.html                       course homepage (chapter cards)
 ch01-digital-transformation.html Chapter 1 slides
+ch02-ai-transformation.html      Chapter 2 slides
+ch03-ethics-cybersecurity.html   Chapter 3 slides
+ch04-databases.html              Chapter 4 slides
+ch06-internet-of-things.html     Chapter 6 slides
 chapter-template.html            copy this to start a new chapter
 assets/css/theme.css             the ONE shared theme (colours, layouts, components)
 assets/js/slides.js              slide engine (navigation, steps, footer, dividers)

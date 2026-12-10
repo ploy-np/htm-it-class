@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 9 · Blockchain · IT for Hotel Management</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="deck"
+      data-author="Asst Prof Dr Ploy N. Pratanwanich"
+      data-footer="912 312 · IT for Hotel Management · Ch 9"
+      data-pdf="pdf/ch09-blockchain.pdf"
+      data-home="index.html">
+<div class="stage">
+
+<!-- ===================================================== OPENING -->
+<section class="slide title-slide">
+  <div class="logos"><img src="assets/img/chula-emblem.png" alt="Chulalongkorn University"><span class="sep"></span><img src="assets/img/suic-logo.png" alt="Silpakorn University International College"></div>
+  <div class="title-block">
+    <div class="kicker">912 312 IT for Hotel Management · Chapter 9</div>
+    <h1>Blockchain</h1>
+    <div class="subtitle">Trust without a middleman: how it works, crypto and tokens, and what it means for hotels</div>
+    <div class="rule"></div>
+    <div class="author">Asst Prof Dr Ploy N. Pratanwanich</div>
+    <div class="institute">Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</div>
+  </div>
+  <aside class="notes">Welcome. 60-minute session in 4 parts. (1) What is a blockchain? (2) How does it work: hashes, chains, consensus, keys. Two live demos. (3) Crypto, tokens and smart contracts. (4) Blockchain in hospitality, including Thailand's crypto rules for tourists, and when NOT to use a blockchain. Running example: the Siam Breeze Hotel from Chapter 4. No maths or coding needed. Multiple-choice polls throughout.</aside>
+</section>
+
+<section class="slide">
+  <h2>Who keeps the record?</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="flow">
+        <div class="node white"><i data-icon="user"></i>You</div><div class="arrow"></div>
+        <div class="node hero"><i data-icon="smartphone"></i>Bank app<small>500 THB</small></div><div class="arrow"></div>
+        <div class="node white"><i data-icon="user"></i>Friend</div>
+      </div>
+      <div class="think">
+        <div class="label"><i data-icon="chat"></i> THINK · 1 MIN</div>
+        <p>You send a friend 500 baht with your bank app. How do you <i>both</i> know it really happened, and who could change that record?</p>
+        <p class="hint fragment">The <b>bank</b> keeps the only official record, and we trust it. Today's question: could many people keep the record <b>together</b>, so no single company is needed, and nobody can secretly change it?</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Ask for a few answers. Students will say "the bank" or "the slip in my app". Push: the slip is just a picture; the real record is in the bank's database (Chapter 4). We trust the bank to keep it correct. A blockchain is a way to keep a shared record without needing one trusted middleman. Keep it light: this is the whole idea of the chapter.</aside>
+</section>
+
+<section class="slide">
+  <h2>By the end of today you can…</h2>
+  <div class="content">
+    <ol class="steps">
+      <li class="fragment"><span>explain what a <b>blockchain</b> is and how it differs from a normal database</span></li>
+      <li class="fragment"><span>describe how <b>hashes</b>, <b>blocks</b>, <b>consensus</b> and <b>keys</b> make the record hard to cheat</span></li>
+      <li class="fragment"><span>tell apart <b>cryptocurrency</b>, <b>tokens</b>, <b>NFTs</b> and <b>smart contracts</b></span></li>
+      <li class="fragment"><span>judge when blockchain makes sense for a <b>hotel</b>, and when a normal database is better</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~1 min. Not a trading class: we won't say whether to buy crypto. The goal is to understand the technology well enough to judge business proposals and talk to vendors.</aside>
+</section>
+
+<!-- ===================================================== PART 1 -->
+<section class="slide divider" data-title="What is a blockchain?">
+  <p class="tagline">A shared notebook that everyone holds, and nobody can secretly rewrite.</p>
+  <aside class="notes">Part 1 · ~11 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>A notebook written in pen, with a copy at every desk</h2>
+  <div class="content">
+    <div class="cols">
+      <ul class="clean">
+        <li class="fragment"><span>Siam Breeze has hotels in <b>Bangkok, Phuket and Chiang Mai</b>. Each front desk keeps a <b>copy</b> of the same loyalty-points notebook.</span></li>
+        <li class="fragment"><span>New lines are <b>added</b> at the end, in pen. Old lines are <b>never erased</b>.</span></li>
+        <li class="fragment"><span>Before a line is added, the desks <b>agree</b> it is correct. If one copy is different, the others spot it.</span></li>
+      </ul>
+      <div class="cols c3 fragment" style="gap:14px">
+        <div class="card blue center"><div class="icon-lg"><i data-icon="book"></i></div><h3>Bangkok</h3><p class="small">copy #1</p></div>
+        <div class="card blue center"><div class="icon-lg"><i data-icon="book"></i></div><h3>Phuket</h3><p class="small">copy #2</p></div>
+        <div class="card blue center"><div class="icon-lg"><i data-icon="book"></i></div><h3>Chiang Mai</h3><p class="small">copy #3</p></div>
+      </div>
+    </div>
+    <div class="block mt-lg fragment">
+      <div class="block-title">Definition</div>
+      <div class="block-body">A <b>blockchain</b> is a <b>shared record (ledger)</b>, copied across many computers. New records are grouped into <b>blocks</b> and <b>linked</b> in a chain, so past records cannot be changed without everyone noticing.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Three key words to take away: shared (many copies), append-only (add, never erase), agreed (the copies vote). "Ledger" is the accounting word for a record of transactions. Each computer holding a copy is called a node. Blocks and the chain come in Part 2.</aside>
+</section>
+
+<section class="slide">
+  <h2>Centralized vs distributed</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment" data-step="1">
+        <h3>Centralized <span class="small muted">· traditional (bank, PMS)</span></h3>
+        <div class="net"><svg viewBox="0 0 400 210" aria-hidden="true">
+          <g stroke="#5F6368" stroke-width="2.5">
+            <line x1="200" y1="105" x2="70" y2="40"/><line x1="200" y1="105" x2="330" y2="40"/>
+            <line x1="200" y1="105" x2="40" y2="140"/><line x1="200" y1="105" x2="360" y2="140"/>
+            <line x1="200" y1="105" x2="120" y2="190"/><line x1="200" y1="105" x2="280" y2="190"/>
+          </g>
+          <g fill="#E8EAED"><circle cx="70" cy="40" r="17"/><circle cx="330" cy="40" r="17"/><circle cx="40" cy="140" r="17"/>
+            <circle cx="360" cy="140" r="17"/><circle cx="120" cy="190" r="17"/><circle cx="280" cy="190" r="17"/></g>
+          <circle cx="200" cy="105" r="34" fill="#E0006C"/>
+          <text x="200" y="111" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">data</text>
+        </svg></div>
+        <p>One company stores the data. <b>Fast and simple</b>, but everyone must trust it, and it is a <b>single point of failure</b>.</p>
+      </div>
+      <div class="card hero fragment" data-step="2">
+        <h3>Distributed <span class="small muted">· peer-to-peer (blockchain)</span></h3>
+        <div class="net"><svg viewBox="0 0 400 210" aria-hidden="true">
+          <g stroke="#1A2B4C" stroke-width="1.6" opacity=".55">
+            <line x1="120" y1="30" x2="280" y2="30"/><line x1="120" y1="30" x2="50" y2="105"/><line x1="120" y1="30" x2="350" y2="105"/>
+            <line x1="120" y1="30" x2="120" y2="180"/><line x1="120" y1="30" x2="280" y2="180"/>
+            <line x1="280" y1="30" x2="50" y2="105"/><line x1="280" y1="30" x2="350" y2="105"/><line x1="280" y1="30" x2="120" y2="180"/>
+            <line x1="280" y1="30" x2="280" y2="180"/><line x1="50" y1="105" x2="350" y2="105"/><line x1="50" y1="105" x2="120" y2="180"/>
+            <line x1="50" y1="105" x2="280" y2="180"/><line x1="350" y1="105" x2="120" y2="180"/><line x1="350" y1="105" x2="280" y2="180"/>
+            <line x1="120" y1="180" x2="280" y2="180"/>
+          </g>
+          <g fill="#E0006C"><circle cx="120" cy="30" r="20"/><circle cx="280" cy="30" r="20"/><circle cx="50" cy="105" r="20"/>
+            <circle cx="350" cy="105" r="20"/><circle cx="120" cy="180" r="20"/><circle cx="280" cy="180" r="20"/></g>
+          <g fill="#fff" font-size="12" font-weight="700" text-anchor="middle">
+            <text x="120" y="34">data</text><text x="280" y="34">data</text><text x="50" y="109">data</text>
+            <text x="350" y="109">data</text><text x="120" y="184">data</text><text x="280" y="184">data</text></g>
+        </svg></div>
+        <p>Every node keeps a <b>full copy</b>. No middleman, no single owner, <b>hard to cheat or shut down</b>, but slower.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Left: like the bank, or the hotel's own PMS from Chapter 4. If the central server goes down or is hacked, everything stops. Right: every node stores the data; the network keeps working even if some nodes go offline. Trade-off: more copies = more trust and resilience, but more work to keep them in agreement, so it is slower and more expensive.</aside>
+</section>
+
+<section class="slide">
+  <h2>Blockchain vs the database from Chapter 4</h2>
+  <div class="content">
+    <table class="dt full compare">
+      <tr><th style="width:20%"></th><th style="width:40%"><i data-icon="database"></i> Normal database</th><th><i data-icon="chainlink"></i> Blockchain</th></tr>
+      <tr class="fragment"><td class="rowhead">Who controls it?</td><td>One organisation (the hotel, the bank)</td><td>Shared by many participants</td></tr>
+      <tr class="fragment"><td class="rowhead">Change old data?</td><td>Yes: full CRUD (create, read, <b>update, delete</b>)</td><td>Only <b>add</b> new records; history is permanent</td></tr>
+      <tr class="fragment"><td class="rowhead">Trust comes from…</td><td>Trusting the owner</td><td>Maths (hashes) + agreement of the network</td></tr>
+      <tr class="fragment"><td class="rowhead">Speed and cost</td><td class="good">Very fast, cheap</td><td>Slower, every node does the work</td></tr>
+      <tr class="fragment"><td class="rowhead">Best for</td><td>Running one business (bookings, PMS, POS)</td><td class="good">Many parties who don't fully trust each other</td></tr>
+    </table>
+  </div>
+  <aside class="notes">~2 min. Recall CRUD from Chapter 4: a normal DBMS lets you update and delete. A blockchain deliberately gives up update/delete to get a permanent, tamper-evident history. That is a feature for money and ownership, and a problem for personal data (we'll come back to PDPA in Part 4). Key message: blockchain is not a "better database"; it solves a different problem: trust between many parties.</aside>
+</section>
+
+<section class="slide">
+  <h2>Four types of blockchain</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card hero fragment">
+        <div class="icon-lg"><i data-icon="globe"></i></div>
+        <h3>Public</h3>
+        <p><b>Anyone</b> can join, read and add. Fully decentralized.</p>
+        <p class="small" style="margin-top:10px"><i>Bitcoin, Ethereum</i></p>
+      </div>
+      <div class="card blue fragment">
+        <div class="icon-lg"><i data-icon="lock"></i></div>
+        <h3>Private</h3>
+        <p><b>Invite only</b>, run by one organisation. Faster, but centralized.</p>
+        <p class="small" style="margin-top:10px"><i>Hyperledger Fabric</i></p>
+      </div>
+      <div class="card green fragment">
+        <div class="icon-lg"><i data-icon="users"></i></div>
+        <h3>Consortium</h3>
+        <p>A <b>group</b> of known organisations runs it together.</p>
+        <p class="small" style="margin-top:10px"><i>Banks, airlines or hotel partners</i></p>
+      </div>
+      <div class="card yellow fragment">
+        <div class="icon-lg"><i data-icon="layers"></i></div>
+        <h3>Hybrid</h3>
+        <p>A <b>private</b> chain that uses a <b>public</b> chain to prove its records.</p>
+        <p class="small" style="margin-top:10px"><i>Ripple / XRP</i></p>
+      </div>
+    </div>
+    <p class="small muted center mt-lg fragment"><b>Sidechain:</b> a separate chain running beside a main chain. Assets can move between them, which helps speed and scale (e.g. the Liquid Network for Bitcoin).</p>
+  </div>
+  <aside class="notes">~2 min. The key question for each type is "who is allowed in?" Public: anyone, open and decentralized; validators earn rewards. Private: one company decides who joins (e.g. Walmart's food-tracing system runs on Hyperledger Fabric, Part 4). Consortium: a club of companies, common in business. Hybrid: a mix. Sidechains are a technical detail; just know the word.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 1</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Which statement best describes a <span class="em">blockchain</span>?</div>
+      <ol class="options" style="max-width:960px">
+        <li><b>A</b>A central database owned and edited by one bank</li>
+        <li class="correct fragment"><b>B</b>A shared record copied across many computers, where new entries are added and old ones can't be secretly changed</li>
+        <li><b>C</b>Another name for Bitcoin</li>
+        <li><b>D</b>A cloud backup of a hotel's PMS</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 1</div>
+      <div class="block-body">A blockchain is a <b>shared, append-only ledger</b> with many copies and no single owner. Unlike a normal database, you can't update or delete history. Types: <b>public, private, consortium, hybrid</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. C is a common confusion: Bitcoin is one application that runs on a blockchain, not the blockchain idea itself. D: a backup is still controlled by one company.</aside>
+</section>
+
+<!-- ===================================================== PART 2 -->
+<section class="slide divider" data-title="How does it work?">
+  <p class="tagline">Fingerprints, links and votes: why cheating is so hard.</p>
+  <aside class="notes">Part 2 · ~18 min. Two live demos: have the slides open in a browser (not the PDF).</aside>
+</section>
+
+<section class="slide">
+  <h2>Inside a block</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <ul class="clean">
+        <li class="fragment" data-step="1"><span><b>Data:</b> a batch of transactions, e.g. points earned and spent.</span></li>
+        <li class="fragment" data-step="2"><span><b>Timestamp:</b> when the block was made.</span></li>
+        <li class="fragment" data-step="3"><span><b>Previous hash:</b> the fingerprint of the block before. <span class="em">This is the "chain".</span></span></li>
+        <li class="fragment" data-step="4"><span><b>Nonce + this block's hash:</b> its own fingerprint (more in a minute).</span></li>
+      </ul>
+      <div class="card hero">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <h3 style="margin:0"><i data-icon="cube" class="pink"></i> Block 2</h3>
+          <span class="pill yellow fragment" data-step="2">10:42 · today</span>
+        </div>
+        <p class="small fragment" data-step="3" style="margin-bottom:8px">Previous hash: <code>000a4f91c2…</code></p>
+        <table class="dt full fragment" data-step="1">
+          <tr><th>From</th><th>To</th><th>Points</th></tr>
+          <tr><td>Siam Breeze</td><td>Yuki</td><td>350</td></tr>
+          <tr><td>Ken</td><td>Siam Breeze</td><td>1,000</td></tr>
+          <tr><td>Siam Breeze</td><td>Mali</td><td>120</td></tr>
+        </table>
+        <p class="small fragment" data-step="4" style="margin-top:10px">Nonce: <code>4,187</code> &nbsp;·&nbsp; This hash: <code>0003be7d10…</code></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Build the block one part at a time. The data part is like one page of the notebook. The "previous hash" is the clever part: each block carries the fingerprint of the one before it, so the blocks are chained together. On Bitcoin, a new block is added about every 10 minutes.</aside>
+</section>
+
+<section class="slide">
+  <h2>A hash is a digital fingerprint</h2>
+  <div class="content">
+    <div class="flow" style="margin-bottom:30px">
+      <div class="node white" style="min-width:250px"><i data-icon="doc"></i>Any data<small>a word, a booking, a whole file</small></div><div class="arrow"></div>
+      <div class="node hero"><i data-icon="hash"></i>Hash function<small>SHA-256</small></div><div class="arrow"></div>
+      <div class="node white" style="min-width:250px"><i data-icon="fingerprint"></i>Fingerprint<small>64 characters, always</small></div>
+    </div>
+    <div class="cols c4 stretch">
+      <div class="card fragment"><h3>Same in, same out</h3><p>The same data always gives the <b>same</b> hash.</p></div>
+      <div class="card fragment"><h3>Tiny change, totally new</h3><p>Change one letter and the hash looks <b>completely different</b>.</p></div>
+      <div class="card fragment"><h3>One-way</h3><p>You <b>can't</b> work backwards from the hash to the data.</p></div>
+      <div class="card fragment"><h3>Fixed length</h3><p>A word or a whole book: the hash is <b>always</b> the same size.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Analogy: a fingerprint identifies a person but you can't rebuild the person from it. Hashes are also used for passwords (Chapter 3): websites store the hash of your password, not the password. SHA-256 is the hash used by Bitcoin.</aside>
+</section>
+
+<section class="slide">
+  <h2>Try it: change one letter</h2>
+  <div class="content">
+    <div class="hashbox" data-text="Yuki earns 350 points"></div>
+    <div class="cols mt-lg">
+      <ul class="clean small">
+        <li><span>Change <b>350</b> to <b>351</b>, or add a space. Watch the whole hash change.</span></li>
+        <li><span>Change it back: the <b>original hash</b> returns exactly.</span></li>
+      </ul>
+      <div class="block info">
+        <div class="block-title">Why it matters</div>
+        <div class="block-body">If anyone edits a record, its fingerprint no longer matches. <b>Tampering becomes visible.</b></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. LIVE DEMO (works in the browser; the PDF shows the starting state). Ask a student to suggest an edit. Point at the first few characters before and after. Then undo the change to show the same input gives the same hash. Ask: "If I give you only the hash, can you tell me the sentence?" No: one-way.</aside>
+</section>
+
+<section class="slide">
+  <h2>Try it: cheat on the chain</h2>
+  <div class="content">
+    <div class="bc-demo" data-difficulty="3" data-blocks="Siam Breeze → Yuki: 350 points|Ken → Siam Breeze: 1,000 points|Siam Breeze → Mali: 120 points"></div>
+    <div class="cols c3 mt small" style="gap:20px">
+      <p style="margin:0"><b>1.</b> A block is <b>valid</b> only if its hash starts with <code>000</code>.</p>
+      <p style="margin:0"><b>2.</b> Edit Block 2 (give Ken 9,000 points). Blocks 2 <i>and</i> 3 turn red.</p>
+      <p style="margin:0"><b>3.</b> To hide it you must re-<b>mine</b> every later block: thousands of tries each.</p>
+    </div>
+  </div>
+  <aside class="notes">~4 min. LIVE DEMO. (1) All green: each block's hash starts with 000. (2) Edit Block 2's data: its hash changes, and since Block 3 stores Block 2's hash as "previous hash", Block 3 breaks too. (3) Click Mine on Block 2: the computer tries nonces 0, 1, 2, … until the hash starts with 000, usually thousands of tries. Block 3 is still red; you must mine it too. On real Bitcoin the puzzle is astronomically harder, and the cheater would have to redo every later block faster than the whole honest network. This is "proof of work".</aside>
+</section>
+
+<section class="slide">
+  <h2>…and the other copies won't accept it</h2>
+  <div class="content">
+    <div style="display:grid;grid-template-columns:200px 1fr;gap:14px 20px;align-items:center">
+      <b>Bangkok's copy</b>
+      <div class="flow" style="justify-content:flex-start"><div class="node green">Block 1<small>0007c1…</small></div><div class="arrow"></div><div class="node green">Block 2<small>0003be…</small></div><div class="arrow"></div><div class="node green">Block 3<small>0009a2…</small></div></div>
+      <b>Phuket's copy</b>
+      <div class="flow" style="justify-content:flex-start"><div class="node green">Block 1<small>0007c1…</small></div><div class="arrow"></div><div class="node green">Block 2<small>0003be…</small></div><div class="arrow"></div><div class="node green">Block 3<small>0009a2…</small></div></div>
+      <b class="fragment" data-step="1">Cheater's copy</b>
+      <div class="flow fragment" data-step="1" style="justify-content:flex-start"><div class="node green">Block 1<small>0007c1…</small></div><div class="arrow"></div><div class="node red">Block 2 ✎<small>8f21d4…</small></div><div class="arrow"></div><div class="node red">Block 3<small>c40e77…</small></div></div>
+    </div>
+    <div class="block alert mt-lg fragment" data-step="2">
+      <div class="block-title">The network compares copies</div>
+      <div class="block-body">The cheater's hashes don't match the majority, so the change is <b>rejected</b> and their copy is replaced with the agreed chain. To win, a cheater would need to control <b>more than half</b> of the network.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Even if the cheater re-mines everything on their own computer, the other nodes still hold the original chain. Nodes follow the version the network agrees on. This is why public blockchains need many independent nodes: the more copies, the harder it is to control a majority (a "51% attack").</aside>
+</section>
+
+<section class="slide">
+  <h2>Consensus: who gets to add the next block?</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card yellow fragment">
+        <div class="icon-lg"><i data-icon="bolt"></i></div>
+        <h3>Proof of Work (PoW)</h3>
+        <p><b>Miners race</b> to solve a puzzle (the nonce search you just saw). The winner adds the block and earns new coins.</p>
+        <ul class="clean small" style="margin-top:12px">
+          <li>✓ Very secure, battle-tested</li>
+          <li>✗ Uses <b>huge amounts of electricity</b></li>
+          <li>✗ Slow: Bitcoin ≈ 1 block / 10 min, ≈ 7 transactions / s</li>
+        </ul>
+        <p class="small" style="margin-top:10px"><i>Bitcoin</i></p>
+      </div>
+      <div class="card green fragment">
+        <div class="icon-lg"><i data-icon="coin"></i></div>
+        <h3>Proof of Stake (PoS)</h3>
+        <p><b>Validators lock up coins</b> as a deposit ("stake"). One is picked, partly at random, to propose a block; others check it. Cheaters <b>lose</b> their deposit.</p>
+        <ul class="clean small" style="margin-top:12px">
+          <li>✓ Far less energy, faster, cheaper</li>
+          <li>✗ Those with more coins have more say</li>
+        </ul>
+        <p class="small" style="margin-top:10px"><i>Ethereum (since 2022)</i></p>
+      </div>
+    </div>
+    <div class="block info mt fragment">
+      <div class="block-title">Real case · "The Merge", 15 Sep 2022</div>
+      <div class="block-body">Ethereum switched from PoW to PoS. The Ethereum Foundation estimated its energy use fell by about <b>99.95%</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. A consensus mechanism is the rule for how strangers agree which block comes next, without a bank deciding. PoW analogy: a race where you buy more lottery tickets by doing more work. PoS analogy: like a hotel security deposit: you put money down, and if you break the rules you lose it. The Merge is the best-known proof that a big blockchain can change its rules. A later independent study (CCRI) put the cut even higher, at about 99.99%.</aside>
+</section>
+
+<section class="slide">
+  <h2>Keys and wallets: how you prove it's yours</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card blue fragment">
+        <div class="icon-lg"><i data-icon="mail"></i></div>
+        <h3>Public key · address</h3>
+        <p>Like your <b>account number</b>: share it freely so people can send you coins or points.</p>
+      </div>
+      <div class="card hero fragment">
+        <div class="icon-lg"><i data-icon="key"></i></div>
+        <h3>Private key</h3>
+        <p>Like a <b>master key card + PIN</b>: it signs your transactions. <b>Never share it.</b></p>
+      </div>
+    </div>
+    <div class="cols mt-lg">
+      <div class="block fragment">
+        <div class="block-title"><i data-icon="wallet"></i> A wallet holds keys, not coins</div>
+        <div class="block-body">The coins are recorded on the blockchain. A <b>wallet</b> app just stores your private keys and signs payments.</div>
+      </div>
+      <div class="block alert fragment">
+        <div class="block-title">No "forgot password" button</div>
+        <div class="block-body">Lose the private key and the funds are <b>gone for good</b>. Leak it and anyone can take them.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Public-key cryptography: a matching pair of keys. What one key locks, only the other can unlock. You sign with your private key; everyone can check the signature with your public key. Older ciphers (like Caesar's letter shift in the source video) used one shared secret; blockchains use the two-key system. Hotel analogy: the room number is public; the key card is private. Unlike a hotel, there is no front desk to issue a new card.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 2</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Someone secretly changes a transaction in <span class="em">Block 2</span> of their copy. What happens?</div>
+      <ol class="options" style="max-width:960px">
+        <li><b>A</b>Nothing: nobody can notice</li>
+        <li class="correct fragment"><b>B</b>Block 2's hash changes, Block 3 no longer links to it, and the other copies reject the change</li>
+        <li><b>C</b>Every other copy updates automatically to match</li>
+        <li><b>D</b>The bank reverses the change</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 2</div>
+      <div class="block-body">Each block stores the <b>hash</b> of the previous one, so edits break the chain. <b>Consensus</b> (PoW or PoS) decides who adds blocks. <b>Private keys</b> prove ownership; lose them and the funds are gone.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. D: there is no bank in a public blockchain. C is the opposite of what happens: the majority wins, not the newest edit.</aside>
+</section>
+
+<!-- ===================================================== PART 3 -->
+<section class="slide divider" data-title="Crypto, tokens and smart contracts">
+  <p class="tagline">What people actually build on a blockchain.</p>
+  <aside class="notes">Part 3 · ~13 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Bitcoin: money without a bank</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="num pink" style="font-size:40px">2009</div><p class="lead" style="margin:0">The first cryptocurrency goes live</p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>Digital only:</b> no coins or notes. Ticker <b>BTC</b>.</span></li>
+        <li class="fragment"><span><b>Peer-to-peer:</b> people send BTC to each other's addresses <b>without a bank</b>.</span></li>
+        <li class="fragment"><span><b>Public blockchain + Proof of Work:</b> miners keep the ledger and earn new BTC.</span></li>
+        <li class="fragment"><span><b>Limits:</b> about 7 transactions per second, roughly 10 minutes per block, and a <b>very volatile</b> price.</span></li>
+      </ul>
+    </div>
+    <div class="block mt-lg fragment">
+      <div class="block-title">Cryptocurrency</div>
+      <div class="block-body">Digital money whose ownership is recorded on a blockchain and protected by cryptography (keys and hashes). Bitcoin, Ether (ETH) and thousands more.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Everything from Part 2 comes together: public blockchain, PoW consensus, private keys for ownership. Compare the speed: card networks handle thousands of payments per second; Bitcoin about 7. That is one reason hotels don't take Bitcoin at the front desk. Remind students this is not investment advice.</aside>
+</section>
+
+<section class="slide">
+  <h2>Coins vs tokens</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="coin"></i></div>
+        <h3>Coin</h3>
+        <p>The <b>native money</b> of its own blockchain. BTC on Bitcoin, ETH on Ethereum.</p>
+      </div>
+      <div class="card hero fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="tag"></i></div>
+        <h3>Token</h3>
+        <p>Built <b>on top of</b> an existing blockchain. It <b>represents something else</b>: points, a share, a ticket, a right to use a service.</p>
+      </div>
+    </div>
+    <div class="cols c3 stretch mt-lg">
+      <div class="card green fragment" data-step="2"><h3>Stablecoin</h3><p>Pegged to real money. <b>1 USDT</b> (Tether) aims to stay at <b>1 US dollar</b>.</p></div>
+      <div class="card blue fragment" data-step="3"><h3>Security token</h3><p>Ownership of an <b>asset, debt or company share</b>. Regulated like stocks and bonds.</p></div>
+      <div class="card yellow fragment" data-step="4"><h3>Utility token</h3><p>Lets you <b>use a service</b>. E.g. Filecoin tokens pay for storage; its token sale raised $257 million.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. A coin's value is its own; a token's value comes from what it represents (like a share certificate). Stablecoins matter for tourism: they are what many crypto travellers actually hold, because the price doesn't swing. Security tokens can represent a piece of a building, e.g. a hotel property, which is why securities law applies. Tether is popular but controversial over its reserves.</aside>
+</section>
+
+<section class="slide">
+  <h2>Fungible vs non-fungible (NFT)</h2>
+  <div class="content">
+    <table class="dt full compare">
+      <tr><th style="width:22%"></th><th style="width:39%"><i data-icon="coin"></i> Fungible token</th><th><i data-icon="diamond"></i> Non-fungible token (NFT)</th></tr>
+      <tr class="fragment"><td class="rowhead">Swap one for another?</td><td>Yes: any one is as good as any other</td><td>No: each one is <b>unique</b>, with its own ID</td></tr>
+      <tr class="fragment"><td class="rowhead">Split it?</td><td>Yes: 0.5 of a token is fine</td><td>No: it is one whole item</td></tr>
+      <tr class="fragment"><td class="rowhead">Everyday example</td><td>Two 100-baht notes</td><td>A concert seat: Row A, Seat 12</td></tr>
+      <tr class="fragment"><td class="rowhead">Hotel example</td><td>Loyalty points</td><td>A one-of-a-kind membership pass or event ticket</td></tr>
+    </table>
+    <p class="small muted center mt fragment">An NFT proves <b>who owns</b> a digital item. It doesn't stop people copying the picture, and its price can fall to near zero.</p>
+  </div>
+  <aside class="notes">~2 min. "Fungible" just means interchangeable. NFTs became famous for digital art in 2021, and many then lost most of their value. The useful idea for business is a unique, verifiable ticket or pass that the owner can resell, and the issuer can track.</aside>
+</section>
+
+<section class="slide">
+  <h2>Smart contracts: a vending machine for agreements</h2>
+  <div class="content">
+    <div class="cols wide-left">
+      <div>
+        <p class="small muted" style="margin:0 0 10px">A <b>smart contract</b> is a small program stored on a blockchain that <b>runs by itself</b> when its conditions are met. Example: a room deposit.</p>
+        <div class="code"><span class="k">WHEN</span> guest checks out
+<span class="k">IF</span>   no damage reported within <span class="s">24 hours</span>
+<span class="k">THEN</span> return <span class="s">2,000 THB</span> deposit to guest
+<span class="k">ELSE</span> pay deposit to the hotel  <span class="c">// no clerk needed</span></div>
+      </div>
+      <ul class="clean small">
+        <li class="fragment"><span><b>Ethereum:</b> the best-known <b>programmable</b> blockchain, built for smart contracts.</span></li>
+        <li class="fragment"><span><b>Gas:</b> a small fee, paid in ETH, for every action the contract runs.</span></li>
+        <li class="fragment"><span><b>DApp</b> (decentralized app): an app whose logic and data live on the blockchain, not on one company's server.</span></li>
+        <li class="fragment"><span><b>Once deployed, it's permanent:</b> bugs can't simply be fixed.</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Vending machine analogy: put in the right coins, press B4, the snack drops out; no shopkeeper decides. A smart contract is the same for agreements. Ask: "What could go wrong with the deposit contract?" Who reports damage? The contract only knows what it is told; getting real-world facts onto the chain is a big practical problem. And like any code, it can have bugs, which attackers have exploited.</aside>
+</section>
+
+<section class="slide">
+  <h2>DeFi: finance without banks, and its risks</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="chart"></i></div>
+        <h3>Decentralized finance (DeFi)</h3>
+        <p>Smart contracts that <b>swap, lend and borrow</b> crypto directly between people: decentralized exchanges (DEXs), lending pools, stablecoins. <b>You hold your own keys.</b></p>
+      </div>
+      <div class="card red fragment">
+        <div class="icon-lg"><i data-icon="alert"></i></div>
+        <h3>Case · FTX, Nov 2022</h3>
+        <p>A giant crypto <b>exchange</b> (a company holding customers' coins) halted withdrawals on 8 Nov and filed for bankruptcy days later. Its founder was later convicted of fraud.</p>
+      </div>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">"Not your keys, not your coins"</div>
+      <div class="block-body">Keep coins with a company and you must trust that company, just like a bank, but often with <b>less protection</b>. Hold your own keys and <b>you</b> carry all the risk of losing them.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. The source deck covers many DeFi products (DAOs, derivatives, lending protocols like Compound). For hotel managers the key point is the trade-off: self-custody vs trusting an exchange. FTX shows the irony: people used a blockchain to avoid trusting banks, then trusted an unregulated company instead. In May 2024 the FTX estate said most customers would get their money back, after a two-year wait.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 3</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Siam Breeze gives each VIP guest a <span class="em">unique</span> digital membership pass that can be resold but not swapped one-for-one. What is it?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>A fungible token</li>
+        <li class="correct fragment"><b>B</b>A non-fungible token (NFT)</li>
+        <li><b>C</b>A stablecoin</li>
+        <li><b>D</b>Gas</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 3</div>
+      <div class="block-body"><b>Coins</b> are a chain's own money; <b>tokens</b> represent something (stablecoin, security, utility). <b>NFTs</b> are unique. <b>Smart contracts</b> run agreements automatically. DeFi removes banks, but not risk.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. Unique + not interchangeable = non-fungible. Loyalty points would be fungible (A).</aside>
+</section>
+
+<!-- ===================================================== PART 4 -->
+<section class="slide divider" data-title="Blockchain in hospitality">
+  <p class="tagline">Real uses, a Thai case, and when not to bother.</p>
+  <aside class="notes">Part 4 · ~11 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Where blockchain can help travel and hotels</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card hero fragment">
+        <div class="icon-lg"><i data-icon="sparkle"></i></div>
+        <h3>Loyalty points</h3>
+        <p>Points as tokens that partners accept. <b>Singapore Airlines' KrisPay</b> (2018) let members spend miles at shops through a blockchain wallet.</p>
+      </div>
+      <div class="card blue fragment">
+        <div class="icon-lg"><i data-icon="calendar"></i></div>
+        <h3>Booking and distribution</h3>
+        <p>Hotels, OTAs and agents share <b>one record</b> of rates and bookings: fewer disputes, fewer reconciliations.</p>
+      </div>
+      <div class="card green fragment">
+        <div class="icon-lg"><i data-icon="utensils"></i></div>
+        <h3>Food traceability</h3>
+        <p><b>Walmart + IBM</b> traced mangoes to the farm in <b>2.2 seconds</b> instead of nearly 7 days. A hotel kitchen could do the same for seafood.</p>
+      </div>
+      <div class="card yellow fragment">
+        <div class="icon-lg"><i data-icon="fingerprint"></i></div>
+        <h3>Payments and identity</h3>
+        <p>Crypto payments from tourists, and verified digital IDs for faster check-in, with no copies of passports on file.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Pattern: blockchain helps where many separate organisations must share one trusted record: airline + shops (loyalty), hotel + OTAs (distribution), farm + importer + kitchen (traceability). KrisPay was SIA's own private blockchain, built with KPMG and Microsoft. Walmart's mango test (2018) ran on Hyperledger Fabric, a private/permissioned chain. Booking and identity uses are mostly pilots so far, not industry standard.</aside>
+</section>
+
+<section class="slide">
+  <h2>Thai case: tourists paying with crypto</h2>
+  <div class="content">
+    <div class="flow stretch" style="gap:14px">
+      <div class="card fragment" data-step="1">
+        <div class="pill red" style="margin-bottom:8px">Since 1 Apr 2022</div>
+        <h3>Crypto can't be a payment method</h3>
+        <p>Thailand's <b>SEC</b> bars licensed crypto businesses from offering payments in crypto. Trading and investing remain legal.</p>
+      </div>
+      <div class="arrow fragment" data-step="2"></div>
+      <div class="card hero fragment" data-step="2">
+        <div class="pill green" style="margin-bottom:8px">Sandbox · from 2025</div>
+        <h3>TouristDigiPay</h3>
+        <p><b>Foreign tourists</b> convert crypto to <b>baht</b> through a licensed exchange into an e-wallet, then pay by QR. <b>Merchants receive baht.</b> An 18-month SEC trial with ID checks and spending limits.</p>
+      </div>
+    </div>
+    <div class="block info mt-lg fragment" data-step="3">
+      <div class="block-title">What it means for a hotel</div>
+      <div class="block-body">A guest can "pay with crypto", yet the hotel never holds crypto: no price swings and no keys to manage. It's just another <b>QR payment in baht</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Why the 2022 ban: the regulator worried about financial stability and money laundering. The 2025 sandbox is a compromise to attract crypto-holding tourists: convert at the edge, settle in baht. "Sandbox" = a limited, supervised trial. Check the SEC's TouristDigiPay page for its current status before class, as the trial period may change.</aside>
+</section>
+
+<section class="slide">
+  <h2>Do you really need a blockchain?</h2>
+  <div class="content">
+    <div style="display:grid;grid-template-columns:1fr 70px 300px;gap:16px 14px;align-items:center">
+      <div class="card fragment" data-step="1" style="padding:16px 22px"><h3 style="margin:0">1 · Do <b>several organisations</b> need to share and update one record?</h3></div>
+      <div class="pill red fragment center" data-step="1">No</div>
+      <div class="node gray fragment" data-step="1"><i data-icon="database"></i>Normal database</div>
+      <div class="card fragment" data-step="2" style="padding:16px 22px"><h3 style="margin:0">2 · Is there <b>one party everyone already trusts</b> to keep it?</h3></div>
+      <div class="pill red fragment center" data-step="2">Yes</div>
+      <div class="node gray fragment" data-step="2"><i data-icon="cloud"></i>Shared / cloud database</div>
+      <div class="card fragment" data-step="3" style="padding:16px 22px"><h3 style="margin:0">3 · Must the history be <b>permanent and tamper-evident</b>?</h3></div>
+      <div class="pill green fragment center" data-step="3">Yes</div>
+      <div class="node hero fragment" data-step="3"><i data-icon="chainlink"></i>Blockchain<small>public if anyone joins · private / consortium if partners are known</small></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Walk down the questions. Most hotel problems stop at question 1 or 2: one hotel's bookings, minibar stock, staff rota: a normal database is faster, cheaper and lets you correct mistakes. Blockchain is worth it only when many parties need a shared record and no one is trusted to own it. A good test for any vendor pitch: "Why not just use a database?"</aside>
+</section>
+
+<section class="slide">
+  <h2>Limits and risks</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="clock"></i></div><h3>Slow and costly</h3><p>Every node repeats the work. Fees (gas) rise when the network is busy.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="bolt"></i></div><h3>Energy</h3><p>Proof of Work uses a lot of electricity. PoS is much greener.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="alert"></i></div><h3>No undo</h3><p>Wrong address, scam or bug: payments usually <b>can't be reversed</b>.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="key"></i></div><h3>Lost keys</h3><p>Lose the private key and the assets are gone. No help desk.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="trend"></i></div><h3>Volatility and rules</h3><p>Prices swing; laws differ by country and keep changing.</p></div>
+      <div class="card red fragment"><div class="icon-lg"><i data-icon="shield"></i></div><h3>Privacy vs "permanent"</h3><p><b>PDPA</b> lets guests ask for deletion (Ch 3). Never put personal data <b>on</b> a chain.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. The last card links back to Chapter 3: a blockchain cannot delete, but PDPA gives guests the right to erasure. The practical solution is to keep personal data in a normal database and store only a hash or reference on the chain.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 4</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Siam Breeze wants to track <span class="em">its own minibar stock</span>. Only hotel staff use the data, and mistakes must be easy to correct. Best choice?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>A public blockchain</li>
+        <li><b>B</b>A consortium blockchain</li>
+        <li class="correct fragment"><b>C</b>A normal database</li>
+        <li><b>D</b>An NFT for each bottle</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 4</div>
+      <div class="block-body">Blockchain fits <b>shared records between many parties</b>: loyalty, distribution, traceability, payments. In Thailand, tourists' crypto is <b>converted to baht</b>. For one hotel's own data, a <b>normal database</b> wins.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. One organisation, trusted owner, needs to edit: stops at question 1 of the decision flow. A and B add cost and remove the ability to fix mistakes. D is a joke answer, but real pitches like it exist.</aside>
+</section>
+
+<!-- ===================================================== CLOSE -->
+<section class="slide">
+  <h2>Key takeaways</h2>
+  <div class="content">
+    <ol class="steps done">
+      <li class="fragment"><span>A <b>blockchain</b> is a shared, append-only ledger with many copies and <b>no single owner</b>.</span></li>
+      <li class="fragment"><span><b>Hashes</b> chain the blocks, <b>consensus</b> (PoW / PoS) decides who adds them, and <b>private keys</b> prove ownership.</span></li>
+      <li class="fragment"><span><b>Coins, tokens, NFTs and smart contracts</b> are what people build on it. Remove the middleman and you also lose its safety net.</span></li>
+      <li class="fragment"><span>For hotels it helps where <b>many partners</b> share a record. Otherwise, ask: <b>"Why not just a database?"</b></span></li>
+    </ol>
+  </div>
+  <aside class="notes">~2 min. Back to the hook: the bank keeps the record of your 500-baht transfer, and that works well. Blockchain is for cases where no single party should, or can, be trusted to keep it. This is the last technology chapter.</aside>
+</section>
+
+<section class="slide">
+  <h2>References</h2>
+  <div class="content">
+    <ul class="clean small">
+          <li>Bambara et al. (2018), <i>Blockchain: A Practical Guide…</i>, McGraw-Hill</li>
+          <li>Coursera: Blockchain Basics; Blockchain: Foundations and Use Cases</li>
+          <li>Investopedia: Blockchain; ConsenSys: Blockchain use cases; Blockgeeks; Thompson (2016)</li>
+          <li>Ethereum Foundation; TechCrunch / Reuters: The Merge (15 Sep 2022)</li>
+          <li>Thai SEC: ban on digital assets as payment (Mar 2022); TouristDigiPay sandbox; Bloomberg (Aug 2025)</li>
+          <li>Singapore Airlines press release: KrisPay (24 Jul 2018)</li>
+          <li>Linux Foundation Decentralized Trust: Walmart case study (mango traceability)</li>
+          <li>NPR / NBC News: collapse of FTX (Nov 2022)</li>
+        </ul>
+  </div>
+  <aside class="notes">Sources for the cases and material in this chapter. No need to present: this slide is for students who want to read further.</aside>
+</section>
+
+<section class="slide">
+  <h2>Coming up · Quiz and Project 2</h2>
+  <div class="content">
+    <div>
+        <div class="big">Quiz: all topics</div>
+        <p class="lead muted">Chapters 1–9. Then present your <b>Project 2</b> vibe-coded hospitality app.</p>
+      </div>
+  </div>
+  <aside class="notes">~1 min. Remind students the quiz covers all chapters; the slides and PDFs are on the course website. Project 2 presentations come after the quiz.</aside>
+</section>
+
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/slides.js"></script>
+</body>
+</html>

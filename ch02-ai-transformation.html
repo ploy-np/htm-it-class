@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 2 · AI Transformation · IT for Hotel Management</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="deck"
+      data-author="Asst Prof Dr Ploy N. Pratanwanich"
+      data-footer="912 312 · IT for Hotel Management · Ch 2"
+      data-pdf="pdf/ch02-ai-transformation.pdf"
+      data-home="index.html">
+<div class="stage">
+
+<!-- ===================================================== OPENING -->
+<section class="slide title-slide">
+  <div class="logos"><img src="assets/img/chula-emblem.png" alt="Chulalongkorn University"><span class="sep"></span><img src="assets/img/suic-logo.png" alt="Silpakorn University International College"></div>
+  <div class="title-block">
+    <div class="kicker">912 312 IT for Hotel Management · Chapter 2</div>
+    <h1>AI Transformation</h1>
+    <div class="subtitle">How AI chatbots work, how they learn, and what they can do for hospitality</div>
+    <div class="rule"></div>
+    <div class="author">Asst Prof Dr Ploy N. Pratanwanich</div>
+    <div class="institute">Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</div>
+  </div>
+  <aside class="notes">Welcome back. 60-minute session in 4 parts: what an AI chatbot is, how it is trained, what people create with it, and how to use it well and safely. No maths and no coding today; everything is about the chat tools students already use. Multiple-choice polls throughout; no pair work. Two short live demos on the projector.</aside>
+</section>
+
+<section class="slide">
+  <h2>Let's chat about ChatGPT</h2>
+  <div class="content">
+    <div class="think">
+      <div class="label"><i data-icon="users"></i> HANDS UP · 2 MIN</div>
+      <p>Have you used ChatGPT (or a similar chatbot) for work or study?</p>
+      <p class="hint">How often do you turn to it for help? Has it been useful or useless?</p>
+    </div>
+    <div class="cols c3 mt-lg">
+      <div class="card fragment center"><h3>Used it this week?</h3><p>Hands up</p></div>
+      <div class="card fragment center"><h3>Use it every day?</h3><p>Keep your hand up</p></div>
+      <div class="card fragment center"><h3>Ever caught it wrong?</h3><p>What happened?</p></div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Click through the three hands-up questions. Last class we asked students to note one thing a chatbot did well and one thing it got wrong; take 2–3 of each. Write the "wrong" examples on the board: Part 2 explains why they happen.</aside>
+</section>
+
+<section class="slide">
+  <h2>By the end of today you can explain…</h2>
+  <div class="content">
+    <ol class="steps">
+      <li><span>what an AI chatbot really does: <b>predict the next word</b></span></li>
+      <li><span>the <b>three training stages</b>, and why chatbots sometimes get things wrong</span></li>
+      <li><span>what people <b>create</b> with chatbots, in hospitality and other industries</span></li>
+      <li><span>how to write a <b>good prompt</b> and use AI <b>responsibly</b></span></li>
+    </ol>
+  </div>
+  <aside class="notes">~1 min. Four objectives = the four parts of today. Link to Chapter 1: the AI chatbot is the newest exponential technology, and it is doing to office and service work what digital did to music, photos and taxis.</aside>
+</section>
+
+<!-- ===================================================== PART 1 -->
+<section class="slide divider" data-title="What is an AI chatbot?">
+  <p class="tagline">The tools you already use, and what is going on inside them.</p>
+  <aside class="notes">Part 1 · ~12 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>The tools you already use</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card fragment" data-step="1"><div class="icon-lg"><i data-icon="chat"></i></div><h3>ChatGPT</h3><p>by OpenAI · launched Nov 2022 and made AI chat mainstream</p></div>
+      <div class="card fragment" data-step="1"><div class="icon-lg"><i data-icon="chat"></i></div><h3>Claude</h3><p>by Anthropic</p></div>
+      <div class="card fragment" data-step="1"><div class="icon-lg"><i data-icon="chat"></i></div><h3>Gemini</h3><p>by Google · also inside Gmail, Docs and Android</p></div>
+      <div class="card fragment" data-step="2"><div class="icon-lg"><i data-icon="chat"></i></div><h3>Copilot</h3><p>by Microsoft · inside Word, Excel and Outlook</p></div>
+      <div class="card fragment" data-step="2"><div class="icon-lg"><i data-icon="chat"></i></div><h3>Meta AI</h3><p>inside WhatsApp, Instagram and Messenger</p></div>
+      <div class="card hero fragment" data-step="3"><div class="icon-lg"><i data-icon="sparkle"></i></div><h3>Same idea inside</h3><p>All of them run on a <b>large language model</b> (<b>LLM</b>).</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Ask: "Which one do you use?" The brands differ but the technology inside is the same kind: a large language model, or LLM. For the rest of today, "chatbot" and "LLM" mean the same thing.</aside>
+</section>
+
+<section class="slide">
+  <h2>A very well-read autocomplete</h2>
+  <div class="content">
+    <div class="cols">
+      <div>
+        <p class="lead" style="margin:0">The hotel room was very <span class="blank">…</span></p>
+        <p class="small muted mt">An LLM guesses the <b>next word</b>. It gives every possible word a probability.</p>
+        <div class="flow mt fragment" data-step="2" style="justify-content:flex-start">
+          <div class="node white">Predict<br>the next word</div><div class="arrow short"></div>
+          <div class="node white">Pick<br>one</div><div class="arrow short"></div>
+          <div class="node hero">Add it<br>&amp; repeat</div>
+        </div>
+        <p class="small mt fragment" data-step="2">"…very <b class="pink">clean</b> and <b class="pink">quiet</b>." One word at a time, until the reply is finished.</p>
+      </div>
+      <div>
+        <div class="probs fragment" data-step="1">
+          <div class="p top"><b>clean</b><div class="bar" style="width:84%"></div><span>42%</span></div>
+          <div class="p"><b>spacious</b><div class="bar" style="width:42%"></div><span>21%</span></div>
+          <div class="p"><b>comfortable</b><div class="bar" style="width:30%"></div><span>15%</span></div>
+          <div class="p"><b>noisy</b><div class="bar" style="width:16%"></div><span>8%</span></div>
+          <div class="p"><b>small</b><div class="bar" style="width:12%"></div><span>6%</span></div>
+        </div>
+        <p class="tiny muted center fragment" data-step="1" style="margin-top:10px">Illustrative numbers</p>
+      </div>
+    </div>
+    <div class="block mt-lg fragment" data-step="3">
+      <div class="block-title">Key idea</div>
+      <div class="block-body">Like your phone keyboard's word suggestions, but trained on far more text, so it can write whole emails, plans and stories.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Ask the class to finish the sentence out loud first; they will say "clean", "nice", "small"… That is exactly what the model does. Step 2: it picks a word, adds it to the text and predicts again. It does not look answers up in a database; it writes them word by word. This one idea explains most of what follows today.</aside>
+</section>
+
+<section class="slide">
+  <h2>It reads in pieces called tokens</h2>
+  <div class="content">
+    <p class="small muted" style="margin-top:0">Before predicting, the text is cut into small pieces: whole words, parts of words or punctuation.</p>
+    <div class="card fragment">
+      <h3 class="mb"><span class="pill blue">English</span></h3>
+      <div class="tokens"><span class="tok">The</span><span class="tok"> check</span><span class="tok">-in</span><span class="tok"> was</span><span class="tok"> smooth</span><span class="tok">!</span></div>
+    </div>
+    <div class="card mt fragment">
+      <h3 class="mb"><span class="pill green">Thai</span></h3>
+      <div class="tokens"><span class="tok">ห้อง</span><span class="tok">พัก</span><span class="tok">สะ</span><span class="tok">อาด</span><span class="tok">มาก</span></div>
+    </div>
+    <ul class="clean small fragment" style="margin-top:22px">
+      <li><span>The model predicts the next <b>token</b>, not exactly the next word.</span></li>
+      <li><span>Thai often needs <b>more tokens</b> than English for the same meaning, which uses up your free limit faster.</span></li>
+    </ul>
+  </div>
+  <aside class="notes">~2 min. The exact split depends on the tool; the pieces shown are illustrative. Rule of thumb in English: 1 token ≈ ¾ of a word. Chat apps count tokens to set usage limits and prices, which is why very long chats or documents may hit a limit.</aside>
+</section>
+
+<section class="slide">
+  <h2>Why "large"?</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="book"></i></div>
+        <h3>Huge reading</h3>
+        <p>Trained on <b>trillions of words</b> from books, websites and articles. A person reading 8 hours a day would need <b>thousands of lifetimes</b> to read that much.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="gear"></i></div>
+        <h3>Huge "memory" for patterns</h3>
+        <p><b>Billions of adjustable "dials"</b> (called <em>parameters</em>). Training turns the dials, little by little, until the guesses get good.</p>
+      </div>
+    </div>
+    <div class="block example mt-lg fragment">
+      <div class="block-title">So what?</div>
+      <div class="block-body">Because it has seen so much, it can write in <b>many languages, styles and topics</b>, from a hotel welcome letter to a Python program.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Keep it intuitive; no maths. Back-of-envelope: modern models read around 10 trillion words; at about 120,000 words a day, a person would need 200,000+ years. The "dials" are numbers inside the model; you never see them, but they store the patterns of language it has learned.</aside>
+</section>
+
+<section class="slide">
+  <h2>A chat = the same model in a conversation</h2>
+  <div class="content">
+    <div class="cols">
+      <div class="chat">
+        <div class="bubble user fragment" data-step="1"><div class="who"><i data-icon="user"></i>YOU</div>Suggest a name for our hotel's new rooftop bar.</div>
+        <div class="bubble ai fragment" data-step="2"><div class="who"><i data-icon="sparkle"></i>CHATBOT</div>How about "Skyline Social", "Cloud Nine" or "The Sunset Deck"?</div>
+        <div class="bubble user fragment" data-step="3"><div class="who"><i data-icon="user"></i>YOU</div>Make them sound more Thai.</div>
+        <div class="bubble ai fragment" data-step="3"><div class="who"><i data-icon="sparkle"></i>CHATBOT</div>"Fah Bar" (ฟ้า = sky), "Sabai Sky" or "Dao Rooftop" (ดาว = star)…</div>
+      </div>
+      <ol class="steps" style="font-size:20px">
+        <li class="fragment" data-step="1" style="font-size:21px"><span>Your message is added to <b>the whole chat so far</b>.</span></li>
+        <li class="fragment" data-step="2" style="font-size:21px"><span>The model reads it all and writes the reply <b>token by token</b>, which is why text "types itself".</span></li>
+        <li class="fragment" data-step="3" style="font-size:21px"><span>"More Thai" works because it <b>re-reads</b> the earlier messages.</span></li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes">~2 min. The model itself has no memory between chats: each time, the app sends it the whole conversation again. Some apps add a "memory" feature that saves notes about you, which is something to check in privacy settings (Part 4). The app also adds hidden instructions (a "system prompt") that set the chatbot's tone and rules.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 1</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">When a chatbot writes its reply, what is it doing?</div>
+      <ol class="options" style="max-width:820px">
+        <li><b>A</b>Searching a database of ready-made answers</li>
+        <li><b>B</b>Copying text from a website</li>
+        <li class="correct fragment"><b>C</b>Predicting the next token, again and again</li>
+        <li><b>D</b>Passing your question to a human in a call centre</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 1</div>
+      <div class="block-body">An LLM is a very well-read autocomplete: it has read trillions of words and writes its reply <b>one token at a time</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up for A–D. Some tools can also search the web, but even then the reply is still written token by token by the model.</aside>
+</section>
+
+<!-- ===================================================== PART 2 -->
+<section class="slide divider" data-title="How is it trained?">
+  <p class="tagline">Three stages, just like training a new hotel employee.</p>
+  <aside class="notes">Part 2 · ~11 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>From reader to helpful assistant</h2>
+  <div class="content">
+    <div class="flow stretch" style="gap:12px">
+      <div class="card fragment" data-step="1">
+        <span class="pill blue">1 · Pre-training</span>
+        <p style="color:var(--text);margin-top:14px">Reads a huge share of the internet and books, predicting the next word billions of times.</p>
+        <p class="small" style="margin-top:14px"><i data-icon="book"></i> <b>Trainee:</b> reads every book in the library.</p>
+        <p class="tiny" style="margin-top:12px"><b>Learns:</b> language, facts, writing styles</p>
+      </div>
+      <div class="arrow short fragment" data-step="2"></div>
+      <div class="card fragment" data-step="2">
+        <span class="pill green">2 · Instruction tuning</span>
+        <p style="color:var(--text);margin-top:14px">Studies many example questions with good answers written by people.</p>
+        <p class="small" style="margin-top:14px"><i data-icon="users"></i> <b>Trainee:</b> shadows a senior colleague at the front desk.</p>
+        <p class="tiny" style="margin-top:12px"><b>Learns:</b> to answer questions, not just continue text</p>
+      </div>
+      <div class="arrow short fragment" data-step="3"></div>
+      <div class="card hero fragment" data-step="3">
+        <span class="pill pink">3 · Human feedback</span>
+        <p style="color:var(--text);margin-top:14px">People rank its answers; the model is nudged towards the ones people prefer.</p>
+        <p class="small" style="margin-top:14px"><i data-icon="thumbup"></i> <b>Trainee:</b> guest reviews and manager coaching.</p>
+        <p class="tiny" style="margin-top:12px"><b>Learns:</b> to be helpful, polite and to refuse harm</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~4 min. Build one stage per click. Stage 1 gives a model that knows a lot but behaves like autocomplete: ask it a question and it might just write more questions. Stage 2 teaches the question → answer format. Stage 3 is often called RLHF (reinforcement learning from human feedback); the name is not important, the idea is: people's preferences shape its behaviour, like guest feedback shapes a new employee.</aside>
+</section>
+
+<section class="slide">
+  <h2>Stage 3 up close: people pick the better answer</h2>
+  <div class="content">
+    <div class="bubble user" style="max-width:none;align-self:auto"><div class="who"><i data-icon="user"></i>GUEST</div>My room wasn't cleaned today.</div>
+    <div class="cols mt stretch">
+      <div class="card fragment" data-step="1">
+        <h3>Answer A</h3>
+        <p>"Rooms are cleaned every day. Please check again."</p>
+      </div>
+      <div class="card fragment" data-step="1">
+        <h3>Answer B</h3>
+        <p>"I'm so sorry about that! I've asked housekeeping to come right away. Would 30 minutes from now suit you?"</p>
+      </div>
+    </div>
+    <p class="lead mt fragment" data-step="2"><i data-icon="thumbup" class="pink"></i> A human reviewer picks <b>B</b>. After many thousands of choices like this, the model learns <span class="em">what people prefer</span>.</p>
+  </div>
+  <aside class="notes">~2 min. Ask the class first: "Which answer would you pick?" They are doing the reviewer's job. This stage is also where the model learns to say no to harmful requests. Note: the model learns the preferences of its reviewers, which is one source of bias (Part 4).</aside>
+</section>
+
+<section class="slide">
+  <h2>What training explains about mistakes</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="calendar"></i></div>
+        <h3>Knowledge cut-off</h3>
+        <p>It read the internet <b>up to a certain date</b>. Ask about last week's news and it may not know, unless it can search the web.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="alert"></i></div>
+        <h3>Confident but wrong</h3>
+        <p>It writes the <b>most likely-sounding</b> words, not checked facts. It can invent a hotel's opening year or a source. This is called <b>hallucination</b>.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="chat"></i></div>
+        <h3>Different answers</h3>
+        <p>It <b>picks among likely words</b> with some randomness. Ask the same question twice and you get two versions.</p>
+      </div>
+    </div>
+    <p class="small center mt-lg fragment">Look back at the board: which of <b>your</b> "it got it wrong" stories fits here?</p>
+  </div>
+  <aside class="notes">~3 min. Go back to the "wrong" examples collected in the hook. Most will be hallucinations or out-of-date facts. Link to the probability bars: "clean" was most likely, but "spacious" could also be picked, which is why answers vary. Varied answers are useful for creative work (marketing slogans) and a risk for facts (prices, opening hours, visa rules).</aside>
+</section>
+
+<section class="slide">
+  <h2>Beyond text: it can see, hear and draw</h2>
+  <div class="content">
+    <p class="small muted" style="margin-top:0">The same idea (learn patterns, then predict the next piece) also works for images, sound and video. These are called <b>multimodal</b> models.</p>
+    <div class="cols c4 stretch mt">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="camera"></i></div><h3>See</h3><p>Photo of a Japanese menu → explained in English</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="mic"></i></div><h3>Hear &amp; speak</h3><p>Talk to it in voice mode, in Thai or English</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="image"></i></div><h3>Draw</h3><p>A poster for a Loy Krathong dinner</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="video"></i></div><h3>Make video</h3><p>A short clip of a beach at sunset</p></div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Students have likely used some of these already. Do not go deep; the point is that "predict the next piece" is a general recipe, not only for text.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 2</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Which training stage teaches the chatbot to be <span class="em">polite</span> and to <span class="em">refuse harmful requests</span>?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>Pre-training</li>
+        <li><b>B</b>Instruction tuning</li>
+        <li class="correct fragment"><b>C</b>Human feedback</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 2</div>
+      <div class="block-body">Read everything → learn from examples → learn from feedback. It sounds fluent, but it can be <b>out of date</b> or <b>confidently wrong</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up.</aside>
+</section>
+
+<!-- ===================================================== PART 3 -->
+<section class="slide divider" data-title="What can you create with it?">
+  <p class="tagline">From a guest reply to a working app, in hospitality and beyond.</p>
+  <aside class="notes">Part 3 · ~17 min (includes the vibe-coding teaser).</aside>
+</section>
+
+<section class="slide">
+  <h2>What people create with it</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card fragment" data-step="1"><div class="icon-lg"><i data-icon="pen"></i></div><h3>Writing</h3><p>emails, posts, reports</p></div>
+      <div class="card fragment" data-step="1"><div class="icon-lg"><i data-icon="translate"></i></div><h3>Translation</h3><p>Thai ↔ English ↔ Chinese</p></div>
+      <div class="card fragment" data-step="1"><div class="icon-lg"><i data-icon="list"></i></div><h3>Summaries</h3><p>100 reviews → top 5 complaints</p></div>
+      <div class="card fragment" data-step="1"><div class="icon-lg"><i data-icon="image"></i></div><h3>Images</h3><p>posters, social media visuals</p></div>
+      <div class="card fragment" data-step="2"><div class="icon-lg"><i data-icon="chart"></i></div><h3>Data analysis</h3><p>upload a spreadsheet → charts</p></div>
+      <div class="card fragment" data-step="2"><div class="icon-lg"><i data-icon="code"></i></div><h3>Code &amp; apps</h3><p>describe an app → AI builds it (vibe coding)</p></div>
+      <div class="card fragment" data-step="2"><div class="icon-lg"><i data-icon="slides"></i></div><h3>Presentations</h3><p>outline + slide drafts</p></div>
+      <div class="card fragment" data-step="2"><div class="icon-lg"><i data-icon="search"></i></div><h3>Research</h3><p>search the web &amp; compare</p></div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Ask: "Which of these have you done already?" Writing and translation are the most common. Code and apps surprise most non-IT students: today, describing an app in plain language is often enough to get a working first version.</aside>
+</section>
+
+<section class="slide">
+  <h2>In hospitality: replying to a review</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div>
+        <div class="card yellow">
+          <h3>★★☆☆☆ Guest review</h3>
+          <p style="color:var(--text)">"Check-in took 40 minutes and nobody explained why."</p>
+        </div>
+        <div class="bubble user mt fragment" data-step="1" style="max-width:none"><div class="who"><i data-icon="user"></i>PROMPT</div>Reply as the hotel's guest relations manager. Apologise for the slow check-in, explain we have added staff at busy times, and invite them back. Under 70 words.</div>
+      </div>
+      <div class="chat">
+        <div class="bubble ai fragment" data-step="2" style="max-width:none"><div class="who"><i data-icon="sparkle"></i>CHATBOT</div>Dear Guest, thank you for your feedback, and we're truly sorry your check-in took so long without an explanation. That is not the welcome we want for you. We have since added front-desk staff at our busiest times. We would love the chance to show you a smoother arrival, and we hope to welcome you back soon.<br><i>Warm regards, Guest Relations</i></div>
+        <div class="bubble user fragment" data-step="3"><div class="who"><i data-icon="user"></i>PROMPT</div>Now translate it into Chinese and Japanese.</div>
+        <p class="small fragment" data-step="3" style="margin:0"><span class="pill green">done in seconds</span> A manager still <b>reads and approves</b> it before posting.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Hotels get reviews in many languages on Google, Agoda and Booking.com. An LLM drafts a reply in seconds in the guest's own language; the human edits and approves it. Point out that the prompt gives a role, the facts and a length, which previews the prompt framework in Part 4.</aside>
+</section>
+
+<section class="slide">
+  <h2>More ideas for hotels and tourism</h2>
+  <div class="content">
+    <div class="cols stretch" style="gap:22px">
+      <div class="card fragment"><h3><i data-icon="map" class="pink"></i> Itinerary planner</h3><p>"Plan 3 days in Chiang Mai for a family with a toddler, no drives over 1 hour."</p></div>
+      <div class="card fragment"><h3><i data-icon="utensils" class="pink"></i> Menu &amp; marketing copy</h3><p>"Describe our Songkran set menu in 40 words for Instagram, fun tone."</p></div>
+      <div class="card fragment"><h3><i data-icon="robot" class="pink"></i> Staff training chatbot</h3><p>A bot that answers new staff questions using the hotel's own SOP manual.</p></div>
+      <div class="card fragment"><h3><i data-icon="image" class="pink"></i> Social media images</h3><p>"A poster for our rooftop bar's sunset happy hour, warm colours."</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. The staff training bot is a real trend: hotels load their own standard operating procedures (SOPs) into a chatbot so new staff can ask "How do I handle a late check-out request?" at 3 a.m. Ask: "Which of these would save the most time at a hotel you have worked at or stayed in?"</aside>
+</section>
+
+<section class="slide">
+  <h2>Every industry is using it</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="health"></i></div><h3>Healthcare</h3><p>Turns a doctor–patient conversation into a draft medical note; the doctor checks it.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="coin"></i></div><h3>Finance</h3><p>Drafts reports and explains complex statements in plain language.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="school"></i></div><h3>Education</h3><p>A personal tutor that explains step by step, at any hour.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="cart"></i></div><h3>Retail</h3><p>Writes product descriptions for thousands of items in many languages.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="scale"></i></div><h3>Legal</h3><p>Highlights risky clauses in long contracts for a lawyer to review.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="code"></i></div><h3>Software</h3><p>Coding assistants write, explain and fix code with programmers.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Notice the pattern: in every case the AI makes the first draft and a professional checks it. That pattern matters for the "impact" slide.</aside>
+</section>
+
+<section class="slide">
+  <h2>From chatbot to agent</h2>
+  <div class="content">
+    <div class="card">
+      <h3><span class="pill">Chatbot</span> answers</h3>
+      <div class="flow mt" style="justify-content:flex-start">
+        <div class="node white"><i data-icon="user"></i>You ask</div><div class="arrow"></div>
+        <div class="node white"><i data-icon="chat"></i>It answers</div><div class="arrow"></div>
+        <div class="node gray"><i data-icon="user"></i>You do the work</div>
+      </div>
+    </div>
+    <div class="card hero mt fragment">
+      <h3><span class="pill pink">Agent</span> does things</h3>
+      <div class="flow mt" style="justify-content:flex-start;gap:10px">
+        <div class="node white"><i data-icon="target"></i>You give<br>a goal</div><div class="arrow short"></div>
+        <div class="node white"><i data-icon="list"></i>It makes<br>a plan</div><div class="arrow short"></div>
+        <div class="node blue fragment"><i data-icon="calendar"></i>Checks<br>rooms</div><div class="arrow short fragment" data-step="2"></div>
+        <div class="node blue fragment" data-step="2"><i data-icon="bed"></i>Books<br>the room</div><div class="arrow short fragment" data-step="3"></div>
+        <div class="node blue fragment" data-step="3"><i data-icon="mail"></i>Emails<br>the guest</div><div class="arrow short fragment" data-step="4"></div>
+        <div class="node green fragment" data-step="4"><i data-icon="check"></i>Reports<br>back</div>
+      </div>
+      <p class="small" style="margin-top:14px">Goal: <i>"Book a quiet room for Ms Tanaka for 12–14 January and email her the confirmation."</i></p>
+    </div>
+  </div>
+  <aside class="notes">~2 min. An agent is an LLM that can use tools (the hotel's booking system, email, a web browser) and work through several steps on its own. Agents are the next big trend. Because they act for you, they need limited permissions and a human check for anything important, like payments.</aside>
+</section>
+
+<section class="slide">
+  <h2>Vibe coding: build an app by describing it</h2>
+  <div class="content">
+    <p class="lead" style="margin:0">You describe what you want in <b>plain language</b>, the AI writes the code, you try it and ask for changes.</p>
+    <p class="small muted" style="margin:6px 0 0">The term was coined in 2025 by AI researcher Andrej Karpathy.</p>
+    <div class="flow mt-lg">
+      <div class="node white fragment"><i data-icon="chat"></i>Describe<br>what you want</div><div class="arrow fragment" data-step="2"></div>
+      <div class="node blue fragment" data-step="2"><i data-icon="code"></i>AI writes<br>the code</div><div class="arrow fragment" data-step="3"></div>
+      <div class="node green fragment" data-step="3"><i data-icon="computer"></i>Try the<br>app</div><div class="arrow fragment" data-step="4"></div>
+      <div class="node hero fragment" data-step="4"><i data-icon="pen"></i>Ask for changes<small>↺ repeat</small></div>
+    </div>
+    <div class="cols mt-lg" style="align-items:stretch">
+      <div class="bubble user fragment" data-step="5" style="max-width:none;align-self:stretch"><div class="who"><i data-icon="user"></i>EXAMPLE PROMPT</div>Make a web page where guests pick a spa treatment and a time, and see the total price.</div>
+      <div class="block fragment" data-step="6">
+        <div class="block-title">Key idea</div>
+        <div class="block-body small">You don't need to know how to code. You need to know clearly <b>what</b> you want: the 7-step prompt again.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. An agent does things; vibe coding builds things. Click through the loop: the key skill is describing clearly and testing honestly, not typing code. Most chatbots can already show a working web page next to the chat (canvas or artifact mode).</aside>
+</section>
+
+<section class="slide">
+  <h2>Try it: a 2-minute live build</h2>
+  <div class="content">
+    <div class="cols wide-left" style="align-items:center">
+      <div class="chat">
+        <div class="bubble user fragment" data-step="1"><div class="who"><i data-icon="user"></i>YOU</div>Make a web page where guests pick a spa treatment and a time, and see the total price.</div>
+        <div class="bubble ai fragment" data-step="2"><div class="who"><i data-icon="sparkle"></i>CHATBOT</div>Here's your page: a treatment list, a time picker and a live price total. ▶ Preview</div>
+        <div class="bubble user fragment" data-step="3"><div class="who"><i data-icon="user"></i>YOU</div>Show prices in baht and add a Book button.</div>
+        <div class="bubble ai fragment" data-step="3"><div class="who"><i data-icon="sparkle"></i>CHATBOT</div>Done. Prices are now in ฿ and there's a Book button under the total.</div>
+      </div>
+      <div class="block info fragment" data-step="4">
+        <div class="block-title">Coming later in the course</div>
+        <div class="block-body">
+          <ul class="clean small">
+            <li>A full lecture on <b>Vibe Coding</b></li>
+            <li><b>Project 2:</b> build your own hospitality app with vibe coding</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. LIVE: open any chatbot that can preview web pages (canvas or artifact mode) and paste the first prompt. Show the result, then send the change request. Keep it to 2 minutes; this is only a taste. If the Wi-Fi fails, click through the slide's chat bubbles instead. Tell students that the full lecture and Project 2 build on this.</aside>
+</section>
+
+<section class="slide">
+  <h2>What changes for your future job?</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card blue fragment">
+        <h3>Tasks AI takes over or speeds up</h3>
+        <ul class="clean small" style="margin-top:12px">
+          <li>first drafts of emails, replies, reports</li>
+          <li>translation and summaries</li>
+          <li>answering routine guest questions 24/7</li>
+          <li>planning, scheduling, simple analysis</li>
+        </ul>
+      </div>
+      <div class="card hero fragment">
+        <h3>Human skills that grow in value</h3>
+        <ul class="clean small" style="margin-top:12px">
+          <li><b>empathy</b> and real hospitality</li>
+          <li><b>judgement</b>: is this right for this guest?</li>
+          <li><b>checking</b> facts before they reach a guest</li>
+          <li><b>creativity</b> and asking good questions</li>
+        </ul>
+      </div>
+    </div>
+    <div class="block mt fragment">
+      <div class="block-title">Remember the gap from Chapter 1?</div>
+      <div class="block-body small">AI is the newest <b>exponential</b> technology. Hotels and people that learn to use it early fill the gap themselves instead of being disrupted.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Message: AI rarely replaces a whole hospitality job; it replaces tasks. The people who use it well get more time for the human part of service. Link to Chapter 1: technology grows exponentially, organisations change linearly; the gap is the opportunity.</aside>
+</section>
+
+<section class="slide">
+  <h2>Your turn</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Which hotel task should you <span class="em">not</span> hand over to an AI chatbot alone?</div>
+      <ol class="options" style="max-width:860px">
+        <li><b>A</b>Drafting a reply to an online review</li>
+        <li><b>B</b>Translating the welcome letter into Chinese</li>
+        <li class="correct fragment"><b>C</b>Deciding on a refund for an upset guest and telling them in person</li>
+        <li><b>D</b>Summarising 100 reviews into the top 5 complaints</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Key idea</div>
+      <div class="block-body">AI drafts; people decide. Tasks needing <b>empathy, judgement or responsibility</b> stay human.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Hands up for A–D. A, B and D are good AI tasks as long as a person checks the result. C needs empathy (face to face with an upset guest) and responsibility (approving money). Privacy is another reason to keep a task human, e.g. anything with passport data, which leads into Part 4.</aside>
+</section>
+
+<!-- ===================================================== PART 4 -->
+<section class="slide divider" data-title="Using it well and safely">
+  <p class="tagline">Better prompts give better answers. Good habits keep you and your guests safe.</p>
+  <aside class="notes">Part 4 · ~11 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Seven steps to an effective prompt</h2>
+  <div class="content">
+    <div class="cols c4 stretch" style="gap:16px">
+      <div class="card fragment"><span class="pill pink">1</span><h3 class="mt">Describe the project</h3><p>Purpose, audience, what you need</p></div>
+      <div class="card fragment"><span class="pill pink">2</span><h3 class="mt">Give it a role</h3><p>"You are a hotel sales manager…"</p></div>
+      <div class="card fragment"><span class="pill pink">3</span><h3 class="mt">Provide context</h3><p>Background, facts, reasons</p></div>
+      <div class="card fragment"><span class="pill pink">4</span><h3 class="mt">Specify the output</h3><p>Tone, length, style, structure</p></div>
+      <div class="card fragment"><span class="pill pink">5</span><h3 class="mt">Set rules</h3><p>What to include or avoid</p></div>
+      <div class="card fragment"><span class="pill pink">6</span><h3 class="mt">Show examples</h3><p>A sample of the style you want</p></div>
+      <div class="card hero fragment"><span class="pill pink">7</span><h3 class="mt">Iterate</h3><p>Ask for changes until it is right</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Click through quickly; the next slide shows them in action. Step 7 is the one beginners skip: the first answer is a draft, so reply "shorter", "friendlier", "add a Thai line".</aside>
+</section>
+
+<section class="slide">
+  <h2>Live demo: weak vs strong prompt</h2>
+  <div class="content">
+    <div class="cols wide-right" style="gap:32px;align-items:start">
+      <div>
+        <div class="card red">
+          <h3>Weak</h3>
+          <p style="color:var(--text)">"Write a reply to a complaint."</p>
+          <p class="tiny" style="margin-top:8px">→ a generic letter that could be from any business.</p>
+        </div>
+        <div class="bubble user mt-lg fragment" data-step="2" style="max-width:none"><div class="who"><i data-icon="user"></i>THEN ITERATE</div>Make it warmer, cut it to 80 words, and add one line in Thai.</div>
+      </div>
+      <div class="fragment" data-step="1">
+        <div class="prompt">
+          <mark class="role">You are the guest relations manager of a 4-star beach resort in Phuket.</mark>
+          <mark class="context">A guest emailed that the air-con in room 512 broke overnight and they could not sleep.</mark>
+          <mark class="task">Write an email reply.</mark>
+          <mark class="output">Warm, professional tone, under 120 words.</mark>
+          <mark class="rules">Apologise once, don't blame staff, offer a room move or free late check-out. No cash refunds.</mark>
+          <mark class="example">Sign off like this: "With warm regards from Phuket".</mark>
+        </div>
+        <div class="legend mt"><mark class="role">role</mark><mark class="context">context</mark><mark class="task">task</mark><mark class="output">output</mark><mark class="rules">rules</mark><mark class="example">example</mark></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. LIVE: open any chatbot on the projector. Type the weak prompt first and read the result aloud, then paste the strong prompt and compare. Finally send the "iterate" follow-up. Ask: "Which version would you send to a real guest? Which step made the biggest difference?" (Usually context and rules.)</aside>
+</section>
+
+<section class="slide">
+  <h2>Check: what is missing?</h2>
+  <div class="content">
+    <div class="bubble user" style="max-width:none;align-self:auto"><div class="who"><i data-icon="user"></i>PROMPT</div>You are the hotel's social media manager. Write an Instagram caption for our new spa. Fun tone, under 40 words, plus 5 hashtags.</div>
+    <div class="poll mt">
+      <div class="question">Which of the 7 steps is this prompt <span class="em">missing most</span>?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>A role</li>
+        <li class="correct fragment"><b>B</b>Context: what is special about the spa</li>
+        <li><b>C</b>The output format</li>
+      </ol>
+    </div>
+    <p class="small mt fragment">Add context, e.g. "Thai herbal treatments, a rooftop view, 20% off in the opening month", and the caption stops being generic.</p>
+  </div>
+  <aside class="notes">~2 min. Hands up. The prompt has a role, a task and an output format (tone, length, hashtags), but no facts about the spa, so the AI can only write a generic caption. If time allows, run both versions live on the projector. Reminder: do not paste real personal data, which is the first rule on the next slide.</aside>
+</section>
+
+<section class="slide">
+  <h2>Use it responsibly</h2>
+  <div class="content">
+    <div class="cols c3 stretch" style="gap:20px">
+      <div class="card fragment"><h3><i data-icon="alert" class="pink"></i> Hallucinations</h3><p><b>Verify</b> facts, prices, dates and sources before you use them.</p></div>
+      <div class="card fragment"><h3><i data-icon="lock" class="pink"></i> Privacy</h3><p><b>Never paste</b> guest names, passport or card numbers, or booking details.</p></div>
+      <div class="card fragment"><h3><i data-icon="users" class="pink"></i> Bias</h3><p>Outputs can repeat <b>stereotypes</b>, e.g. about nationalities. Check that they are fair.</p></div>
+      <div class="card fragment"><h3><i data-icon="copyright" class="pink"></i> Copyright</h3><p>Generated text and images may copy others' work. <b>Check the rights</b> before commercial use.</p></div>
+      <div class="card fragment"><h3><i data-icon="video" class="pink"></i> Deepfakes</h3><p>Fake voices, videos and reviews exist. <b>Double-check</b> before acting on them.</p></div>
+      <div class="card hero fragment"><h3><i data-icon="school" class="pink"></i> In this course</h3><p>Follow the course AI rules, <b>say when you used AI</b>, and own what you submit.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Privacy is the biggest risk for hotels: what you type may be stored and used by the provider, so company tools with data protection are different from personal free accounts. Deepfake example: a cloned "manager's voice" calls the night auditor to approve an urgent money transfer. Chapter 3 goes deeper into cyber security and privacy.</aside>
+</section>
+
+<!-- ===================================================== CLOSE -->
+<section class="slide">
+  <h2>Key takeaways</h2>
+  <div class="content">
+    <ol class="steps done">
+      <li class="fragment"><span>An AI chatbot is a <b>large language model</b>: it predicts the next token, one at a time.</span></li>
+      <li class="fragment"><span>Trained in <b>3 stages</b>: read everything → learn from examples → learn from feedback. It can be <b>out of date</b> or <b>confidently wrong</b>.</span></li>
+      <li class="fragment"><span>It <b>drafts</b> text, images, translations, code and plans; <b>agents</b> take actions, and you can even build simple apps (<b>vibe coding</b>). Humans check and decide.</span></li>
+      <li class="fragment"><span>Good prompts = <b>role + context + task + output + rules + examples + iteration</b>. Verify facts, protect privacy.</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~2 min. Tick off each of today's objectives.</aside>
+</section>
+
+<section class="slide">
+  <h2>References</h2>
+  <div class="content">
+    <ul class="clean small">
+      <li>OpenAI: Introducing ChatGPT (Nov 2022)</li>
+      <li>Product pages: ChatGPT, Claude, Gemini, Microsoft Copilot, Meta AI</li>
+      <li>OpenAI Help Center: What are tokens and how to count them?</li>
+      <li>Meta AI: Introducing Meta Llama 3 (Apr 2024), size of training data</li>
+      <li>Ouyang et al. (2022), &ldquo;Training language models to follow instructions with human feedback&rdquo;, NeurIPS</li>
+      <li>Kalai et al. (2025), OpenAI: Why language models hallucinate</li>
+      <li>Karpathy (Feb 2025): &ldquo;vibe coding&rdquo; post on X</li>
+      <li>Google: <i>Google Prompting Essentials</i> (Coursera); Ng, <i>Generative AI for Everyone</i> (DeepLearning.AI, Coursera)</li>
+    </ul>
+  </div>
+  <aside class="notes">Sources for the cases and material in this chapter. No need to present: this slide is for students who want to read further.</aside>
+</section>
+
+<section class="slide">
+  <h2>Coming up · Chapter 3</h2>
+  <div class="content">
+    <div class="cols">
+      <div>
+        <div class="big">Ethics and Cybersecurity</div>
+        <p class="lead muted">Protecting guest data, common cyber-attacks, and the ethics of collecting personal information.</p>
+      </div>
+      <div>
+        <p class="small muted" style="margin-top:0">Want to go further? Recommended online courses (Coursera):</p>
+        <div class="card"><h3><i data-icon="book" class="pink"></i> Google Prompting Essentials</h3><p>Google · beginner · about 9 hours</p></div>
+        <div class="card mt"><h3><i data-icon="book" class="pink"></i> Generative AI for Everyone</h3><p>Andrew Ng, DeepLearning.AI · beginner · about 5 hours</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Both courses are beginner level and need no coding. Remind students where to find the slides and the PDF on the course website.</aside>
+</section>
+
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/slides.js"></script>
+</body>
+</html>

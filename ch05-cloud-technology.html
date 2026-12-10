@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 5 · Cloud Technology · IT for Hotel Management</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="deck"
+      data-author="Asst Prof Dr Ploy N. Pratanwanich"
+      data-footer="912 312 · IT for Hotel Management · Ch 5"
+      data-pdf="pdf/ch05-cloud-technology.pdf"
+      data-home="index.html">
+<div class="stage">
+
+<!-- ===================================================== OPENING -->
+<section class="slide title-slide">
+  <div class="logos"><img src="assets/img/chula-emblem.png" alt="Chulalongkorn University"><span class="sep"></span><img src="assets/img/suic-logo.png" alt="Silpakorn University International College"></div>
+  <div class="title-block">
+    <div class="kicker">912 312 IT for Hotel Management · Chapter 5</div>
+    <h1>Cloud Technology</h1>
+    <div class="subtitle">Renting computing power instead of owning it, and what that means for hotels</div>
+    <div class="rule"></div>
+    <div class="author">Asst Prof Dr Ploy N. Pratanwanich</div>
+    <div class="institute">Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</div>
+  </div>
+  <aside class="notes">Welcome. 60-minute session in 4 parts, following the four questions of the original deck: (1) What is cloud computing? (2) What can the cloud serve: SaaS, PaaS, IaaS. (3) Types of cloud: public, private, hybrid. (4) How the cloud is changing hospitality. Chapter 4 ended with cloud databases; today we zoom out to the whole cloud. Running example again: the fictional Siam Breeze Hotel. Multiple-choice polls throughout.</aside>
+</section>
+
+<section class="slide">
+  <h2>Your phone falls into the hotel pool…</h2>
+  <div class="content">
+    <div class="think">
+      <div class="label"><i data-icon="chat"></i> THINK · 1 MIN</div>
+      <p>Are your photos, chats and contacts gone forever?</p>
+      <p class="hint fragment">Most of you said "no": they are in Google Photos, iCloud or LINE backup. They live <b>in the cloud</b>, not on the phone.</p>
+    </div>
+    <div class="cols stretch mt-lg fragment">
+      <div class="card red">
+        <h3><i data-icon="server"></i> Siam Breeze, 2 a.m.</h3>
+        <p>Heavy rain floods the basement. The hotel's only booking server is down there. Tonight's arrivals, tomorrow's bookings and every guest bill are on it.</p>
+      </div>
+      <div class="card green">
+        <h3><i data-icon="cloud"></i> Same night, in the cloud</h3>
+        <p>The front desk opens the booking system on a laptop, or a phone at the hotel next door. Nothing is lost. The data was never in the basement.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Ask the question; take a few answers. Most students already trust the cloud with their own data without thinking about it. Then reveal the hotel version: on-premise server vs cloud. Floods in Bangkok are a real risk (2011). Today's question: what is this "cloud", and why are hotels moving into it?</aside>
+</section>
+
+<section class="slide">
+  <h2>By the end of today you can…</h2>
+  <div class="content">
+    <ol class="steps">
+      <li class="fragment"><span>explain what <b>cloud computing</b> is, and why <b>renting</b> beats <b>owning</b> for many businesses</span></li>
+      <li class="fragment"><span>tell <b>SaaS</b>, <b>PaaS</b> and <b>IaaS</b> apart, and say who manages what</span></li>
+      <li class="fragment"><span>compare <b>public</b>, <b>private</b> and <b>hybrid</b> clouds</span></li>
+      <li class="fragment"><span>describe how the cloud changes the <b>guest journey</b> and hotel management, and its <b>risks</b></span></li>
+    </ol>
+  </div>
+  <aside class="notes">~1 min. No technical background needed. Goal: when your hotel's IT team or a software salesperson says "it's a SaaS on the public cloud", you understand exactly what that means for cost, control and risk.</aside>
+</section>
+
+<!-- ===================================================== PART 1 -->
+<section class="slide divider" data-title="What is the cloud?">
+  <p class="tagline">Someone else's computers, rented over the internet.</p>
+  <aside class="notes">Part 1 · ~11 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>You already use the cloud every day</h2>
+  <div class="content">
+    <div class="cols c3" style="gap:20px">
+      <div class="node blue fragment" data-step="1"><i data-icon="mail"></i><span>Gmail</span><small>email</small></div>
+      <div class="node green fragment" data-step="1"><i data-icon="chat"></i><span>LINE</span><small>chat + backup</small></div>
+      <div class="node yellow fragment" data-step="1"><i data-icon="image"></i><span>Google Drive / Photos</span><small>files</small></div>
+      <div class="node blue fragment" data-step="2"><i data-icon="film"></i><span>Netflix</span><small>video</small></div>
+      <div class="node green fragment" data-step="2"><i data-icon="doc"></i><span>Microsoft 365</span><small>Word, Excel, Teams</small></div>
+      <div class="node yellow fragment" data-step="2"><i data-icon="pen"></i><span>Canva</span><small>design</small></div>
+    </div>
+    <div class="block mt-lg fragment" data-step="3">
+      <div class="block-title">What they have in common</div>
+      <div class="block-body">The app and your data live on the <b>provider's computers</b>. You just open it, on any device, through the <b>internet</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Ask: "Where is your Gmail stored?" Not on your phone: in Google's data centres. Log in on a friend's laptop and it's all there. That's the everyday meaning of "cloud". Businesses use the same idea for their systems.</aside>
+</section>
+
+<section class="slide">
+  <h2>So what is cloud computing?</h2>
+  <div class="content">
+    <div class="big" style="max-width:1040px">Cloud computing = renting <span class="em">shared computing resources</span> over the internet, <span class="em">when you need them</span>, and <span class="em">paying only for what you use</span>.</div>
+    <div class="cols c4 mt-lg" style="gap:16px">
+      <div class="node white fragment"><i data-icon="layers"></i><span>Applications</span></div>
+      <div class="node white fragment"><i data-icon="database"></i><span>Storage &amp; databases</span></div>
+      <div class="node white fragment"><i data-icon="chip"></i><span>Computing power</span></div>
+      <div class="node white fragment"><i data-icon="wifi"></i><span>Networking</span></div>
+    </div>
+    <p class="small muted center mt fragment">"The cloud" is not in the sky: it is thousands of servers in <b>data centres</b> run by companies such as Amazon, Microsoft and Google.</p>
+  </div>
+  <aside class="notes">~2 min. Three key ideas, highlighted in pink: shared (many customers use the same data centres), on demand (switch on and off any time), pay-per-use (like electricity or water). The four boxes are the kinds of resources you can rent; Part 2 groups them into SaaS, PaaS and IaaS.</aside>
+</section>
+
+<section class="slide">
+  <h2>Own it or rent it?</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="server"></i></div>
+        <h3>Own servers <span class="small muted">(on-premise)</span></h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>Big cost up front</b>: buy hardware and licences</li>
+          <li>Your own staff fix, update and secure it</li>
+          <li>Buy for the <b>busiest</b> day; it sits <b>idle</b> the rest of the year</li>
+          <li>Flood, fire, theft: your problem</li>
+        </ul>
+        <p class="small" style="margin-top:12px"><i>Like buying a car.</i></p>
+      </div>
+      <div class="card hero fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="cloud"></i></div>
+        <h3>Cloud</h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>Monthly bill</b>, no big purchase</li>
+          <li>The provider fixes, updates and secures it</li>
+          <li>Use more or less <b>whenever you want</b></li>
+          <li>Data copied across data centres</li>
+        </ul>
+        <p class="small" style="margin-top:12px"><i>Like calling a Grab: pay per ride.</i></p>
+      </div>
+    </div>
+    <p class="small muted center mt fragment" data-step="3">Finance words: one-off <b>capital expense (CapEx)</b> → regular <b>operating expense (OpEx)</b>.</p>
+  </div>
+  <aside class="notes">~3 min. The car vs Grab analogy: owning makes sense if you drive all day every day; renting makes sense if your need goes up and down. Hotels have very seasonal demand, which is why the cloud suits them. CapEx → OpEx is a phrase managers use a lot; easier budgeting, and you can stop paying when you stop using it. Not always cheaper: if you use a lot all the time, owning can cost less. We come back to risks in Part 2.</aside>
+</section>
+
+<section class="slide">
+  <h2>Scaling: ready for Songkran, cheap in low season</h2>
+  <div class="content">
+    <div class="cols wide-left" style="align-items:end">
+      <div>
+        <p class="small muted" style="margin:0 0 10px">Siam Breeze booking-website traffic (visitors per hour)</p>
+        <div style="position:relative">
+          <div class="bars" style="height:260px;gap:40px">
+            <div class="bar fragment" data-step="1" style="height:70px;background:var(--pastel-blue)">1×</div>
+            <div class="bar fragment" data-step="1" style="height:110px;background:var(--pastel-blue)">2×</div>
+            <div class="bar fragment" data-step="1" style="height:240px;background:var(--chula-pink);color:#fff">5×</div>
+            <div class="bar fragment" data-step="1" style="height:210px;background:var(--chula-pink);color:#fff">4×</div>
+          </div>
+          <div class="fragment" data-step="2" style="position:absolute;left:0;right:0;bottom:150px;border-top:3px dashed var(--navy)"><span class="tiny" style="position:absolute;left:0;top:-24px;font-weight:700">own server capacity</span></div>
+        </div>
+        <div class="bars-labels" style="gap:40px"><span>Low season</span><span>Weekend</span><span>Songkran</span><span>New Year</span></div>
+      </div>
+      <div>
+        <div class="card red fragment" data-step="2"><h3><i data-icon="alert"></i> Own servers</h3><p>Too small at peak: the website <b>crashes</b> on the busiest booking days. Too big the rest of the year: you pay for <b>empty capacity</b>.</p></div>
+        <div class="card green fragment mt" data-step="3"><h3><i data-icon="cloud"></i> Cloud</h3><p>Capacity <b>grows and shrinks</b> with demand, automatically. Pay for 5× only during the peak.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Numbers are illustrative. Step 1: demand. Step 2: a fixed server, sized for an average day, can't handle Songkran and New Year. Step 3: cloud capacity is "elastic": it follows the demand curve. This is called scalability or elasticity. Ask: "Which Thai websites crash on big sale days?" (concert ticket sites, 11.11 sales). Same problem.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 1</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Siam Breeze's cloud bill goes <span class="em">up in December</span> and <span class="em">down in June</span>. Which cloud idea is this?</div>
+      <ol class="options" style="max-width:900px">
+        <li><b>A</b>The hotel bought more servers for December</li>
+        <li class="correct fragment"><b>B</b>Pay-as-you-go: you pay only for what you use</li>
+        <li><b>C</b>The cloud is free in low season</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 1</div>
+      <div class="block-body">The cloud = <b>rented</b>, <b>shared</b> computing over the internet, <b>on demand</b>, <b>pay per use</b>. It turns big up-front costs into a monthly bill and scales with demand.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. A is the old on-premise way. C: the cloud is never free, you just pay less when you use less.</aside>
+</section>
+
+<!-- ===================================================== PART 2 -->
+<section class="slide divider" data-title="What can the cloud serve?">
+  <p class="tagline">SaaS, PaaS and IaaS: how much do you want to manage yourself?</p>
+  <aside class="notes">Part 2 · ~20 min. The core of today.</aside>
+</section>
+
+<section class="slide">
+  <h2>Think about where you stay</h2>
+  <div class="content">
+    <div class="cols c4 stretch" style="gap:18px">
+      <div class="card fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="tool"></i></div>
+        <h3>Build your own house</h3>
+        <p>You do <b>everything</b>: land, walls, furniture, repairs.</p>
+        <p style="margin-top:12px"><span class="pill">On-premise</span></p>
+      </div>
+      <div class="card green fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="key"></i></div>
+        <h3>Rent an empty condo</h3>
+        <p>Building is done for you. <b>You</b> bring furniture and run it.</p>
+        <p style="margin-top:12px"><span class="pill green">IaaS</span></p>
+      </div>
+      <div class="card blue fragment" data-step="3">
+        <div class="icon-lg"><i data-icon="home"></i></div>
+        <h3>Serviced apartment</h3>
+        <p>Furnished and maintained. You just <b>live your own way</b>.</p>
+        <p style="margin-top:12px"><span class="pill blue">PaaS</span></p>
+      </div>
+      <div class="card hero fragment" data-step="4">
+        <div class="icon-lg"><i data-icon="bed"></i></div>
+        <h3>Book a hotel room</h3>
+        <p>Everything is ready. You <b>just use it</b>, and pay per night.</p>
+        <p style="margin-top:12px"><span class="pill pink">SaaS</span></p>
+      </div>
+    </div>
+    <p class="small muted center mt-lg fragment" data-step="5">Left → right: <b>less work and less control</b> for you, <b>more done by the provider</b>.</p>
+  </div>
+  <aside class="notes">~3 min. A hospitality analogy for the three service models. Ask students where they would rather stay for one week (hotel) vs ten years (own house). Same logic for software: the more the provider does, the less you manage, but the less you can customise. "aaS" = "as a Service": you rent it rather than own it.</aside>
+</section>
+
+<section class="slide">
+  <h2>Who manages what?</h2>
+  <div class="content">
+    <div class="xaas">
+      <div class="col labels">
+        <h4>&nbsp;<small>&nbsp;</small></h4>
+        <div class="b">Applications</div><div class="b">Data</div><div class="b">Runtime</div><div class="b">Middleware</div><div class="b">Operating system</div><div class="b">Virtualization</div><div class="b">Servers</div><div class="b">Storage</div><div class="b">Networking</div>
+      </div>
+      <div class="col fragment" data-step="1">
+        <h4>On-premise<small>IT staff</small></h4>
+        <div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div>
+      </div>
+      <div class="col fragment" data-step="2">
+        <h4>IaaS<small>IT admins</small></h4>
+        <div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b">You</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div>
+      </div>
+      <div class="col fragment" data-step="3">
+        <h4>PaaS<small>software developers</small></h4>
+        <div class="b">You</div><div class="b">You</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div>
+      </div>
+      <div class="col fragment" data-step="4">
+        <h4>SaaS<small>end users (hotel staff)</small></h4>
+        <div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div><div class="b cp">Provider</div>
+      </div>
+    </div>
+    <p class="tiny muted center mt"><span class="swatch"></span>You manage &nbsp;&nbsp; <span class="swatch cp"></span>Cloud provider manages · In SaaS your data is still yours, but it is stored and run by the provider.</p>
+  </div>
+  <aside class="notes">~3 min. Reveal one column per click. Don't explain every layer; group them: the bottom four (networking, storage, servers, virtualization) are the "building"; the middle (operating system, middleware, runtime) is the "furniture and utilities" developers need; the top two (data, applications) are what the business actually uses. Moving right, the navy blocks climb up: the provider takes over more. Second row of each header: who typically uses that model.</aside>
+</section>
+
+<section class="slide">
+  <h2>SaaS · Software as a Service <span class="sub">Just use it, through a browser or an app</span></h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="card hero">
+        <div class="icon-lg"><i data-icon="bed"></i></div>
+        <h3>The hotel room</h3>
+        <p>You <b>subscribe</b> instead of buying and installing. The provider runs everything and updates it for you. Apps can be linked to other software through <b>APIs</b>.</p>
+      </div>
+      <div>
+        <p class="small muted" style="margin:0 0 10px">Everyday SaaS</p>
+        <div class="cols c3" style="gap:12px">
+          <div class="node white"><i data-icon="mail"></i><span>Gmail</span></div>
+          <div class="node white"><i data-icon="doc"></i><span>Microsoft 365</span></div>
+          <div class="node white"><i data-icon="film"></i><span>Netflix</span></div>
+        </div>
+        <p class="small muted fragment" style="margin:18px 0 10px">SaaS at a hotel</p>
+        <div class="cols c3 fragment" style="gap:12px">
+          <div class="node yellow"><i data-icon="hotel"></i><span>Cloud PMS</span><small>OPERA Cloud, Cloudbeds</small></div>
+          <div class="node yellow"><i data-icon="users"></i><span>CRM</span><small>guest profiles</small></div>
+          <div class="node yellow"><i data-icon="calendar"></i><span>Channel manager</span><small>sync OTAs</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. PMS = property management system: reservations, rooms, rates, billing, housekeeping, guest profiles. Oracle's OPERA Cloud is the cloud version of the PMS used by many large chains; Cloudbeds targets independent and smaller hotels. A channel manager keeps room availability in sync across Agoda, Booking.com, Expedia and the hotel's own website. Staff just log in through a browser. This is what most of you will use at work.</aside>
+</section>
+
+<section class="slide">
+  <h2>How SaaS charges you</h2>
+  <div class="content">
+    <div class="cols c3 stretch" style="gap:18px">
+      <div class="card fragment"><h3><i data-icon="eye"></i> Free, with ads</h3><p>Advertisers pay, not you. <i>Facebook, free Gmail</i></p></div>
+      <div class="card fragment"><h3><i data-icon="sparkle"></i> Freemium</h3><p>Free basic tier; pay to unlock more. <i>Canva, Spotify</i></p></div>
+      <div class="card fragment"><h3><i data-icon="calendar"></i> Flat rate</h3><p>One fixed monthly or yearly fee for everything.</p></div>
+      <div class="card fragment"><h3><i data-icon="users"></i> Per user</h3><p>Pay for each staff account. <i>Microsoft 365</i></p></div>
+      <div class="card fragment"><h3><i data-icon="layers"></i> Tiers</h3><p>Bands by number of users, storage or features. <i>Google Drive 15 GB free → paid plans</i></p></div>
+      <div class="card fragment"><h3><i data-icon="coin"></i> Usage-based</h3><p>The more you use, the more you pay: per booking, per room, per GB.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. One click per model. Hotel software is usually per room per month, per property, or per user; some booking engines take a small fee per booking (usage-based). Ask: "Which of these do you pay for yourself?" (Spotify / YouTube Premium = freemium; iCloud = storage tiers.)</aside>
+</section>
+
+<section class="slide">
+  <h2>SaaS: good news and watch-outs</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card green fragment">
+        <h3><i data-icon="check"></i> Advantages</h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>Flexible payments:</b> predictable monthly cost; cancel any time</li>
+          <li><b>Scalable:</b> add users or features on demand</li>
+          <li><b>Automatic updates</b> and security patches</li>
+          <li><b>Access anywhere</b>, on any device with internet</li>
+        </ul>
+      </div>
+      <div class="card red fragment">
+        <h3><i data-icon="alert"></i> Concerns</h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>Out of your control:</b> outages, price rises, unwanted changes</li>
+          <li><b>Hard to switch</b> vendors: data is big and in their format (lock-in)</li>
+          <li><b>Integration:</b> may not connect to your other systems</li>
+          <li><b>Data security:</b> guest data sits with a third party (PDPA, Ch 3)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Most of these also apply to PaaS and IaaS, so we won't repeat them. "Vendor lock-in" is the big business risk: years of guest history in one vendor's format makes moving expensive. Ask before signing: can we export all our data, in a standard format?</aside>
+</section>
+
+<section class="slide">
+  <h2>PaaS · Platform as a Service <span class="sub">Build your own app; the provider runs the machines</span></h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="card blue">
+        <div class="icon-lg"><i data-icon="home"></i></div>
+        <h3>The serviced apartment</h3>
+        <p>Developers get a ready platform (servers, database, tools) and only write the <b>app</b>. Usually <b>pay per use</b>.</p>
+      </div>
+      <div>
+        <p class="small fragment" style="margin:0"><b>Hotel example:</b> Siam Breeze wants its <b>own</b> mobile app for guests: order room service, book the spa, chat with reception.</p>
+        <div class="cols c4 mt fragment" style="gap:10px">
+          <div class="node white tiny"><span>Google App Engine</span></div>
+          <div class="node white tiny"><span>Azure App Service</span></div>
+          <div class="node white tiny"><span>AWS Elastic Beanstalk</span></div>
+          <div class="node white tiny"><span>Google Firebase</span></div>
+        </div>
+        <p class="small fragment" style="margin:16px 0 0"><span class="pill green">+</span> fast, simple, teams build from anywhere, no hardware to buy</p>
+        <p class="small fragment" style="margin:8px 0 0"><span class="pill red">−</span> tied to that platform's tools (lock-in), less control over how it runs</p>
+      </div>
+    </div>
+    <p class="small muted center mt-lg fragment">Coming up in <b>Chapter 7 · Vibe Coding</b>: you will build an app with AI and put it online on a platform like this.</p>
+  </div>
+  <aside class="notes">~2 min. Users of PaaS are developers, not hotel staff. Other uses from the source: business analytics dashboards, communication features (voice, video, chat), managed databases (Chapter 4), and IoT platforms (Chapter 6). The Chapter 7 teaser links to Project 2.</aside>
+</section>
+
+<section class="slide">
+  <h2>IaaS · Infrastructure as a Service <span class="sub">Rent raw servers, storage and network by the hour</span></h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="card green">
+        <div class="icon-lg"><i data-icon="key"></i></div>
+        <h3>The empty condo</h3>
+        <p>You get <b>virtual servers</b> in minutes from a dashboard. Your IT team installs and runs everything on top.</p>
+      </div>
+      <div>
+        <div class="card fragment" style="padding:16px 20px">
+          <p class="small" style="margin:0"><i data-icon="server"></i> <b>AWS EC2 · t3.medium</b> (2 CPUs, 4 GB memory)</p>
+          <p class="lead" style="margin:6px 0 0"><b>≈ US$0.04 per hour</b> <span class="small muted">(about 1–2 baht), Linux, on-demand</span></p>
+          <p class="tiny muted" style="margin:4px 0 0">Switch it off and the bill stops. Prices change; check the provider's price list.</p>
+        </div>
+        <div class="cols c4 mt fragment" style="gap:10px">
+          <div class="node white tiny"><span>AWS EC2</span></div>
+          <div class="node white tiny"><span>Google Compute</span></div>
+          <div class="node white tiny"><span>Azure VMs</span></div>
+          <div class="node white tiny"><span>DigitalOcean</span></div>
+        </div>
+        <p class="small fragment" style="margin:14px 0 0"><span class="pill green">+</span> no hardware, scale up/down, servers close to customers worldwide, provider guarantees uptime (<b>SLA</b>)</p>
+        <p class="small fragment" style="margin:8px 0 0"><span class="pill red">−</span> needs skilled IT staff; old (legacy) systems may need changes to move</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Price: AWS's on-demand rate for t3.medium in US East is about $0.0416/hour, roughly $30 a month if left on 24/7. Compare that with buying a server for tens of thousands of baht. Uses from the source: test environments, hosting websites, backup and recovery, big-data analytics. SLA = service level agreement: the provider promises, e.g., 99.9% uptime or gives credits back.</aside>
+</section>
+
+<section class="slide">
+  <h2>Anything as a Service</h2>
+  <div class="content">
+    <div class="cols wide-left">
+      <div class="cols c3" style="gap:14px">
+        <div class="node hero"><i data-icon="layers"></i><span>SaaS</span><small>software</small></div>
+        <div class="node blue"><i data-icon="code"></i><span>PaaS</span><small>platform</small></div>
+        <div class="node green"><i data-icon="server"></i><span>IaaS</span><small>infrastructure</small></div>
+        <div class="node yellow fragment"><i data-icon="database"></i><span>DBaaS</span><small>database</small></div>
+        <div class="node yellow fragment"><i data-icon="box"></i><span>STaaS</span><small>storage</small></div>
+        <div class="node yellow fragment"><i data-icon="wifi"></i><span>NaaS</span><small>network</small></div>
+      </div>
+      <div class="block fragment">
+        <div class="block-title">XaaS</div>
+        <div class="block-body">If it can be delivered over the internet and paid for by use, someone sells it "as a Service".</div>
+      </div>
+    </div>
+    <p class="small muted mt-lg fragment">Link to <b>Chapter 4</b>: a <b>cloud database</b> (DBaaS) gives Siam Breeze one Guests table that every hotel in the group can reach, without running its own database server.</p>
+  </div>
+  <aside class="notes">~1 min. Just show the pattern; no need to memorise the acronyms. The big three (SaaS, PaaS, IaaS) are what matter for this course.</aside>
+</section>
+
+<section class="slide">
+  <h2>Who runs the cloud?</h2>
+  <div class="content">
+    <div class="cols wide-left">
+      <div>
+        <p class="small muted" style="margin:0 0 14px">Share of worldwide cloud infrastructure spending (IaaS, PaaS, hosted private cloud), Q3 2026</p>
+        <div class="probs">
+          <div class="p top fragment"><b>AWS</b><div class="bar" style="width:52%"></div><span>26%</span></div>
+          <div class="p fragment"><b>Microsoft</b><div class="bar" style="width:38%"></div><span>19%</span></div>
+          <div class="p fragment"><b>Google</b><div class="bar" style="width:32%"></div><span>16%</span></div>
+          <div class="p fragment"><b>Everyone else</b><div class="bar" style="width:78%;background:var(--gray-fill)"></div><span>39%</span></div>
+        </div>
+        <p class="tiny muted" style="margin-top:12px">Source: Synergy Research Group, Oct 2026. Total market: about US$168 billion in one quarter.</p>
+      </div>
+      <div class="card fragment">
+        <h3><i data-icon="trend"></i> The trend</h3>
+        <p>Three companies hold about <b>60%</b> of the market. AWS still leads, but Microsoft and Google are growing faster, helped by demand for <b>AI</b>.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. A year earlier (Q3 2025) shares were AWS 29%, Microsoft 20%, Google 13%. The market grew about 55% in a year, largely driven by AI workloads (remember Chapter 2: chatbots run in these data centres). Tier-two providers include Oracle, Alibaba and new "neoclouds" focused on AI. For a hotel this matters because almost every SaaS you buy runs on one of these three.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 2</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Siam Breeze subscribes to <span class="em">OPERA Cloud</span>; front-desk staff log in through a browser. Which model is this?</div>
+      <ol class="options" style="max-width:900px">
+        <li><b>A</b>IaaS: the hotel rents virtual servers</li>
+        <li><b>B</b>PaaS: the hotel builds its own PMS</li>
+        <li class="correct fragment"><b>C</b>SaaS: the hotel just uses ready-made software</li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. Follow-up: "Which model would the hotel's developers use to build the guest app?" (PaaS.) "Which would the IT team use to move the old accounting server to the cloud?" (IaaS.)</aside>
+</section>
+
+<section class="slide">
+  <h2>When the cloud goes down</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="num pink" style="font-size:34px">~15 h</div><p class="lead" style="margin:0">until all AWS services were back to normal</p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>20 October 2025:</b> a DNS fault in one AWS region (Northern Virginia, US) broke its DynamoDB database service.</span></li>
+        <li class="fragment"><span>Apps built on AWS failed worldwide: <b>Snapchat, Reddit, Zoom, Venmo, Disney+, Fortnite, Alexa</b>; users also reported problems with <b>banks and airlines</b>.</span></li>
+        <li class="fragment"><span>One fault at one provider → <b>thousands of businesses</b> down at once.</span></li>
+      </ul>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">Lesson for a hotel</div>
+      <div class="block-body">The cloud is very reliable, not perfect. Have an <b>offline plan</b> (printed arrivals list, manual check-in), check the vendor's <b>SLA</b>, and know where your <b>backups</b> are.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Sources: Engadget; ThousandEyes outage analysis. AWS said the trigger was DNS resolution issues for the regional DynamoDB endpoints in US-EAST-1. Problems began around 3 a.m. US Eastern time; AWS reported all services normal by about 3 p.m. Pacific. Point: the cloud concentrates risk. This is the flip side of "the provider manages it". Many hotels keep a printed in-house list every night for exactly this reason.</aside>
+</section>
+
+<!-- ===================================================== PART 3 -->
+<section class="slide divider" data-title="Types of cloud">
+  <p class="tagline">Who owns the data centre, and who else is in it?</p>
+  <aside class="notes">Part 3 · ~6 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Public, private or hybrid?</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card blue fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="globe"></i></div>
+        <h3>Public cloud</h3>
+        <p>Owned by a <b>third party</b> (AWS, Microsoft, Google) and shared by many customers.</p>
+        <p class="small" style="margin-top:10px"><span class="pill green">+</span> huge scale, low start-up cost</p>
+        <p class="small" style="margin-top:6px"><span class="pill red">−</span> less control</p>
+        <p class="small" style="margin-top:10px"><i>Like the airport shuttle bus.</i></p>
+      </div>
+      <div class="card yellow fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="lock"></i></div>
+        <h3>Private cloud</h3>
+        <p>Owned and run by <b>one organisation</b> for its own staff, partners or customers.</p>
+        <p class="small" style="margin-top:10px"><span class="pill green">+</span> full control, highly secure</p>
+        <p class="small" style="margin-top:6px"><span class="pill red">−</span> expensive, you run it</p>
+        <p class="small" style="margin-top:10px"><i>Like the hotel's own limousine.</i></p>
+      </div>
+      <div class="card hero fragment" data-step="3">
+        <div class="icon-lg"><i data-icon="link"></i></div>
+        <h3>Hybrid cloud</h3>
+        <p><b>Public + private</b>, connected. Sensitive data stays private; the rest uses the public cloud.</p>
+        <p class="small" style="margin-top:10px"><span class="pill green">+</span> balance of control and scale</p>
+        <p class="small" style="margin-top:6px"><span class="pill red">−</span> more complex to manage</p>
+        <p class="small" style="margin-top:10px"><i>Limo for VIPs, shuttle for everyone else.</i></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Public cloud hides the details of the data centre from you and scales easily. Private cloud (often on-premise) is a highly controlled environment not open to the public: banks, governments, some large hotel groups for payment data. Hybrid is common in practice. Many companies also use more than one public provider (multi-cloud) to reduce outage risk; link to the last slide.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 3</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">A hotel group keeps <span class="em">card payment data</span> on its own servers, but runs its booking website on Google Cloud. Which type of cloud?</div>
+      <ol class="options" style="max-width:900px">
+        <li><b>A</b>Public</li>
+        <li><b>B</b>Private</li>
+        <li class="correct fragment"><b>C</b>Hybrid</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Parts 2 &amp; 3</div>
+      <div class="block-body"><b>SaaS</b> = use it, <b>PaaS</b> = build on it, <b>IaaS</b> = rent the machines. <b>Public</b> = shared, <b>private</b> = yours alone, <b>hybrid</b> = both. More convenience = less control.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. Sensitive data private + public website = hybrid.</aside>
+</section>
+
+<!-- ===================================================== PART 4 -->
+<section class="slide divider" data-title="The cloud in hospitality">
+  <p class="tagline">From the first search to the online review.</p>
+  <aside class="notes">Part 4 · ~14 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>The cloud along the guest journey</h2>
+  <div class="content">
+    <div class="flow stretch" style="gap:12px">
+      <div class="card blue fragment" data-step="1">
+        <h3><i data-icon="search"></i> Pre-arrival</h3>
+        <ul class="clean tiny" style="margin-top:8px">
+          <li><b>Cloud CRM</b> learns why guests travel</li>
+          <li><b>Personal offers</b> by web, app, email</li>
+          <li><b>Predictive analytics</b> anticipate needs</li>
+        </ul>
+      </div>
+      <div class="arrow fragment" data-step="2"></div>
+      <div class="card green fragment" data-step="2">
+        <h3><i data-icon="key"></i> Arrival</h3>
+        <ul class="clean tiny" style="margin-top:8px">
+          <li><b>Flight delayed?</b> The system alerts the hotel</li>
+          <li><b>Mobile check-in</b>, digital key</li>
+          <li>Staff see the guest profile on a tablet</li>
+        </ul>
+      </div>
+      <div class="arrow fragment" data-step="3"></div>
+      <div class="card yellow fragment" data-step="3">
+        <h3><i data-icon="bed"></i> Stay</h3>
+        <ul class="clean tiny" style="margin-top:8px">
+          <li><b>Targeted upsells</b> from past stays</li>
+          <li><b>Smart room</b>: voice, sensors</li>
+          <li><b>Predictive maintenance</b>: the air-con reports a fault itself</li>
+        </ul>
+      </div>
+      <div class="arrow fragment" data-step="4"></div>
+      <div class="card fragment" data-step="4">
+        <h3><i data-icon="thumbup"></i> Departure</h3>
+        <ul class="clean tiny" style="margin-top:8px">
+          <li><b>Automatic check-out</b> and e-folio</li>
+          <li><b>Chatbot</b> collects feedback</li>
+          <li><b>Online review</b> tracking in real time</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted center mt-lg fragment" data-step="5">Every step needs the <b>same guest data</b>, reachable from <b>anywhere</b>. That is what the cloud provides.</p>
+  </div>
+  <aside class="notes">~4 min. One stage per click; ask students for their own experience at each stage (Agoda offers, LINE check-in, digital keys). Predictive maintenance and smart rooms are Internet of Things (Chapter 6), with the data processed in the cloud. Chatbots and predictive analytics are AI (Chapter 2) running in the cloud. Source: Deloitte, Cloud computing in the hospitality industry.</aside>
+</section>
+
+<section class="slide">
+  <h2>Behind the scenes: what managers get</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="coin"></i></div>
+        <h3>Lower IT cost</h3>
+        <p>No server room at <b>each property</b>. One system, centrally hosted and maintained.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="chart"></i></div>
+        <h3>One view of the group</h3>
+        <p><b>Near-real-time</b> data on occupancy, food cost, inventory, labour and schedules for every hotel.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="shield"></i></div>
+        <h3>Security &amp; backup</h3>
+        <p>Data stored off-site by specialists; nothing lost in a flood or fire.</p>
+      </div>
+    </div>
+    <div class="block info mt-lg fragment">
+      <div class="block-title">Ease of doing business</div>
+      <div class="block-body">Cloud systems connect to each other through APIs, even from different vendors: PMS ↔ channel manager ↔ POS ↔ accounting.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Back to the hook: the basement flood. With a cloud PMS, the general manager can check occupancy for all properties from a phone. A group with 20 hotels no longer needs 20 server rooms and 20 IT teams.</aside>
+</section>
+
+<section class="slide">
+  <h2>What hotel groups actually use</h2>
+  <div class="content">
+    <div class="cols">
+      <div>
+        <h3 style="margin:0 0 12px">Service model</h3>
+        <div class="probs">
+          <div class="p top fragment" data-step="1"><b>SaaS</b><div class="bar" style="width:82%"></div><span>82%</span></div>
+          <div class="p fragment" data-step="1"><b>IaaS</b><div class="bar" style="width:15%"></div><span>15%</span></div>
+          <div class="p fragment" data-step="1"><b>PaaS</b><div class="bar" style="width:3%"></div><span>3%</span></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 12px">Deployment</h3>
+        <div class="probs">
+          <div class="p top fragment" data-step="2"><b>Public</b><div class="bar" style="width:89%"></div><span>89%</span></div>
+          <div class="p fragment" data-step="2"><b>Hybrid</b><div class="bar" style="width:8%"></div><span>8%</span></div>
+          <div class="p fragment" data-step="2"><b>Private</b><div class="bar" style="width:3%"></div><span>3%</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="small muted mt-lg">Study of <b>4 hotel groups</b> (about 300 hotels in Europe, Africa and the Middle East); IT directors and managers interviewed. Vella et al., 2018.</p>
+    <p class="small center fragment" data-step="3"><b>Hotels mostly buy ready-made software (SaaS) on the public cloud.</b> They rarely build or run their own.</p>
+  </div>
+  <aside class="notes">~2 min. Exact figures: SaaS 82.43%, IaaS 14.86%, PaaS 2.70%; public 89.19%, hybrid 8.11%, private 2.7%. Interpretation: hotels are not software companies, so they rent finished software. That's why understanding SaaS contracts, pricing and lock-in is a hotel manager's job, not only IT's.</aside>
+</section>
+
+<section class="slide">
+  <h2>What hotel IT managers said</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card green fragment">
+        <h3><i data-icon="thumbup"></i> Top benefits</h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>No hardware</b> to maintain on site</li>
+          <li><b>Security</b> and compliance (e.g. card-payment rules)</li>
+          <li><b>24/7 support</b> backed by an SLA</li>
+          <li><b>Scalability</b>, no software upgrades to worry about</li>
+          <li><b>Work from anywhere</b></li>
+        </ul>
+      </div>
+      <div class="card red fragment">
+        <h3><i data-icon="alert"></i> Top challenges</h3>
+        <ul class="clean small" style="margin-top:10px">
+          <li><b>Depends on the internet</b> and the vendor</li>
+          <li>One problem can hit <b>every hotel at once</b></li>
+          <li><b>Data privacy</b> and where data is stored</li>
+          <li><b>Monthly costs</b> keep coming (OpEx)</li>
+          <li><b>Switching providers</b> is not easy</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Condensed from the study's ranking tables (benefits and challenges by role: consultant, influencer, decision maker). Notice the challenges match today's outage story and the SaaS concerns slide. The decision is a trade-off, not a yes/no.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 4</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">The air-con in room 512 reports a fault to the cloud, and a technician is sent <span class="em">before the guest complains</span>. What is this?</div>
+      <ol class="options" style="max-width:900px">
+        <li><b>A</b>Targeted upsell</li>
+        <li class="correct fragment"><b>B</b>Predictive maintenance</li>
+        <li><b>C</b>Online review management</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 4</div>
+      <div class="block-body">The cloud links the whole guest journey and gives managers one view of every hotel. Most hotels use <b>SaaS</b> on the <b>public cloud</b>, and must manage the risks: internet, vendor, privacy.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. B, and it is also a preview of Chapter 6: the air-con is an IoT device.</aside>
+</section>
+
+<!-- ===================================================== CLOSE -->
+<section class="slide">
+  <h2>Key takeaways</h2>
+  <div class="content">
+    <ol class="steps done">
+      <li class="fragment"><span>The <b>cloud</b> = renting shared computing over the internet, <b>on demand</b>, <b>pay per use</b>: CapEx becomes OpEx and capacity follows demand.</span></li>
+      <li class="fragment"><span><b>SaaS</b> = use it (hotel room) · <b>PaaS</b> = build on it (serviced apartment) · <b>IaaS</b> = rent the machines (empty condo).</span></li>
+      <li class="fragment"><span><b>Public</b>, <b>private</b> or <b>hybrid</b>: a trade-off between scale and control.</span></li>
+      <li class="fragment"><span>Hotels mostly use <b>SaaS on the public cloud</b> across the guest journey. Plan for outages, lock-in and privacy.</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~2 min. Tick off each part. Back to the hook: with a cloud PMS, the basement flood is a bad night for the building, not for the business.</aside>
+</section>
+
+<section class="slide">
+  <h2>References</h2>
+  <div class="content">
+    <ul class="clean small">
+          <li>Kirsch &amp; Hurwitz (2020), <i>Cloud Computing For Dummies</i>; McHaney (2021), <i>Cloud Technologies</i></li>
+          <li>TechTarget: What is SaaS / PaaS / IaaS?; LeanIX, BMC: IaaS vs PaaS vs SaaS</li>
+          <li>Investopedia, Cloudflare, Salesforce: What is SaaS?</li>
+          <li>Deloitte: Cloud computing in the hospitality industry</li>
+          <li>Vella, Yang, Anwar &amp; Jin (2018), Adoption of cloud computing in hotel industry as emerging services, iConference</li>
+          <li>Synergy Research Group (Oct 2026): Q3 cloud market</li>
+          <li>Engadget / AWS: US-EAST-1 outage, 20 Oct 2025</li>
+          <li>Oracle: OPERA Cloud PMS; AWS: EC2 on-demand pricing</li>
+        </ul>
+  </div>
+  <aside class="notes">Sources for the cases and material in this chapter. No need to present: this slide is for students who want to read further.</aside>
+</section>
+
+<section class="slide">
+  <h2>Coming up · Chapter 6</h2>
+  <div class="content">
+    <div>
+        <div class="big">Internet of Things</div>
+        <p class="lead muted">Smart rooms, sensors and connected devices, all sending their data to the cloud.</p>
+      </div>
+  </div>
+  <aside class="notes">~1 min. Next chapter: Internet of Things. Remind students where to find the slides and PDF on the course website.</aside>
+</section>
+
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/slides.js"></script>
+</body>
+</html>

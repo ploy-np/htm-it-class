@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 6 · Internet of Things · IT for Hotel Management</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="deck"
+      data-author="Asst Prof Dr Ploy N. Pratanwanich"
+      data-footer="912 312 · IT for Hotel Management · Ch 6"
+      data-pdf="pdf/ch06-internet-of-things.pdf"
+      data-home="index.html">
+<div class="stage">
+
+<!-- ===================================================== OPENING -->
+<section class="slide title-slide">
+  <div class="logos"><img src="assets/img/chula-emblem.png" alt="Chulalongkorn University"><span class="sep"></span><img src="assets/img/suic-logo.png" alt="Silpakorn University International College"></div>
+  <div class="title-block">
+    <div class="kicker">912 312 IT for Hotel Management · Chapter 6</div>
+    <h1>Internet of Things</h1>
+    <div class="subtitle">When everyday things go online, and what that means for a hotel</div>
+    <div class="rule"></div>
+    <div class="author">Asst Prof Dr Ploy N. Pratanwanich</div>
+    <div class="institute">Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</div>
+  </div>
+  <aside class="notes">Welcome. 60-minute session in 4 parts. (1) What is IoT? (2) IoT in the hotel. (3) How it works: the IoT ecosystem. (4) Challenges and security. Running example: Yuki returns to the Siam Breeze Hotel from Chapter 4. Last time her data sat in a database; today the hotel's things sense her and act for her. Multiple-choice polls throughout; no pair work.</aside>
+</section>
+
+<section class="slide">
+  <h2>How many "things" have you used today?</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Since you woke up, how many <span class="em">internet-connected things</span> have you used? <span class="small muted">(Not counting your phone or laptop.)</span></div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>None</li>
+        <li><b>B</b>1–2</li>
+        <li><b>C</b>3–5</li>
+        <li><b>D</b>6 or more</li>
+      </ol>
+    </div>
+    <div class="fragment mt-lg">
+      <p class="small muted" style="margin:0 0 10px">Probably more than you think:</p>
+      <p style="margin:0;display:flex;gap:10px;flex-wrap:wrap">
+        <span class="pill blue"><i data-icon="watch"></i> smartwatch</span>
+        <span class="pill blue"><i data-icon="key"></i> condo keycard</span>
+        <span class="pill blue"><i data-icon="tag"></i> BTS / MRT gate</span>
+        <span class="pill blue"><i data-icon="thermo"></i> air-con app</span>
+        <span class="pill blue"><i data-icon="taxi"></i> Grab driver's GPS</span>
+        <span class="pill blue"><i data-icon="car"></i> M-Flow / Easy Pass toll</span>
+        <span class="pill blue"><i data-icon="camera"></i> CCTV at the gate</span>
+      </p>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Hands up for each option. There is no right answer. Then reveal the list and ask students to recount: most will move up a category. Point out that none of these look like computers, yet each one senses something and sends data over a network. That is IoT. We'll come back to keycards in Part 4.</aside>
+</section>
+
+<section class="slide">
+  <h2>By the end of today you can…</h2>
+  <div class="content">
+    <ol class="steps">
+      <li class="fragment"><span>explain what <b>IoT</b> is, using the loop <b>Sense → Send → Think → Act</b></span></li>
+      <li class="fragment"><span>describe how hotels use IoT for <b>guests</b> (smart rooms) and for <b>staff</b> (smart operations)</span></li>
+      <li class="fragment"><span>name the <b>five layers</b> of an IoT ecosystem and follow one signal through them</span></li>
+      <li class="fragment"><span>spot the <b>challenges and security risks</b> of connected devices, and the first steps to reduce them</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~1 min. No electronics or programming needed. The aim: when a vendor tries to sell your hotel "smart rooms", you understand what you're buying, what it needs, and what can go wrong.</aside>
+</section>
+
+<!-- ===================================================== PART 1 -->
+<section class="slide divider" data-title="What is IoT?">
+  <p class="tagline">Ordinary things that sense, connect and act.</p>
+  <aside class="notes">Part 1 · ~12 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Internet of Things (IoT)</h2>
+  <div class="content">
+    <div class="block">
+      <div class="block-title">Definition</div>
+      <div class="block-body">Everyday <b>things</b> connected to the internet so they can <b>collect data</b>, <b>control a process</b>, or <b>exchange information</b> with other devices.</div>
+    </div>
+    <div class="flow mt-lg" style="gap:14px">
+      <div class="node fragment" data-step="1"><i data-icon="bed"></i><span>A thing</span><small>lamp, lock, AC, minibar</small></div>
+      <div class="arrow short fragment" data-step="2"></div>
+      <div class="node blue fragment" data-step="2"><i data-icon="sensor"></i><span>+ sensors</span><small>so it can notice</small></div>
+      <div class="arrow short fragment" data-step="3"></div>
+      <div class="node green fragment" data-step="3"><i data-icon="wifi"></i><span>+ connection</span><small>so it can talk</small></div>
+      <div class="arrow short fragment" data-step="4"></div>
+      <div class="node hero fragment" data-step="4"><i data-icon="sparkle"></i><span>A smart thing</span><small>it reports and reacts</small></div>
+    </div>
+    <p class="small muted center mt-lg fragment" data-step="5">From a <b>smart speaker</b> in a guest room to <b>sensors in a factory</b>: same idea, different scale.</p>
+  </div>
+  <aside class="notes">~2 min. Source deck p4. The "thing" is any object: a lamp is just a lamp until you add a sensor (it notices) and a connection (it can tell someone, or be told what to do). Examples: Amazon Alexa and Google Home at the consumer end; industrial machines that report when they need servicing at the other end.</aside>
+</section>
+
+<section class="slide">
+  <h2>Every IoT system runs one loop</h2>
+  <div class="content">
+    <div class="flow stretch" style="gap:12px">
+      <div class="card blue fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="sensor"></i></div>
+        <h3>1 · Sense</h3>
+        <p>A motion sensor notices <b>no one</b> has moved in room 812 for 20 minutes.</p>
+      </div>
+      <div class="arrow fragment" data-step="2"></div>
+      <div class="card green fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="wifi"></i></div>
+        <h3>2 · Send</h3>
+        <p>It sends that reading over the network to the hotel's system.</p>
+      </div>
+      <div class="arrow fragment" data-step="3"></div>
+      <div class="card yellow fragment" data-step="3">
+        <div class="icon-lg"><i data-icon="gear"></i></div>
+        <h3>3 · Think</h3>
+        <p>A rule decides: <i>keycard out + no motion = room empty</i>.</p>
+      </div>
+      <div class="arrow fragment" data-step="4"></div>
+      <div class="card hero fragment" data-step="4">
+        <div class="icon-lg"><i data-icon="bolt"></i></div>
+        <h3>4 · Act</h3>
+        <p>The AC switches to <b>eco mode</b> and the lights turn off.</p>
+      </div>
+    </div>
+    <div class="block mt-lg fragment" data-step="5">
+      <div class="block-title">Key idea</div>
+      <div class="block-body"><b>Sense → Send → Think → Act.</b> If you can find these four steps, you have found an IoT system.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. This is the one idea to remember from today. Ask: "Where is the loop in a Grab ride?" Sense: the driver's phone GPS. Send: over mobile data. Think: Grab matches drivers and estimates arrival. Act: your app updates the map. Energy management like this is one of the main reasons hotels invest in IoT: an empty room with full AC is wasted money.</aside>
+</section>
+
+<section class="slide">
+  <h2>Sensors notice, actuators act</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card blue fragment">
+        <div class="icon-lg"><i data-icon="eye"></i></div>
+        <h3>Sensors <span class="small muted">· the senses</span></h3>
+        <p>Gather data from the world around them and turn it into a signal.</p>
+        <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill"><i data-icon="thermo"></i> temperature</span><span class="pill"><i data-icon="users"></i> motion</span><span class="pill"><i data-icon="lock"></i> door open</span><span class="pill"><i data-icon="bulb"></i> light</span><span class="pill"><i data-icon="health"></i> heart rate</span></p>
+      </div>
+      <div class="card hero fragment">
+        <div class="icon-lg"><i data-icon="gear"></i></div>
+        <h3>Actuators <span class="small muted">· the muscles</span></h3>
+        <p>Receive a command and <b>cause a physical action</b>.</p>
+        <p style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><span class="pill"><i data-icon="lock"></i> door lock</span><span class="pill"><i data-icon="layers"></i> curtain motor</span><span class="pill"><i data-icon="bulb"></i> light switch</span><span class="pill"><i data-icon="thermo"></i> AC valve</span></p>
+      </div>
+    </div>
+    <p class="lead center mt-lg fragment">Sensors <b>sense</b>. Actuators <b>act</b>. The network and software sit in between.</p>
+  </div>
+  <aside class="notes">~2 min. Source deck p15. Actuators work in the opposite direction from sensors. Many devices have both: a smart thermostat senses the temperature (sensor) and turns the cooling up or down (actuator). Ask: "Is a smartwatch a sensor or an actuator?" Mostly sensors (heart rate, steps), plus a small actuator: the vibration motor.</aside>
+</section>
+
+<section class="slide">
+  <h2>IoT is already everywhere, in Thailand too</h2>
+  <div class="content">
+    <div class="cols wide-right" style="align-items:center">
+      <div class="fragment" data-step="5">
+        <div class="stat">
+          <div class="num pink">≈21 B</div>
+          <p class="lead" style="margin:0">connected IoT devices worldwide in 2025 (forecast)</p>
+        </div>
+        <p class="small muted" style="margin-top:14px">18.5 B in 2024 → about <b>39 B by 2030</b>. Phones and computers are <b>not</b> counted.</p>
+      </div>
+      <div class="cols" style="gap:14px">
+        <div class="card fragment" data-step="1"><h3><i data-icon="watch" class="pink"></i> Wearables</h3><p>Smartwatches track steps, sleep and heart rate.</p></div>
+        <div class="card fragment" data-step="2"><h3><i data-icon="taxi" class="pink"></i> Grab live tracking</h3><p>The driver's GPS updates your map every few seconds.</p></div>
+        <div class="card fragment" data-step="3"><h3><i data-icon="car" class="pink"></i> M-Flow tolls</h3><p>Cameras + AI read number plates: no stopping at the gate (Motorway 9, since 2022).</p></div>
+        <div class="card fragment" data-step="4"><h3><i data-icon="house" class="pink"></i> Smart home</h3><p>Smart plugs, air-con apps and PM2.5 air-quality sensors.</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. One card per click, then the number. Source for the device count: IoT Analytics, State of IoT 2025: 18.5 billion connected IoT devices in 2024, expected 21.1 billion by end of 2025 and about 39 billion in 2030. That is more than two devices for every person on Earth, without counting phones. M-Flow: Department of Highways' barrier-free toll; cameras with automatic licence-plate recognition, first on Motorway 9 in Feb 2022, now expanding. Ask: "Which of these have you used this week?"</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 1</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">The motor that <span class="em">opens the curtains</span> when Yuki taps her phone is a…</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>Sensor</li>
+        <li class="correct fragment"><b>B</b>Actuator</li>
+        <li><b>C</b>Gateway</li>
+        <li><b>D</b>Database</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 1</div>
+      <div class="block-body">IoT = everyday things + <b>sensors</b> + a <b>connection</b>. Every system runs the loop <b>Sense → Send → Think → Act</b>. Sensors notice; <b>actuators</b> act.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. The motor causes a physical action, so it's an actuator. A gateway is coming in Part 3.</aside>
+</section>
+
+<!-- ===================================================== PART 2 -->
+<section class="slide divider" data-title="IoT in the hotel">
+  <p class="tagline">Smart rooms for guests, smart operations for staff.</p>
+  <aside class="notes">Part 2 · ~14 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Smart hotel vs smart room</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card blue fragment">
+        <div class="icon-lg"><i data-icon="hotel"></i></div>
+        <h3>Smart hotel</h3>
+        <p>Connected devices across the <b>whole property</b> create a <b>better guest experience</b> and a <b>streamlined operation</b> for staff and managers.</p>
+        <p class="small" style="margin-top:10px"><i>Lobby, kitchen, laundry, plant room, car park…</i></p>
+      </div>
+      <div class="card hero fragment">
+        <div class="icon-lg"><i data-icon="bed"></i></div>
+        <h3>Smart room</h3>
+        <p>Gives the <b>guest control</b> of their own environment: lights, temperature, door lock, curtains, TV, and more, by app, voice or one panel.</p>
+        <p class="small" style="margin-top:10px"><i>The part the guest actually sees.</i></p>
+      </div>
+    </div>
+    <p class="lead center mt-lg fragment">A smart room is <b>one part</b> of a smart hotel.</p>
+  </div>
+  <aside class="notes">~2 min. Source deck p6. The smart room is the guest-facing part; the smart hotel includes everything behind the scenes, which we'll see in two slides. The original deck showed a video of a smart room where the walls display the guest's name and the lighting changes to a "relax" scene: that's the experience side.</aside>
+</section>
+
+<section class="slide">
+  <h2>Yuki's smart stay at Siam Breeze</h2>
+  <div class="content">
+    <div class="flow stretch" style="gap:12px">
+      <div class="card fragment" data-step="1">
+        <div class="icon-lg"><i data-icon="computer"></i></div>
+        <h3>1 · Check-in</h3>
+        <p>A <b>self-service kiosk</b> in the lobby: no queue at reception, like airport check-in.</p>
+      </div>
+      <div class="arrow fragment" data-step="2"></div>
+      <div class="card fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="smartphone"></i></div>
+        <h3>2 · Mobile key</h3>
+        <p>Her <b>phone opens the door</b> to room 812. No plastic card.</p>
+      </div>
+      <div class="arrow fragment" data-step="3"></div>
+      <div class="card hero fragment" data-step="3">
+        <div class="icon-lg"><i data-icon="sparkle"></i></div>
+        <h3>3 · The room knows her</h3>
+        <p>Her saved preferences load: lights, <b>22 °C</b>, water temperature, curtains, TV, food menu.</p>
+      </div>
+      <div class="arrow fragment" data-step="4"></div>
+      <div class="card green fragment" data-step="4">
+        <div class="icon-lg"><i data-icon="bolt"></i></div>
+        <h3>4 · She goes out</h3>
+        <p>The room notices it's empty and switches to <b>energy-saving mode</b>.</p>
+      </div>
+    </div>
+    <div class="block info mt-lg fragment" data-step="5">
+      <div class="block-title">Remember Chapter 4</div>
+      <div class="block-body">"22 °C, soft pillow, high floor" comes from Yuki's <b>guest profile in the database</b>. IoT is how the room <b>acts</b> on it.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Source deck pp9–10: automated check-in, and smart room customisation (lighting, room temperature, water temperature, motorised curtains and shades, smart TVs, food menus). Walk through Yuki's stay as a story. Ask at step 3: "How does the room know her preferences?" From her profile, stored in the database (Chapter 4), possibly in the cloud (Chapter 5). Step 4 is the Sense → Send → Think → Act loop from Part 1.</aside>
+</section>
+
+<section class="slide">
+  <h2>Case: Hilton's Connected Room</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="icon-lg" style="font-size:64px;color:var(--chula-pink)"><i data-icon="smartphone"></i></div><p class="lead" style="margin:0">The guest's phone becomes the <b>room remote</b></p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>Dec 2017:</b> Hilton announces the "Connected Room" and starts testing it at one hotel in Memphis, USA.</span></li>
+        <li class="fragment"><span><b>From 2018:</b> rolled out at selected hotels. Guests use the <b>Hilton Honors app</b> to control the <b>TV, lights and temperature</b>.</span></li>
+        <li class="fragment"><span>The app <b>remembers</b> favourite TV channels and settings for the next stay.</span></li>
+        <li class="fragment"><span>Guests <b>without the app</b> still get a simple remote and on-screen controls.</span></li>
+      </ul>
+    </div>
+    <div class="block example mt-lg fragment">
+      <div class="block-title">Lessons</div>
+      <div class="block-body">Guests already carry the best remote: their phone. Preferences follow the guest <b>from stay to stay</b>. And always keep a <b>non-app option</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Sources: Hilton announcement via Hospitality Net and Skift (Dec 2017; rollout updates 2018). Hilton called it the first "mobile-centric" hotel room. It is only available at selected properties, not every Hilton. The non-app option links to Chapter 3's ethics: don't force guests to install an app or share data to use their own room.</aside>
+</section>
+
+<section class="slide">
+  <h2>Behind the scenes: IoT for staff</h2>
+  <div class="content">
+    <div class="cols c3 stretch" style="gap:18px">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="map"></i></div>
+        <h3>Asset tracking</h3>
+        <p>Tags on <b>luggage trolleys</b> and <b>housekeeping carts</b> show where they are. No more searching every floor.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="bolt"></i></div>
+        <h3>Energy management</h3>
+        <p><b>Occupancy sensors</b> control AC and lights in rooms, corridors and meeting rooms. Lower bills, greener hotel.</p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="tool"></i></div>
+        <h3>Predictive maintenance</h3>
+        <p>A sensor flags an AC or minibar fault <b>before</b> the guest complains. Engineering fixes it between stays.</p>
+      </div>
+    </div>
+    <p class="lead center mt-lg fragment">Guests notice the smart room. Managers notice the <b>savings</b>.</p>
+  </div>
+  <aside class="notes">~2 min. Asset tracking is from the source deck (p9). Energy and maintenance are the business case managers care about: AC is usually one of the largest energy costs in a Thai hotel. Other examples: leak sensors in bathrooms, fridge temperature sensors in the kitchen (food safety), people counters in the lobby and restaurant. Ask: "Which department would you give IoT to first?"</aside>
+</section>
+
+<section class="slide">
+  <h2>Case: the robot hotel that "fired" its robots</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="num pink">½</div><p class="lead" style="margin:0">of its <b>243 robots</b> retired</p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>Henn na Hotel, Japan</b> (opened 2015) was famous for robot staff, including <b>dinosaur robots</b> at check-in.</span></li>
+        <li class="fragment"><span><b>Jan 2019:</b> it was reported to have retired more than half of them.</span></li>
+        <li class="fragment"><span>Problems: check-in robots <b>couldn't copy passports</b>, so humans had to step in; luggage robots couldn't reach most rooms.</span></li>
+        <li class="fragment"><span>The robots created <b>more work</b> for staff, not less.</span></li>
+      </ul>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">Lesson</div>
+      <div class="block-body">Technology must solve a <b>real problem</b> for guests or staff, not just look futuristic. Start with the problem, then pick the tech.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Sources: Wall Street Journal (Jan 2019), reported by NPR and others. Details vary slightly between reports; say "reported". Other complaints: an in-room voice assistant woke guests up by answering their snoring. The hotel still uses some robots: the lesson is not "robots are bad", it's "fit the technology to the job". Link back to Chapter 1: digital transformation is about the business, not the gadget.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 2</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Which of these is a <span class="em">staff-side</span> (smart hotel) use of IoT, rather than a smart-room feature?</div>
+      <ol class="options" style="max-width:820px">
+        <li><b>A</b>The guest dims the lights from the hotel app</li>
+        <li class="correct fragment"><b>B</b>Housekeeping sees where every cleaning cart is on a map</li>
+        <li><b>C</b>The TV shows the guest's favourite channels</li>
+        <li><b>D</b>The guest opens the door with their phone</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 2</div>
+      <div class="block-body"><b>Smart room</b>: the guest controls their space and preferences follow them. <b>Smart hotel</b>: tracking, energy and maintenance for staff. Start from a <b>real problem</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. A, C and D are all things the guest uses in their room. B helps staff run the hotel.</aside>
+</section>
+
+<!-- ===================================================== PART 3 -->
+<section class="slide divider" data-title="How it works: the IoT ecosystem">
+  <p class="tagline">Five layers between a sensor and a smartphone.</p>
+  <aside class="notes">Part 3 · ~12 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Five layers: data flows up, commands flow down</h2>
+  <div class="content">
+    <div class="stack">
+      <div class="layer y fragment" data-step="5"><div class="name">5 · User interface<small>what people see and touch</small></div>
+        <div class="blocks"><div>Guest app</div><div>Room panel</div><div>Voice assistant</div><div>Staff dashboard</div></div></div>
+      <div class="layer g fragment" data-step="4"><div class="name">4 · Analytics &amp; data<small>make sense of it, decide</small></div>
+        <div class="blocks"><div>Rules &amp; alerts</div><div>Reports</div><div>AI predictions</div><div>Database</div></div></div>
+      <div class="layer bl fragment" data-step="3"><div class="name">3 · IoT cloud<small>where the "smart stuff" happens</small></div>
+        <div class="blocks"><div>Store</div><div>Process</div><div>Connect all parts</div></div></div>
+      <div class="layer fragment" data-step="2"><div class="name">2 · Connectivity<small>move the data safely</small></div>
+        <div class="blocks"><div>Wi-Fi</div><div>Bluetooth</div><div>RFID / NFC</div><div>Cellular</div><div>Gateways</div></div></div>
+      <div class="layer y fragment" data-step="1"><div class="name">1 · Sensing &amp; embedded<small>the devices themselves</small></div>
+        <div class="blocks"><div>Sensors</div><div>Actuators</div><div>Tiny chips</div></div></div>
+    </div>
+  </div>
+  <aside class="notes">~4 min. Source deck pp13–20. Build from the bottom, one layer per click. (1) Sensors and actuators with a small embedded chip. (2) Connectivity: protocols are the "languages" devices use; gateways translate between them. (3) The cloud is where the smart stuff happens: the high-performance facility that ties the ecosystem together (Chapter 5). (4) Analytics turns lots of readings into decisions, and stores them in a database (Chapter 4). (5) The user interface: the more user-friendly, the easier for guests and staff. Data flows up from sensors to people; commands flow down from people to actuators.</aside>
+</section>
+
+<section class="slide">
+  <h2>Follow one tap through the layers</h2>
+  <div class="content">
+    <p class="small muted" style="margin:0 0 14px">Yuki taps <b>"22 °C"</b> in the hotel app. What happens?</p>
+    <div class="flow stretch" style="gap:10px">
+      <div class="node white fragment" data-step="1" style="flex:1"><i data-icon="smartphone"></i><span>5 · App</span><small>Yuki taps 22 °C</small></div>
+      <div class="arrow short fragment" data-step="2"></div>
+      <div class="node blue fragment" data-step="2" style="flex:1"><i data-icon="cloud"></i><span>3 · Cloud</span><small>checks it's her room</small></div>
+      <div class="arrow short fragment" data-step="3"></div>
+      <div class="node white fragment" data-step="3" style="flex:1"><i data-icon="wifi"></i><span>2 · Gateway</span><small>passes it to the room</small></div>
+      <div class="arrow short fragment" data-step="4"></div>
+      <div class="node yellow fragment" data-step="4" style="flex:1"><i data-icon="thermo"></i><span>1 · Thermostat</span><small>AC cools to 22 °C</small></div>
+    </div>
+    <div class="cols mt-lg" style="gap:20px">
+      <div class="block fragment" data-step="5">
+        <div class="block-title">…and back up</div>
+        <div class="block-body">The room's temperature <b>sensor</b> reports "now 22 °C" up the same path, and Yuki's app updates.</div>
+      </div>
+      <div class="block example fragment" data-step="6">
+        <div class="block-title">4 · Analytics</div>
+        <div class="block-body">Over months it learns: <b>"Guests on floor 8 usually choose 22 °C."</b> Pre-set the next guest's room.</div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~4 min. One click per hop. The command goes down (app → cloud → gateway → actuator); the reading comes back up. Analytics is the layer that turns millions of small readings into a business insight. Links: the cloud is Chapter 5; the readings land in a database (Chapter 4, the column-store example for sensor logs). Privacy question to ask aloud: "Is it OK for the hotel to learn this about Yuki?" It's personal data: the PDPA rules from Chapter 3 apply.</aside>
+</section>
+
+<section class="slide">
+  <h2>Connectivity: which "language" does each device speak?</h2>
+  <div class="content">
+    <table class="dt full">
+      <tr><th style="width:22%">Technology</th><th style="width:18%">Range</th><th style="width:20%">Data</th><th>Hotel example</th></tr>
+      <tr class="fragment"><td class="rowhead"><i data-icon="tag"></i> RFID / NFC</td><td>a few cm</td><td>tiny</td><td>Keycards, staff badges, M-Flow / Easy Pass tags</td></tr>
+      <tr class="fragment"><td class="rowhead"><i data-icon="sensor"></i> Bluetooth</td><td>~10 m</td><td>small</td><td>Mobile key on the guest's phone, beacons</td></tr>
+      <tr class="fragment"><td class="rowhead"><i data-icon="wifi"></i> Wi-Fi</td><td>one building</td><td>large</td><td>Smart TVs, CCTV cameras, room panels</td></tr>
+      <tr class="fragment"><td class="rowhead"><i data-icon="tower"></i> Cellular / NB-IoT</td><td>a whole city</td><td>small–large</td><td>Shuttle-bus tracking, remote water and energy meters</td></tr>
+    </table>
+    <div class="block info mt-lg fragment">
+      <div class="block-title"><i data-icon="server"></i> Gateway</div>
+      <div class="block-body">Devices speak different "languages" (protocols). A <b>gateway</b> translates between them, so a Bluetooth door lock can talk to the Wi-Fi network and the cloud.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Source deck p16: protocols transfer data; gateways translate between protocols. The trade-off: longer range and more data usually means more battery power. That's why door locks use short-range, low-power Bluetooth or RFID (batteries last years), while CCTV uses Wi-Fi or cables (lots of video data). NB-IoT (narrowband IoT) is a low-power mobile network offered by Thai operators for meters and trackers. Students don't need to memorise ranges, just the trade-off.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 3</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">"Guests on floor 8 usually choose 22 °C." In which layer is this <span class="em">worked out</span>?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>Sensing &amp; embedded</li>
+        <li><b>B</b>Connectivity</li>
+        <li class="correct fragment"><b>C</b>Analytics &amp; data management</li>
+        <li><b>D</b>User interface</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 3</div>
+      <div class="block-body">Five layers: <b>sensing → connectivity → cloud → analytics → user interface</b>. Data flows up; commands flow down. <b>Gateways</b> translate between protocols.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. The sensor only measures one room at one moment; finding a pattern across many rooms and months is analytics.</aside>
+</section>
+
+<!-- ===================================================== PART 4 -->
+<section class="slide divider" data-title="Challenges and security">
+  <p class="tagline">Every connected device is a new door, for guests and for attackers.</p>
+  <aside class="notes">Part 4 · ~13 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Five challenges when you connect things</h2>
+  <div class="content">
+    <div class="cols c3 stretch" style="gap:16px">
+      <div class="card fragment"><h3><i data-icon="map" class="pink"></i> Range</h3><p>How far must data travel? Pick a technology that matches: a pool-side sensor may be out of Wi-Fi reach.</p></div>
+      <div class="card fragment"><h3><i data-icon="stream" class="pink"></i> Bandwidth</h3><p>How much data per second? 200 CCTV cameras can fill the network that guests need for streaming.</p></div>
+      <div class="card fragment"><h3><i data-icon="wifi" class="pink"></i> Intermittent connection</h3><p>Devices drop off the network. What happens to the door lock if the internet is down?</p></div>
+      <div class="card fragment"><h3><i data-icon="chainlink" class="pink"></i> Interoperability</h3><p>Brand A's lock won't talk to Brand B's app. Choose <b>standard</b> protocols.</p></div>
+      <div class="card hero fragment"><h3><i data-icon="shield"></i> Security</h3><p>Authentication, encryption and closed ports, <b>end to end</b>. Next three slides.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Source deck pp23–24. Turn each one into a hotel question a manager should ask a vendor: Does it reach every room? Will it slow down guest Wi-Fi? Does the lock still work offline? (Good locks do: they store keys locally.) Will it work with our PMS and other brands? How is it secured and updated? Security gets its own slides because the consequences are the biggest.</aside>
+</section>
+
+<section class="slide">
+  <h2>Case: hacked through the fish tank</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="icon-lg" style="font-size:64px;color:var(--chula-pink)"><i data-icon="thermo"></i></div><p class="lead" style="margin:0">one smart <b>aquarium thermometer</b></p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>Reported in 2018</b> by the CEO of security firm Darktrace: a casino (not named) had a connected thermometer in its lobby fish tank.</span></li>
+        <li class="fragment"><span>Attackers got into the <b>thermometer</b>, then moved through the casino's network.</span></li>
+        <li class="fragment"><span>They found the <b>high-roller database</b> (its biggest customers) and copied it out to the cloud.</span></li>
+      </ul>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">Lesson</div>
+      <div class="block-body">Attackers enter through the <b>weakest</b> device, not the most important one. Keep IoT devices on a <b>separate network</b> from guest data.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Source: Darktrace CEO Nicole Eagan, WSJ CEO Council, London, April 2018; reported by Security Affairs, Kaspersky and others. Details such as the amount of data are reported, not confirmed. Hotel version: a smart minibar, a lobby display or the gym equipment on the same network as the PMS. Link to Chapter 3: "interconnected systems" was one of the reasons hotels are a target. A similar real case: the US retailer Target was breached in 2013 through the login of its air-conditioning contractor.</aside>
+</section>
+
+<section class="slide">
+  <h2>Case: 3 million hotel doors, two fake cards</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="num pink">≈3 M</div><p class="lead" style="margin:0">hotel doors in about <b>13,000 properties</b>, 131 countries</p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>"Unsaflok", disclosed March 2024:</b> researchers showed that <b>two forged RFID keycards</b> could open a popular brand of hotel lock (Saflok) in seconds.</span></li>
+        <li class="fragment"><span>They needed just <b>one real keycard</b> from the hotel, even an expired one.</span></li>
+        <li class="fragment"><span>They warned the maker in 2022. The fix: update the front-desk system and <b>reprogram every lock</b> by hand, a slow job.</span></li>
+        <li class="fragment"><span>No real attacks were known. Guests can check their card type with an NFC app.</span></li>
+      </ul>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">Lesson</div>
+      <div class="block-body">"Smart" devices need <b>updates</b> like phones do, and someone at the hotel must own that job.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Sources: Wired, BleepingComputer, Kaspersky, Schneier (March 2024). The lock maker is dormakaba. The weakness was in the old MIFARE Classic RFID cards and the encryption used. Researchers responsibly told the company 18 months before going public, so hotels had time to start fixing. Remind students: the guest's sense of safety in their room is the core of hospitality.</aside>
+</section>
+
+<section class="slide">
+  <h2>The IoT safety checklist for a hotel</h2>
+  <div class="content">
+    <div class="block info">
+      <div class="block-title"><i data-icon="bug"></i> Mirai, October 2016</div>
+      <div class="block-body">Malware took over hundreds of thousands of <b>cameras and video recorders</b> that still used their <b>factory passwords</b>, and used them to knock <b>Twitter, Netflix, Reddit</b> and others offline.</div>
+    </div>
+    <ol class="steps mt-lg">
+      <li class="fragment"><span><b>Change every default password</b> on day one.</span></li>
+      <li class="fragment"><span><b>Separate the networks:</b> guests, staff systems and IoT devices each on their own.</span></li>
+      <li class="fragment"><span><b>Update firmware</b> regularly, and buy from vendors who promise updates.</span></li>
+      <li class="fragment"><span><b>Collect only the data you need</b> and tell guests (PDPA, Chapter 3).</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~3 min. Mirai: 21 October 2016 attack on Dyn, a company that runs part of the internet's address book (DNS). The botnet tried a short list of about 60 common factory logins like admin/admin. Sources: KrebsOnSecurity, Cloudflare. The checklist turns all three cases into actions: Mirai → passwords; fish tank → separate networks; Unsaflok → updates; Yuki's 22 °C → collect only what you need. Ask: "Who in the hotel owns this checklist?" Usually IT, but managers sign the contracts.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 4</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">The hotel installs 300 new smart TVs in guest rooms. What should IT do <span class="em">first</span>?</div>
+      <ol class="options" style="max-width:900px">
+        <li><b>A</b>Connect them to the same network as the PMS so everything works together</li>
+        <li class="correct fragment"><b>B</b>Change the default passwords and put them on a separate IoT network</li>
+        <li><b>C</b>Nothing: TVs don't hold guest data, so they can't be a risk</li>
+        <li><b>D</b>Turn off updates so the settings never change</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 4</div>
+      <div class="block-body">Plan for <b>range, bandwidth, dropped connections, interoperability</b> and <b>security</b>. Every device is a door: default passwords, separate networks, updates.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. C is the fish-tank mistake: the device itself doesn't need valuable data to be the way in. A connects the weakest device to the most valuable system. D leaves known holes unfixed (Unsaflok).</aside>
+</section>
+
+<!-- ===================================================== CLOSE -->
+<section class="slide">
+  <h2>Key takeaways</h2>
+  <div class="content">
+    <ol class="steps done">
+      <li class="fragment"><span><b>IoT</b> = everyday things with sensors and a connection. Every system runs <b>Sense → Send → Think → Act</b>.</span></li>
+      <li class="fragment"><span>Hotels use it twice: <b>smart rooms</b> for guests and <b>smart operations</b> for staff. Start from a real problem.</span></li>
+      <li class="fragment"><span>Five layers: <b>sensing, connectivity, cloud, analytics, user interface</b>.</span></li>
+      <li class="fragment"><span><b>Every device is a door.</b> Change default passwords, separate networks, keep updating.</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~2 min. Tick off each part. Final link to Yuki: her room knew her preferences (database), acted on them (IoT), via the cloud, and kept her data safe (security and PDPA). Chapters 3 to 6 fit together.</aside>
+</section>
+
+<section class="slide">
+  <h2>References</h2>
+  <div class="content">
+    <ul class="clean small">
+          <li>Oracle: What is the Internet of Things?; IOT-OPEN.EU lectures; MRCET: IoT &amp; its applications</li>
+          <li>Igor Tech: IoT smart hotels (2020); Khan (2020), G2: 5 components of an IoT ecosystem</li>
+          <li>IoT Analytics: State of IoT 2025 (number of connected devices)</li>
+          <li>Hospitality Net / Skift: Hilton Connected Room (2017–2018)</li>
+          <li>NPR / Wall Street Journal: Henn na Hotel robots (Jan 2019)</li>
+          <li>Security Affairs, Kaspersky: casino fish-tank thermometer (Apr 2018)</li>
+          <li>Wired, BleepingComputer, Kaspersky: Unsaflok (Mar 2024)</li>
+          <li>KrebsOnSecurity, Cloudflare: Mirai botnet (Oct 2016)</li>
+          <li>Nation Thailand, Bangkok Post: M-Flow barrier-free tolls</li>
+        </ul>
+  </div>
+  <aside class="notes">Sources for the cases and material in this chapter. No need to present: this slide is for students who want to read further.</aside>
+</section>
+
+<section class="slide">
+  <h2>Coming up · Chapter 7</h2>
+  <div class="content">
+    <div>
+        <div class="big">Vibe Coding</div>
+        <p class="lead muted">Build a simple hospitality app by describing it to AI, the first step towards Project 2.</p>
+      </div>
+  </div>
+  <aside class="notes">~1 min. Next chapter: vibe coding. Ask students to bring a laptop and think of one small problem at a hotel that an app could solve: that becomes the seed for Project 2. Remind students where to find the slides and PDF on the course website.</aside>
+</section>
+
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/slides.js"></script>
+</body>
+</html>

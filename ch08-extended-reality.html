@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ch 8 · Extended Reality (XR) · IT for Hotel Management</title>
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="deck"
+      data-author="Asst Prof Dr Ploy N. Pratanwanich"
+      data-footer="912 312 · IT for Hotel Management · Ch 8"
+      data-pdf="pdf/ch08-extended-reality.pdf"
+      data-home="index.html">
+<div class="stage">
+
+<!-- ===================================================== OPENING -->
+<section class="slide title-slide">
+  <div class="logos"><img src="assets/img/chula-emblem.png" alt="Chulalongkorn University"><span class="sep"></span><img src="assets/img/suic-logo.png" alt="Silpakorn University International College"></div>
+  <div class="title-block">
+    <div class="kicker">912 312 IT for Hotel Management · Chapter 8</div>
+    <h1>Extended Reality (XR)</h1>
+    <div class="subtitle">Augmented, mixed and virtual reality: how they work, and how hotels use them</div>
+    <div class="rule"></div>
+    <div class="author">Asst Prof Dr Ploy N. Pratanwanich</div>
+    <div class="institute">Department of Mathematics and Computer Science, Faculty of Science, Chulalongkorn University</div>
+  </div>
+  <aside class="notes">Welcome. 60-minute session in 4 parts. (1) What is XR: AR, MR and VR. (2) Augmented reality: the hardware in your pocket and what makes AR look real. (3) Virtual reality: what makes VR feel real, and the kinds of headset. (4) XR at the hotel: before, during and behind the stay. Running example: the fictional Siam Breeze Hotel from Chapter 4. Multiple-choice polls throughout; no pair work. If possible, bring a phone with an AR app (IKEA Place, Google Maps Live View) and a headset to pass around.</aside>
+</section>
+
+<section class="slide">
+  <h2>Which would make you book?</h2>
+  <div class="content">
+    <p class="small muted" style="margin:0 0 14px">Siam Breeze Hotel has a new <b>pool-view suite</b>. Marketing can afford <b>one</b> way to show it online.</p>
+    <div class="poll">
+      <div class="question">Which one would make <span class="em">you</span> most likely to book?</div>
+      <ol class="options" style="max-width:960px">
+        <li><b>A</b><span><i data-icon="image"></i> 10 professional photos</span></li>
+        <li><b>B</b><span><i data-icon="smartphone"></i> A 360° tour you can turn around in on your phone</span></li>
+        <li><b>C</b><span><i data-icon="vr"></i> Walking around the suite in a VR headset</span></li>
+        <li><b>D</b><span><i data-icon="cube"></i> Placing the suite's signature bed in <i>your own</i> bedroom with your phone camera</span></li>
+      </ol>
+    </div>
+    <p class="small muted mt fragment">No wrong answer. By the end of today you'll know the <b>technology name</b> for each option, and which one a small hotel should try first.</p>
+  </div>
+  <aside class="notes">~3 min. Hands up for each option; note the count on the board. A = traditional photos, B = 360° video/photo, C = virtual reality, D = augmented reality. Don't explain yet. We come back to this vote at the end of Part 4.</aside>
+</section>
+
+<section class="slide">
+  <h2>By the end of today you can…</h2>
+  <div class="content">
+    <ol class="steps">
+      <li class="fragment"><span>tell <b>AR</b>, <b>MR</b>, <b>VR</b> and <b>360° video</b> apart, all under the umbrella of <b>XR</b></span></li>
+      <li class="fragment"><span>explain how a phone does <b>AR</b>, and the rules that make AR objects look real</span></li>
+      <li class="fragment"><span>explain what makes <b>VR</b> feel real: field of view, degrees of freedom, controllers and headsets</span></li>
+      <li class="fragment"><span>choose a sensible <b>XR use for a hotel</b>, and know its limits</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~1 min. No programming needed. The aim: understand XR well enough to judge a vendor's pitch, and to spot where it really helps guests or staff.</aside>
+</section>
+
+<!-- ===================================================== PART 1 -->
+<section class="slide divider" data-title="What is XR?">
+  <p class="tagline">One umbrella, two ways to extend reality.</p>
+  <aside class="notes">Part 1 · ~9 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>XR: an umbrella for immersive technology</h2>
+  <div class="content">
+    <div class="center"><div class="node hero" style="font-size:26px;padding:12px 30px"><i data-icon="layers"></i><span>XR · Extended Reality</span></div></div>
+    <div class="cols c3 stretch mt-lg">
+      <div class="card green fragment">
+        <div class="icon-lg"><i data-icon="smartphone"></i></div>
+        <h3>AR · Augmented reality</h3>
+        <p>Digital information and objects are <b>overlaid on the real world</b>. You still see everything around you.</p>
+      </div>
+      <div class="card blue fragment">
+        <div class="icon-lg"><i data-icon="glasses"></i></div>
+        <h3>MR · Mixed reality</h3>
+        <p>Digital objects are anchored in the real world and <b>react to it</b>: they sit on your table and hide behind your sofa.</p>
+      </div>
+      <div class="card pink fragment">
+        <div class="icon-lg"><i data-icon="vr"></i></div>
+        <h3>VR · Virtual reality</h3>
+        <p>You are <b>fully inside</b> a computer-made world. A headset blocks out the real one.</p>
+      </div>
+    </div>
+    <div class="block mt-lg fragment">
+      <div class="block-title">Two ways to extend reality</div>
+      <div class="block-body"><b>Blend</b> digital things into the real world (AR, MR), or <b>replace</b> the real world with a digital one (VR).</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. XR is an umbrella term, not a device. The X can be read as "extended" or as a variable standing for any of A, M, V. MR is the newest of the three words; many people simply call it "advanced AR". Ask: who has used a Snapchat/Instagram filter (AR)? Who has tried a VR headset?</aside>
+</section>
+
+<section class="slide">
+  <h2>From real to fully virtual: a spectrum</h2>
+  <div class="content">
+    <div class="spectrum">
+      <div class="ends"><span>100% REAL</span><span>100% VIRTUAL</span></div>
+      <div class="bar"></div>
+      <div class="stops">
+        <div class="card fragment">
+          <div class="icon-lg"><i data-icon="eye"></i></div>
+          <h3>Real world</h3>
+          <p>The hotel lobby as you see it.</p>
+        </div>
+        <div class="card green fragment">
+          <div class="icon-lg"><i data-icon="smartphone"></i></div>
+          <h3>AR</h3>
+          <p>Phone shows an arrow to the pool <b>on top of</b> the camera view.</p>
+          <p class="tiny" style="margin-top:8px"><b>Device:</b> phone, smart glasses</p>
+        </div>
+        <div class="card blue fragment">
+          <div class="icon-lg"><i data-icon="glasses"></i></div>
+          <h3>MR</h3>
+          <p>A virtual concierge <b>stands on</b> the real floor and walks around the real sofa.</p>
+          <p class="tiny" style="margin-top:8px"><b>Device:</b> mixed-reality headset</p>
+        </div>
+        <div class="card pink fragment">
+          <div class="icon-lg"><i data-icon="vr"></i></div>
+          <h3>VR</h3>
+          <p>You stand <b>inside</b> a digital copy of the suite. The real lobby is gone.</p>
+          <p class="tiny" style="margin-top:8px"><b>Device:</b> VR headset</p>
+        </div>
+      </div>
+    </div>
+    <p class="small muted center mt-lg fragment">Modern headsets can slide along the spectrum: cameras on the front show the real room (MR), then fade it out (VR).</p>
+  </div>
+  <aside class="notes">~2 min. This is the "reality–virtuality continuum" idea from researchers Milgram and Kishino (1994). Walk left to right with one Siam Breeze example. Today's headsets such as Meta Quest 3/3S, Apple Vision Pro and Samsung Galaxy XR use front cameras ("passthrough") to do both MR and VR, so the line between the categories is blurring.</aside>
+</section>
+
+<section class="slide">
+  <h2>AR vs VR vs 360° video</h2>
+  <div class="content">
+    <table class="dt full compare">
+      <tr><th style="width:20%"></th><th style="width:27%"><i data-icon="smartphone"></i> AR</th><th style="width:27%"><i data-icon="vr"></i> VR</th><th><i data-icon="video"></i> 360° video</th></tr>
+      <tr class="fragment"><td class="rowhead">What you see</td><td>Real world + digital objects</td><td>Only a digital world</td><td>A filmed scene all around you</td></tr>
+      <tr class="fragment"><td class="rowhead">Still see the real world?</td><td class="good">Yes, not isolated</td><td>No, fully immersed</td><td>No (in a headset)</td></tr>
+      <tr class="fragment"><td class="rowhead">Can you move around?</td><td class="good">Yes, walk around the object</td><td class="good">Yes, head and body tracked</td><td>Only turn your head; camera spot is <b>fixed</b></td></tr>
+      <tr class="fragment"><td class="rowhead">Can you interact?</td><td class="good">Yes</td><td class="good">Yes, in real time</td><td>No, you just watch</td></tr>
+      <tr class="fragment"><td class="rowhead">Hotel example</td><td>Bed placed in your room (hook D)</td><td>Walk the suite (hook C)</td><td>Room tour on a website (hook B)</td></tr>
+    </table>
+  </div>
+  <aside class="notes">~3 min. Many "VR tours" on hotel websites are actually 360° video or photos: you can look around but not walk or touch. That's fine, and much cheaper, but it is not VR. True VR tracks your motion and lets you interact in real time. Link each column back to the hook options.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 1</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">In the IKEA app you point your phone at your living room and a <span class="em">virtual sofa</span> appears on the real floor. This is…</div>
+      <ol class="options" style="max-width:720px">
+        <li class="correct fragment"><b>A</b>Augmented reality (AR)</li>
+        <li><b>B</b>Virtual reality (VR)</li>
+        <li><b>C</b>360° video</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 1</div>
+      <div class="block-body"><b>XR</b> is the umbrella. <b>AR/MR</b> blend digital into the real world; <b>VR</b> replaces it. <b>360° video</b> lets you look around but not move or interact.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. You still see your real living room, so it's AR (some would say MR, because the sofa sits on the real floor: accept both, the key point is "not VR").</aside>
+</section>
+
+<!-- ===================================================== PART 2 -->
+<section class="slide divider" data-title="Augmented reality (AR)">
+  <p class="tagline">Digital objects in the real world, usually on the phone in your pocket.</p>
+  <aside class="notes">Part 2 · ~16 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>From a Boeing factory to your pocket</h2>
+  <div class="content">
+    <div class="timeline">
+      <div class="t fragment"><i data-icon="tool"></i><div class="dot"></div><b>1992</b><span>Boeing engineers Caudell &amp; Mizell coin "augmented reality": a see-through headset shows wiring diagrams</span></div>
+      <div class="t fragment"><i data-icon="pin"></i><div class="dot"></div><b>2016</b><span>Pokémon GO brings AR to millions of phones</span></div>
+      <div class="t fragment"><i data-icon="cube"></i><div class="dot"></div><b>2017</b><span>IKEA Place: try furniture in your home before you buy</span></div>
+      <div class="t fragment"><i data-icon="vr"></i><div class="dot"></div><b>2024</b><span>Apple Vision Pro and other mixed-reality headsets</span></div>
+      <div class="t hero fragment"><i data-icon="glasses"></i><div class="dot"></div><b>2025</b><span>Smart glasses with a small built-in display (e.g. Meta Ray-Ban Display)</span></div>
+    </div>
+    <div class="block info mt-lg fragment">
+      <div class="block-title">Two kinds of AR hardware</div>
+      <div class="block-body"><b>Head-mounted displays (HMDs)</b>: glasses, visors, headsets. And the one most people use first: the <b>smartphone</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. AR started in industry: Boeing workers wiring aircraft had to look away at paper diagrams; a headset put the diagram in front of their eyes. Today AR can be worn on your face or carried in your pocket. Apple Vision Pro launched in the US in Feb 2024 (from US$3,499); Samsung Galaxy XR (Android XR) followed in Oct 2025 at about half that price. Meta Ray-Ban Display glasses (US$799, Sept 2025) show a small display in one lens.</aside>
+</section>
+
+<section class="slide">
+  <h2>Your phone is already an AR device</h2>
+  <div class="content">
+    <div class="cols wide-right" style="align-items:center">
+      <div class="center">
+        <div style="font-size:200px;line-height:1;color:var(--chula-pink)"><i data-icon="smartphone"></i></div>
+        <p class="small muted" style="margin:6px 0 0">The camera <b>sees</b>, the sensors <b>feel</b>,<br>the screen <b>shows</b>.</p>
+      </div>
+      <div class="cols" style="gap:14px">
+        <div class="card fragment"><h3><i data-icon="camera" class="pink"></i> Camera</h3><p>Live video of the real world that AR draws on top of</p></div>
+        <div class="card fragment"><h3><i data-icon="move" class="pink"></i> Accelerometer</h3><p>Feels the phone <b>speeding up or slowing down</b></p></div>
+        <div class="card fragment"><h3><i data-icon="rotate" class="pink"></i> Gyroscope</h3><p>Feels the phone <b>turning</b>, so objects turn the right way</p></div>
+        <div class="card fragment"><h3><i data-icon="compass" class="pink"></i> Magnetometer</h3><p>A compass: knows <b>which way is north</b></p></div>
+        <div class="card fragment"><h3><i data-icon="pin" class="pink"></i> GPS</h3><p>Knows <b>where on Earth</b> you are: key for location-based AR</p></div>
+        <div class="card fragment"><h3><i data-icon="image" class="pink"></i> Display</h3><p>A sharp screen to show 3D objects crisply</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. One click per sensor. Ask students to think what each does in Google Maps Live View: GPS says which street you're on, the magnetometer says which way you face, the gyroscope and accelerometer follow how you move the phone, and the camera + display show the arrows on the real street. Accelerometer = change in speed over time; gyroscope = orientation and rotation speed.</aside>
+</section>
+
+<section class="slide">
+  <h2>Five rules for AR that looks real</h2>
+  <div class="content">
+    <div class="cols c5 stretch">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="anchor"></i></div><h3>1 · Placing</h3><p>An object <b>stays where you put it</b>. Look away and back: it's still there.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="ruler"></i></div><h3>2 · Scale</h3><p>It looks <b>bigger when you walk closer</b>, and different from every angle.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="layers"></i></div><h3>3 · Occlusion</h3><p>It <b>hides behind</b> real things, like a table or a wall.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="sun"></i></div><h3>4 · Lighting</h3><p>Its colours and <b>shadows change</b> with the real lights.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="search"></i></div><h3>5 · Context</h3><p>It <b>understands the room</b>: push it off the table edge and it falls.</p></div>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">Break one rule and the magic is gone</div>
+      <div class="block-body">A virtual coffee cup that slides when you move the phone, or floats in front of a wall it should be behind, instantly looks fake.</div>
+    </div>
+  </div>
+  <aside class="notes">~4 min. The source deck has before/after images for each rule; describe them: (1) move the phone right, the virtual coffee cup stays on the table; (2) walk closer, the object grows; walk around, you see its side; (3) a virtual robot under the table should disappear when the table blocks your view; (4) a man switches off a real lamp and the virtual object gets darker; (5) an object pushed over the table edge should fall to the floor. Hotel example: an AR menu showing a 3D Pad Thai on the real table must sit on the plate, cast a shadow and not float.</aside>
+</section>
+
+<section class="slide">
+  <h2>How AR "sees" the room: tracking</h2>
+  <div class="content">
+    <div class="flow">
+      <div class="node white fragment" data-step="1"><span>Scan</span></div><div class="arrow short fragment" data-step="1"></div>
+      <div class="node white fragment" data-step="1"><span>Recognise</span></div><div class="arrow short fragment" data-step="1"></div>
+      <div class="node white fragment" data-step="1"><span>Separate objects</span></div><div class="arrow short fragment" data-step="1"></div>
+      <div class="node white fragment" data-step="1"><span>Understand</span></div>
+    </div>
+    <p class="small muted center fragment" data-step="1" style="margin:10px 0 0">This is <b>computer vision</b>, and doing it continuously is called <b>tracking</b>.</p>
+    <div class="cols stretch mt-lg">
+      <div class="card green fragment" data-step="2">
+        <div class="icon-lg"><i data-icon="smartphone"></i></div>
+        <h3>Inside-out tracking</h3>
+        <p>Cameras and sensors are <b>built into the device</b> and look out at the room.</p>
+        <p class="small" style="margin-top:10px"><i>Phones, Meta Quest, Apple Vision Pro. Easy to carry anywhere.</i></p>
+      </div>
+      <div class="card blue fragment" data-step="3">
+        <div class="icon-lg"><i data-icon="camera"></i></div>
+        <h3>Outside-in tracking</h3>
+        <p>Cameras or sensors are <b>mounted in the room</b> and watch the device.</p>
+        <p class="small" style="margin-top:10px"><i>Older PC/console VR, film studios. Very precise, but only works in that room.</i></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. To follow the five rules, the device must know what's around it at every moment. Inside-out is now the standard for phones and headsets. Outside-in: e.g. the original PlayStation VR used a PlayStation Camera on the TV watching lights on the headset.</aside>
+</section>
+
+<section class="slide">
+  <h2>Why businesses use AR</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="bulb"></i></div>
+        <h3>Less information overload</h3>
+        <p>Shows only the <b>right snippet at the right place</b>, instead of a long manual or a crowded map.</p>
+        <p class="small" style="margin-top:10px"><i>Hotel: point the phone at the air-con and see "how to set 25 °C".</i></p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="heart"></i></div>
+        <h3>More engagement</h3>
+        <p>Interactive, playful content keeps people <b>looking longer</b>, leading to more spending and loyalty.</p>
+        <p class="small" style="margin-top:10px"><i>Hotel: an AR treasure hunt for kids around the resort.</i></p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="sparkle"></i></div>
+        <h3>Stand out from competitors</h3>
+        <p>Creative AR campaigns make a brand <b>different</b> in a crowded market.</p>
+        <p class="small" style="margin-top:10px"><i>Hotel: an AR filter guests share from the rooftop bar.</i></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Cognitive overload = your working memory gets more than it can comfortably handle, leading to frustration and poor decisions. AR summarises the information you need in context. Engagement is the gateway to other benefits; the challenge is showing the right content at the right time.</aside>
+</section>
+
+<section class="slide">
+  <h2>AR in the wild</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="ruler"></i></div><h3>Nike Fit <span class="small muted">2019</span></h3><p>Scan your feet with the phone camera; the app suggests the right shoe size.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="cube"></i></div><h3>IKEA Place <span class="small muted">2017</span></h3><p>Place true-to-size furniture in your room before you buy.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="camera"></i></div><h3>Snapchat / Instagram</h3><p>Face filters and lenses: the AR most people use every day.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="map"></i></div><h3>Google Maps Live View</h3><p>Arrows and signs drawn on the real street through your camera.</p></div>
+    </div>
+    <div class="block mt-lg fragment">
+      <div class="block-title">The common pattern</div>
+      <div class="block-body"><b>Try before you buy</b> and <b>help me find my way</b>. Both fit hotels perfectly.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Nike Fit (announced May 2019) measures 13 points per foot. IKEA Place launched in 2017 using Apple's ARKit. Quick demo if possible: open Google Maps Live View or the IKEA app and show the class. Ask: which of these patterns could Siam Breeze use? (Wayfinding in a big resort; seeing a room or a banquet set-up before booking.)</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 2</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">In the hotel's AR app, a virtual lamp is <span class="em">still visible</span> when the guest walks behind a real wall. Which rule is broken?</div>
+      <ol class="options" style="max-width:720px">
+        <li><b>A</b>Placing</li>
+        <li><b>B</b>Lighting</li>
+        <li class="correct fragment"><b>C</b>Occlusion</li>
+        <li><b>D</b>Scale</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 2</div>
+      <div class="block-body">Your <b>phone</b> is an AR device: camera + motion sensors + compass + GPS + display. AR looks real when it follows <b>placing, scale, occlusion, lighting</b> and <b>context</b>, using <b>tracking</b>.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. Occlusion = hiding behind real things. The wall should block the lamp.</aside>
+</section>
+
+<!-- ===================================================== PART 3 -->
+<section class="slide divider" data-title="Virtual reality (VR)">
+  <p class="tagline">What makes a fake world feel real.</p>
+  <aside class="notes">Part 3 · ~14 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Field of view (FOV)</h2>
+  <div class="content">
+    <div class="cols wide-left">
+      <svg viewBox="-90 0 490 250" style="width:100%;max-height:400px" class="chart">
+        <path class="fragment" data-step="1" d="M200,190 L42.4,217.8 A160,160 0 1,1 357.6,217.8 Z" fill="#E8EAED"/>
+        <path class="fragment" data-step="2" d="M200,190 L68.9,98.2 A160,160 0 0,1 331.1,98.2 Z" fill="#E0006C" opacity=".85"/>
+        <circle cx="200" cy="190" r="9" fill="#1A2B4C"/>
+        <text x="200" y="222" text-anchor="middle" style="font-weight:700">you</text>
+        <text class="fragment" data-step="1" x="-88" y="205" style="font-size:16px;font-weight:700">your eyes:</text><text class="fragment" data-step="1" x="-88" y="225" style="font-size:16px">about 200°</text>
+        <text class="fragment" data-step="2" x="200" y="70" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:17px">headset: about 110°</text>
+      </svg>
+      <ul class="clean">
+        <li class="fragment" data-step="1"><span>FOV = <b>everything you can see at one moment</b>.</span></li>
+        <li class="fragment" data-step="2"><span>Consumer headsets show <b>less</b> than your eyes can see (e.g. Meta Quest 3: about 110° wide).</span></li>
+        <li class="fragment" data-step="3"><span>That's why you see a <b>black border</b> around the view, like looking through binoculars.</span></li>
+        <li class="fragment" data-step="3"><span>Wider FOV = more immersive, but a bigger, heavier headset.</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Human horizontal field of view is roughly 200° with both eyes. Meta lists Quest 3 at 110° horizontal, 96° vertical. Lab prototypes have reached about 180°, but they're bulky. Try it: put your hands next to your eyes like blinkers; that's roughly a headset's FOV.</aside>
+</section>
+
+<section class="slide">
+  <h2>Degrees of freedom: 3DoF vs 6DoF</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="rotate"></i></div>
+        <h3>3DoF · you can <b>look</b></h3>
+        <p>Tracks only your head <b>turning</b>:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="pill blue">tilt up/down (pitch)</span><span class="pill blue">turn left/right (yaw)</span><span class="pill blue">tilt side to side (roll)</span></div>
+        <p class="small" style="margin-top:12px"><i>Lean forward to look closer at the bed: nothing happens.</i></p>
+      </div>
+      <div class="card hero fragment">
+        <div class="icon-lg"><i data-icon="move"></i></div>
+        <h3>6DoF · you can <b>look and move</b></h3>
+        <p>Tracks turning <b>plus</b> where you are in space:</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="pill blue">pitch</span><span class="pill blue">yaw</span><span class="pill blue">roll</span><span class="pill green">left/right</span><span class="pill green">up/down</span><span class="pill green">forward/back</span></div>
+        <p class="small" style="margin-top:12px"><i>Walk around the suite, crouch, peek onto the balcony.</i></p>
+      </div>
+    </div>
+    <p class="small muted center mt-lg fragment">Most 360° video is effectively 3DoF. Today's VR headsets are 6DoF.</p>
+  </div>
+  <aside class="notes">~3 min. Demo with your own body: turn your head (3 rotations), then step forward, sideways and crouch (3 positions: x, y, z). 3DoF feels like sitting on a swivel chair; 6DoF feels like being there. Moving your body without the view following is a major cause of motion sickness, which is why 6DoF matters.</aside>
+</section>
+
+<section class="slide">
+  <h2>Controllers and play space</h2>
+  <div class="content">
+    <div class="cols stretch">
+      <div>
+        <h3 style="margin:0 0 12px"><i data-icon="gamepad" class="pink"></i> How you act</h3>
+        <ul class="clean">
+          <li class="fragment"><span><b>Hand controllers</b>: one per hand, tracked in 6DoF, with buttons and triggers (Meta Quest, PlayStation VR2).</span></li>
+          <li class="fragment"><span><b>Hand tracking</b>: cameras see your fingers; pinch to click, no controller.</span></li>
+          <li class="fragment"><span><b>Eyes + hands</b>: look at a button and pinch (Apple Vision Pro).</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin:0 0 12px"><i data-icon="home" class="pink"></i> Where you move</h3>
+        <div class="card green fragment" style="margin-bottom:14px"><h3>Room-scale</h3><p>Set a boundary, then <b>physically walk</b> around inside it.</p></div>
+        <div class="card blue fragment"><h3>Seated / standing</h3><p>Stay roughly in one place; move with the controller (<b>teleport</b> or glide).</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. For a hotel demo stand at a travel fair, seated or standing is safer and needs less space; room-scale needs an empty area of about 2 m × 2 m. Hand tracking is great for first-time users (guests) because there's nothing to learn.</aside>
+</section>
+
+<section class="slide">
+  <h2>Three kinds of VR headset</h2>
+  <div class="content">
+    <div class="cols c3 stretch">
+      <div class="card hero fragment">
+        <div class="icon-lg"><i data-icon="vr"></i></div>
+        <h3>Standalone</h3>
+        <p>Everything is <b>inside the headset</b>: no PC, no cables. Easy to carry and share.</p>
+        <p class="small" style="margin-top:10px"><i>Meta Quest 3 / 3S; mixed-reality headsets like Apple Vision Pro and Samsung Galaxy XR.</i></p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="computer"></i></div>
+        <h3>PC VR</h3>
+        <p>Connected to a <b>powerful PC</b>. Best graphics, but tied to a desk.</p>
+        <p class="small" style="margin-top:10px"><i>e.g. HTC Vive; a Quest can also connect to a PC.</i></p>
+      </div>
+      <div class="card fragment">
+        <div class="icon-lg"><i data-icon="gamepad"></i></div>
+        <h3>Console VR</h3>
+        <p>An add-on for a <b>game console</b>.</p>
+        <p class="small" style="margin-top:10px"><i>PlayStation VR2 for PlayStation 5.</i></p>
+      </div>
+    </div>
+    <p class="small muted center mt-lg fragment">For a hotel, <b>standalone</b> is usually the practical choice: no PC to maintain, works anywhere.</p>
+  </div>
+  <aside class="notes">~2 min. Updated from the original deck (Oculus Quest 2, PS VR1, Nintendo Labo). Prices change fast; roughly: Quest 3S from about US$299, Galaxy XR about US$1,799, Vision Pro from US$3,499. The trade-off is always power vs convenience.</aside>
+</section>
+
+<section class="slide">
+  <h2>What people do in VR</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card fragment"><div class="icon-lg"><i data-icon="pen"></i></div><h3>Create</h3><p>Paint in 3D with <b>Open Brush</b>, the free successor to Google's Tilt Brush.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="users"></i></div><h3>Play &amp; meet</h3><p>Social games and mini-games with friends' avatars.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="school"></i></div><h3>Train</h3><p>Practise risky or rare situations safely: fire drills, surgery, difficult guests.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="globe"></i></div><h3>Travel</h3><p>Visit a destination, a museum or a hotel before going.</p></div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Tilt Brush: one hand holds the brush, the other a palette, and you paint in width, height and depth. Google stopped developing it in Jan 2021 and released the code; the community continues it as Open Brush (video in the original deck: youtu.be/TckqNdrdbgk). Social VR games such as Rec Room offer paintball, dodgeball and charades. The last two (train, travel) are where hotels come in: Part 4.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 3</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">A cheap headset follows where you <b>look</b>, but when you <span class="em">lean forward</span> to see the minibar closer, nothing changes. It is…</div>
+      <ol class="options" style="max-width:720px">
+        <li class="correct fragment"><b>A</b>3DoF</li>
+        <li><b>B</b>6DoF</li>
+        <li><b>C</b>Room-scale VR</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 3</div>
+      <div class="block-body">VR feels real through a wide <b>FOV</b>, <b>6DoF</b> tracking and natural <b>controls</b>. Headsets are <b>standalone</b>, <b>PC</b> or <b>console</b>; standalone suits most businesses.</div>
+    </div>
+  </div>
+  <aside class="notes">~1 min. Hands up. Only rotation is tracked, not position: 3DoF.</aside>
+</section>
+
+<!-- ===================================================== PART 4 -->
+<section class="slide divider" data-title="XR at the hotel">
+  <p class="tagline">Before the stay, during the stay, and behind the scenes.</p>
+  <aside class="notes">Part 4 · ~12 min.</aside>
+</section>
+
+<section class="slide">
+  <h2>Before the stay: try the hotel first</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="card hero fragment">
+        <h3><i data-icon="hotel" class="pink"></i> Case · Marriott "VRoom Service"</h3>
+        <p style="margin-top:6px">In 2015 Marriott tested room service with a difference: guests in New York and London could order a <b>VR headset</b> to their room for 24 hours and watch "<b>VR Postcards</b>", 360° travel stories from Chile, China and Rwanda.</p>
+        <p class="small" style="margin-top:10px"><i>Goal: inspire the next trip, and make the brand feel modern.</i></p>
+      </div>
+      <ul class="clean">
+        <li class="fragment"><span><b>360° room and venue tours</b> on the hotel website or booking platform: see the real view from the suite.</span></li>
+        <li class="fragment"><span><b>VR destination previews</b> at travel fairs: "stand" on the beach before you book.</span></li>
+        <li class="fragment"><span><b>Event planners</b> walk a ballroom set-up for a wedding or conference before signing.</span></li>
+        <li class="fragment"><span><b>AR try-at-home</b>: see the signature bed or minibar in your own room.</span></li>
+      </ul>
+    </div>
+  </div>
+  <aside class="notes">~3 min. VRoom Service was a short trial at the New York Marriott Marquis and London Marriott Park Lane (Sept 2015), using Samsung Gear VR headsets; reviewers called it more of a novelty than a must-have. Lesson: XR works best when it answers a real guest question ("what does the room really look like?"), not only as a gimmick. Which hook option is this? B and C.</aside>
+</section>
+
+<section class="slide">
+  <h2>During the stay: help guests on the spot</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card green fragment"><div class="icon-lg"><i data-icon="map"></i></div><h3>Find your way</h3><p>AR arrows from the lobby to the spa, pool or meeting room in a big resort.</p></div>
+      <div class="card green fragment"><div class="icon-lg"><i data-icon="utensils"></i></div><h3>AR menu</h3><p>See a 3D dish on your table, true to size, before you order.</p></div>
+      <div class="card green fragment"><div class="icon-lg"><i data-icon="translate"></i></div><h3>Instant info</h3><p>Point at the TV, safe or air-con for how-to tips in your own language.</p></div>
+      <div class="card green fragment"><div class="icon-lg"><i data-icon="sparkle"></i></div><h3>Fun &amp; memories</h3><p>Kids' AR treasure hunts, AR photo filters, a VR lounge on rainy days.</p></div>
+    </div>
+    <p class="small muted center mt-lg fragment">All of these run on the <b>guest's own phone</b>: no special hardware for the hotel to buy.</p>
+  </div>
+  <aside class="notes">~2 min. Link back to "less information overload": the guest gets one small piece of information exactly where they need it. These connect to the hotel app and the IoT devices from Chapter 6.</aside>
+</section>
+
+<section class="slide">
+  <h2>Behind the scenes: training staff</h2>
+  <div class="content">
+    <div class="cols wide-right">
+      <div class="stat"><div class="num pink" style="font-size:40px">87%</div><p class="lead" style="margin:0">of staff in Hilton's VR pilot said they felt <b>more empathy</b> for hotel workers</p></div>
+      <ul class="clean">
+        <li class="fragment"><span><b>Hilton "Hotel Immersion"</b> (2018 onward): office staff put on a headset and do hotel jobs: room service, front desk, a broken coffee maker, a frustrated guest.</span></li>
+        <li class="fragment"><span><b>VR practice</b> for fire drills, handling complaints, housekeeping standards: mistakes cost nothing.</span></li>
+        <li class="fragment"><span><b>AR guides</b> for maintenance: step-by-step instructions on top of the real boiler. (Back to Boeing, 1992!)</span></li>
+      </ul>
+    </div>
+    <div class="block mt-lg fragment">
+      <div class="block-title">Why VR training works</div>
+      <div class="block-body">You <b>learn by doing</b> in a realistic place, it can be repeated as often as needed, and rare or risky situations are safe.</div>
+    </div>
+  </div>
+  <aside class="notes">~3 min. Hilton built Hotel Immersion with the learning company SweetRush, on Oculus headsets. In the 2018 pilot (about 100 staff), 87% reported more empathy for hotel team members; Hilton later reported 94% in its own write-up, and the training became part of onboarding for new corporate staff. Sources: Institute of Hospitality, Business Insider, HR Dive, Meta for Work.</aside>
+</section>
+
+<section class="slide">
+  <h2>Before you buy headsets: the limits</h2>
+  <div class="content">
+    <div class="cols c4 stretch">
+      <div class="card yellow fragment"><div class="icon-lg"><i data-icon="coin"></i></div><h3>Cost</h3><p>Headsets, 3D content and updates. Good 3D models are expensive to make.</p></div>
+      <div class="card yellow fragment"><div class="icon-lg"><i data-icon="alert"></i></div><h3>Comfort</h3><p>Motion sickness, heavy headsets, older guests or kids may struggle.</p></div>
+      <div class="card yellow fragment"><div class="icon-lg"><i data-icon="health"></i></div><h3>Hygiene</h3><p>Shared headsets touch many faces: clean after each guest.</p></div>
+      <div class="card yellow fragment"><div class="icon-lg"><i data-icon="eye"></i></div><h3>Privacy</h3><p>Cameras always scanning rooms and people. Remember PDPA (Ch 3).</p></div>
+    </div>
+    <div class="block alert mt-lg fragment">
+      <div class="block-title">Rule of thumb</div>
+      <div class="block-body">Start with what guests <b>already have</b> (a phone and a browser), then add headsets only where the experience is worth it.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Motion sickness happens when what your eyes see doesn't match what your inner ear feels. Privacy: AR glasses and headsets scan the room and can record other guests without them knowing; a hotel must tell guests and get consent, as in Chapter 3.</aside>
+</section>
+
+<section class="slide">
+  <h2>Quick check · Part 4</h2>
+  <div class="content">
+    <div class="poll">
+      <div class="question">Siam Breeze has <b>60 rooms</b> and a <span class="em">small budget</span>. What is the best first XR project?</div>
+      <ol class="options" style="max-width:900px">
+        <li><b>A</b>A VR headset in every guest room</li>
+        <li class="correct fragment"><b>B</b>360° tours of rooms and the pool on the hotel website</li>
+        <li><b>C</b>Building a full mixed-reality hotel app for Apple Vision Pro</li>
+        <li><b>D</b>Outside-in tracking cameras in the lobby</li>
+      </ol>
+    </div>
+    <div class="block example mt fragment">
+      <div class="block-title">Recap · Part 4 · and back to the hook</div>
+      <div class="block-body">Hotels use XR <b>before</b> (tours), <b>during</b> (AR help) and <b>behind</b> the stay (VR training). Your vote at the start: A = photos, <b>B = 360° video</b>, <b>C = VR</b>, <b>D = AR</b>. B is the cheapest to start; C and D add wow.</div>
+    </div>
+  </div>
+  <aside class="notes">~2 min. Hands up. B works on every guest's phone and answers the real question "what does it look like?". A is expensive and hard to keep clean; C reaches very few guests; D is a tracking method, not a guest experience. Then reveal the hook vote again and name each option's technology.</aside>
+</section>
+
+<!-- ===================================================== CLOSE -->
+<section class="slide">
+  <h2>Key takeaways</h2>
+  <div class="content">
+    <ol class="steps done">
+      <li class="fragment"><span><b>XR</b> is the umbrella: <b>AR/MR</b> blend digital into the real world, <b>VR</b> replaces it. 360° video is look-only.</span></li>
+      <li class="fragment"><span>A <b>phone</b> does AR with its camera, motion sensors, compass, GPS and display.</span></li>
+      <li class="fragment"><span>AR looks real through <b>placing, scale, occlusion, lighting, context</b>, all powered by <b>tracking</b>.</span></li>
+      <li class="fragment"><span>VR feels real through <b>FOV</b>, <b>6DoF</b> and natural controls; <b>standalone</b> headsets suit most businesses.</span></li>
+      <li class="fragment"><span>In hotels: <b>tours</b> before, <b>AR help</b> during, <b>VR training</b> behind. Start simple, mind cost, comfort, hygiene and privacy.</span></li>
+    </ol>
+  </div>
+  <aside class="notes">~2 min. Tick off each part.</aside>
+</section>
+
+<section class="slide">
+  <h2>References</h2>
+  <div class="content">
+    <ul class="clean small">
+          <li>Coursera: Introduction to AR and ARCore; Intro to AR/VR/MR/XR</li>
+          <li>Marr (2019), Forbes: What is extended reality?; Peddie (2017), <i>Augmented Reality</i></li>
+          <li>UploadVR (2021): Beginner's guide to VR; Intelivita (2021); The APP Solutions</li>
+          <li>Milgram &amp; Kishino (1994): reality–virtuality continuum</li>
+          <li>Marriott News; Engadget (Sept 2015): VRoom Service</li>
+          <li>Institute of Hospitality; Business Insider; HR Dive: Hilton VR training</li>
+          <li>Dezeen (2019): Nike Fit; TechCrunch (2021): Tilt Brush open-sourced</li>
+          <li>Meta, Apple, Samsung product pages: Quest 3, Vision Pro, Galaxy XR, Ray-Ban Display</li>
+        </ul>
+  </div>
+  <aside class="notes">Sources for the cases and material in this chapter. No need to present: this slide is for students who want to read further.</aside>
+</section>
+
+<section class="slide">
+  <h2>Coming up · Chapter 9</h2>
+  <div class="content">
+    <div>
+        <div class="big">Blockchain</div>
+        <p class="lead muted">A shared record nobody can secretly change, and what it could mean for bookings, payments and loyalty points.</p>
+      </div>
+  </div>
+  <aside class="notes">~1 min. Next chapter: blockchain. Remind students where to find the slides and PDF on the course website.</aside>
+</section>
+
+</div>
+<script src="assets/js/icons.js"></script>
+<script src="assets/js/slides.js"></script>
+</body>
+</html>
