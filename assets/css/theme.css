@@ -421,6 +421,9 @@ mark.example { background: var(--navy-soft); }
 table.dt { border-collapse: separate; border-spacing: 0; background: var(--surface); border: 1px solid var(--line);
   border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); font-size: 18px; line-height: 1.3; }
 table.dt.full { width: 100%; }
+table.dt.lg { font-size: 22px; }  /* rubric tables on group-activity slides */
+table.dt.lg th { font-size: 19px; padding: 10px 16px; }
+table.dt.lg td { padding: 11px 16px; }
 table.dt caption { caption-side: top; text-align: left; font-weight: 700; font-size: 18px; padding: 0 0 6px; }
 table.dt caption .icon { color: var(--chula-pink); }
 table.dt th { background: var(--navy-soft); text-align: left; padding: 7px 14px; font-weight: 700; font-size: 16px; }
