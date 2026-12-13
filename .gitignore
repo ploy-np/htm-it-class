@@ -1,1 +1,4 @@
 .DS_Store
+
+# Teacher-only material (answers, test cards): never publish
+teacher/
