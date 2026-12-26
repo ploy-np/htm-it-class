@@ -2,3 +2,6 @@
 
 # Teacher-only material (answers, test cards): never publish
 teacher/
+
+# Private speaker notes: never publish them
+/speaker-notes/
