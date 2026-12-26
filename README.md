@@ -9,6 +9,7 @@ ch02-ai-transformation.html      Chapter 2 slides
 ch03-ethics-cybersecurity.html   Chapter 3 slides
 ch04-databases.html              Chapter 4 slides
 ch06-internet-of-things.html     Chapter 6 slides
+project1.html                    Project 1 brief (app pitch, Ch 1–4)
 chapter-template.html            copy this to start a new chapter
 assets/css/theme.css             the ONE shared theme (colours, layouts, components)
 assets/js/slides.js              slide engine (navigation, steps, footer, dividers)
@@ -37,7 +38,7 @@ To link straight to a slide, add `#12` to the end of the URL.
    - **Slides:** each slide is `<section class="slide">`. A section divider is `<section class="slide divider" data-title="…">`; its roadmap is generated automatically.
    - **Step-by-step reveal:** add `class="fragment"` to an element. Add `data-step="n"` to group elements into the same step.
    - **Building blocks:** `cols`, `card`, `block` (with `alert`, `example` or `info`), `pill`, `node` (with `hero`, `blue`, `green`, `yellow` or `red`), `flow` and `arrow`, `think`, `poll` with `options` (mark the answer `li.correct.fragment`), `timer`, `steps`.
-3. End the chapter with Key takeaways → **Group activity** (3 slides: the task with a prep `timer`, the 7 group scenarios in `cols c4` cards, and the rubric in `table.dt full lg`) → References → Coming up. Groups of 3 present for 10 min (6 + 4 Q&A) in the afternoon. Copy the pattern from any chapter; Ch 7 (Vibe Coding) has no group activity.
+3. End the chapter with Key takeaways → **Group activity** (3 slides: the task and how it runs, the 7 group scenarios in `cols c4` cards, and the rubric in `table.dt full lg`) → References → Coming up. Groups of 3 present for 10 min (6 + 4 Q&A) in the afternoon. Copy the pattern from any chapter; Ch 7 (Vibe Coding) has no group activity.
 4. In `index.html`, change the chapter's card from "coming soon" to the available style, with links to the slides and the PDF.
 5. Run `./make-pdf.sh chNN-short-name` to create the PDF.
 
