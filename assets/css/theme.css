@@ -132,6 +132,7 @@ body.deck { overflow: hidden; background: #2a2b2e; }
 .muted { color: var(--muted); }
 .small { font-size: 19px; }
 .tiny { font-size: 15px; }
+.source { font-size: 16px; color: var(--muted); margin: 18px 0 0; } /* citation line under a case study */
 .pink { color: var(--chula-pink); }
 .center { text-align: center; }
 .mt { margin-top: 22px; } .mt-lg { margin-top: 40px; } .mb { margin-bottom: 22px; }
@@ -154,7 +155,7 @@ ul.clean li::marker { color: var(--chula-pink); }
 .card h3 { margin: 0 0 8px; font-size: 24px; line-height: 1.25; }
 .card p { margin: 0; font-size: 19px; color: var(--muted); line-height: 1.4; }
 .card .icon-lg { font-size: 40px; color: var(--chula-pink); margin-bottom: 10px; }
-.card.pink { background: var(--chula-pink-soft); border-color: transparent; }
+.card.pink { background: var(--chula-pink-soft); border-color: transparent; color: var(--text); }
 .card.blue { background: var(--pastel-blue-soft); border-color: transparent; }
 .card.green { background: var(--pastel-green-soft); border-color: transparent; }
 .card.yellow { background: var(--pastel-yellow-soft); border-color: transparent; }

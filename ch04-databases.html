@@ -85,9 +85,9 @@
         <p>An <b>organised collection of data</b>, stored so that a computer program can find it again later.</p>
         <p class="small" style="margin-top:10px"><i>Like the shelves of a library.</i></p>
       </div>
-      <div class="card hero fragment" data-step="2">
+      <div class="card fragment" data-step="2">
         <div class="icon-lg"><i data-icon="gear"></i></div>
-        <h3>DBMS <span class="small muted">(Database Management System)</span></h3>
+        <h3>DBMS<span class="small muted">(Database Management System)</span></h3>
         <p>The <b>software between people and the database</b>. It stores, finds, protects and shares the data.</p>
         <p class="small" style="margin-top:10px"><i>Like the librarian.</i></p>
       </div>
@@ -98,7 +98,7 @@
         <div class="node green"><span><b>C</b>reate</span><small>a new booking</small></div>
         <div class="node blue"><span><b>R</b>ead</span><small>look up a guest</small></div>
         <div class="node yellow"><span><b>U</b>pdate</span><small>change Yuki's phone</small></div>
-        <div class="node red"><span><b>D</b>elete</span><small>remove a cancelled hold</small></div>
+        <div class="node"><span><b>D</b>elete</span><small>remove a cancelled hold</small></div>
       </div>
     </div>
   </div>
@@ -110,19 +110,19 @@
     <div class="flow stretch" style="gap:16px">
       <div class="card blue fragment" data-step="1">
         <div class="icon-lg"><i data-icon="smartphone"></i></div>
-        <h3>1 · Presentation</h3>
+        <h3>1 · Frontend (UI)</h3>
         <p>What people <b>see and click</b>: the booking website, the front-desk screen, the mobile app.</p>
       </div>
       <div class="arrow fragment" data-step="2"></div>
       <div class="card yellow fragment" data-step="2">
         <div class="icon-lg"><i data-icon="gear"></i></div>
-        <h3>2 · Application</h3>
+        <h3>2 · Backend</h3>
         <p>The <b>business rules</b>: Is room 205 free on 12 Jan? What's the price? Send a confirmation email.</p>
       </div>
       <div class="arrow fragment" data-step="3"></div>
-      <div class="card hero fragment" data-step="3">
+      <div class="card pink fragment" data-step="3">
         <div class="icon-lg"><i data-icon="database"></i></div>
-        <h3>3 · Data</h3>
+        <h3>3 · Database</h3>
         <p>The <b>DBMS + database</b>: safely saves the booking and shares it with every other system.</p>
       </div>
     </div>
@@ -164,6 +164,7 @@
       <div class="block-title">Lesson</div>
       <div class="block-body">A spreadsheet fails <b>quietly</b>. When data is big, shared and important, it belongs in a database.</div>
     </div>
+    <p class="source">Sources: <a href="https://www.gov.uk/government/news/phe-statement-on-delayed-reporting-of-covid-19-cases">Public Health England (Oct 2020)</a> · <a href="https://www.theregister.com/2020/10/05/excel_england_coronavirus_contact_error/">The Register (Oct 2020)</a></p>
   </div>
 </section>
 
@@ -613,7 +614,7 @@
   <h2>References</h2>
   <div class="content">
     <ul class="clean small">
-          <li>UK Government / BBC News: PHE Excel COVID-19 data error (Oct 2020)</li>
+          <li>Public Health England / BBC News / The Register: PHE Excel COVID-19 data error (Oct 2020)</li>
           <li>AWS: What is a relational database?; Oracle: What is a relational database (RDBMS)?</li>
           <li>Airtable: What is a database?; AppDynamics: What is a DBMS?</li>
           <li>Tracsoft; EarthSoft: databases vs spreadsheets</li>

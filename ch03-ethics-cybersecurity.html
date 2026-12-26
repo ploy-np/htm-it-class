@@ -5,6 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ch 3 · Ethics and Cybersecurity · IT for Hotel Management</title>
 <link rel="stylesheet" href="assets/css/theme.css">
+<style>
+  /* attack-method pictures (slides 16-20): boxes placed on a 1136 x 380 canvas, lines drawn in SVG behind them */
+  .pic { position: relative; width: 1136px; height: 380px; margin: 20px 0; }
+  .pic > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .pic > .node, .pic > .at { position: absolute; }
+  .pic .node.blue { border: 2px solid var(--pastel-blue); }
+  .pic .node.red .icon, .pic .bad { color: var(--chula-red); }
+  .pic .bad { font-size: 17px; font-weight: 600; }
+  .pic .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); font-size: 18px; line-height: 1.4; }
+  .pic .panel .bar { background: var(--gray-fill); padding: 10px 18px; font-size: 16px; }
+  .pic .panel .in { padding: 14px 18px; }
+  .pic .panel p { margin: 0; }
+  .pic .field { border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; margin-top: 10px; font-size: 16px; }
+  .pic table { width: 100%; border-collapse: collapse; font-size: 18px; }
+  .pic td, .pic th { text-align: left; padding: 8px 18px; border-bottom: 1px solid var(--line); }
+  .pic path.ok { stroke: var(--navy); stroke-width: 3; fill: none; }
+  .pic path.atk { stroke: var(--chula-red); stroke-width: 3.5; fill: none; }
+  .in-hotel { margin: 0; font-size: 21px; }
+</style>
 </head>
 <body class="deck"
       data-author="Asst Prof Dr Ploy N. Pratanwanich"
@@ -224,7 +243,7 @@
       <div class="card fragment"><div class="icon-lg"><i data-icon="coin"></i></div><h3>Valuable data</h3><p>Names, phones, emails, passports and card numbers: all sell on the dark web.</p></div>
       <div class="card fragment"><div class="icon-lg"><i data-icon="link"></i></div><h3>Connected systems</h3><p>Gift shop, restaurant, bar and front desk on one network. Get into one, reach them all.</p></div>
       <div class="card fragment"><div class="icon-lg"><i data-icon="store"></i></div><h3>Many vendors</h3><p>Payments (POS), bookings, payroll and maintenance companies all have access to hotel systems.</p></div>
-      <div class="card hero fragment"><div class="icon-lg"><i data-icon="users"></i></div><h3>Busy people</h3><p>Many staff, high turnover, little security training, and a culture of <b>helping quickly</b>.</p></div>
+      <div class="card fragment"><div class="icon-lg"><i data-icon="users"></i></div><h3>Busy people</h3><p>Many staff, high turnover, little security training, and a culture of <b>helping quickly</b>.</p></div>
     </div>
   </div>
 </section>
@@ -241,10 +260,11 @@
         <li class="fragment"><span><b>2024:</b> the US FTC orders a 20-year security programme; Marriott also pays <b>$52 M</b> to US states.</span></li>
       </ul>
     </div>
-    <div class="block alert mt-lg fragment">
+    <div class="block alert mt fragment" style="flex:none">
       <div class="block-title">Lessons</div>
       <div class="block-body">Guest data is treasure. When you buy a company, you also <b>inherit its security problems</b>. Encrypt what matters.</div>
     </div>
+    <p class="source">Sources: <a href="https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-finalizes-order-marriott-starwood-requiring-them-implement-robust-data-security-program-address">US FTC (Dec 2024)</a> · <a href="https://ag.ny.gov/press-release/2024/attorney-general-james-announces-52-million-multistate-settlement-marriott-over">New York Attorney General (Oct 2024)</a> · <a href="https://www.edpb.europa.eu/news/national-news/2019/ico-statement-intention-fine-marriott-international-inc-more-ps99-million_en">UK ICO (Jul 2019)</a></p>
   </div>
 </section>
 
@@ -252,13 +272,136 @@
   <h2>Five common attack methods</h2>
   <div class="content">
     <div class="cols c3 stretch" style="gap:18px">
-      <div class="card fragment"><h3><i data-icon="hook" class="pink"></i> Phishing</h3><p>Fake emails, messages or websites trick you into clicking a link or giving away a password.</p></div>
-      <div class="card fragment"><h3><i data-icon="eye" class="pink"></i> Man-in-the-middle</h3><p>The attacker secretly sits between two systems and reads or changes the traffic, e.g. on open Wi-Fi.</p></div>
-      <div class="card fragment"><h3><i data-icon="bug" class="pink"></i> Malware</h3><p>Harmful software: viruses, worms, trojans, spyware. Damages systems or steals data.</p></div>
-      <div class="card fragment"><h3><i data-icon="lock" class="pink"></i> Ransomware</h3><p>Malware that <b>locks (encrypts) your files</b> and demands payment, usually in cryptocurrency, for the key.</p></div>
-      <div class="card fragment"><h3><i data-icon="server" class="pink"></i> Denial of Service (DoS)</h3><p>Floods a website or system with so many requests it can't respond: the booking site goes down.</p></div>
-      <div class="card hero fragment"><h3><i data-icon="users" class="pink"></i> The common thread</h3><p>Most attacks start with <b>a person</b> clicking, opening or trusting something.</p></div>
+      <div class="card"><h3><i data-icon="hook" class="pink"></i> Phishing</h3><p>Fake emails, messages or websites trick you into clicking a link or giving away a password.</p></div>
+      <div class="card"><h3><i data-icon="eye" class="pink"></i> Man-in-the-middle</h3><p>The attacker secretly sits between two systems and reads or changes the traffic, e.g. on open Wi-Fi.</p></div>
+      <div class="card"><h3><i data-icon="bug" class="pink"></i> Malware</h3><p>Harmful software: viruses, worms, trojans, spyware. Damages systems or steals data.</p></div>
+      <div class="card"><h3><i data-icon="lock" class="pink"></i> Ransomware</h3><p>Malware that <b>locks (encrypts) your files</b> and demands payment, usually in cryptocurrency, for the key.</p></div>
+      <div class="card"><h3><i data-icon="server" class="pink"></i> Denial of Service (DoS)</h3><p>Floods a website or system with so many requests it can't respond: the booking site goes down.</p></div>
+      <div class="card hero"><h3><i data-icon="users" class="pink"></i> The common thread</h3><p>Most attacks start with <b>a person</b> clicking, opening or trusting something.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="slide" data-note="n041">
+  <h2>Phishing</h2>
+  <div class="content">
+    <p style="margin:0;font-size:24px">A fake message tricks you into <b>clicking a link</b> or <b>giving away a password</b>.</p>
+    <div class="pic">
+      <svg viewBox="0 0 1136 380" aria-hidden="true"><defs><marker id="m-phishing-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1A2B4C"/></marker><marker id="m-phishing-atk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EA4335"/></marker></defs>
+        <path class="atk fragment" data-step="2" d="M424 190H480" marker-end="url(#m-phishing-atk)"/>
+        <path class="atk fragment" data-step="3" d="M800 190H856" marker-end="url(#m-phishing-atk)"/>
+      </svg>
+      <div class="at panel" style="left:0px;top:0px;width:416px;"><div class="bar"><b>From:</b> Siam Laundry Supply<br>&lt;billing@siam-laundry-pay.example&gt;
+          <div class="bad fragment" data-step="1">↑ Not the supplier's usual address</div></div>
+        <div class="in"><p><b>Invoice overdue: final notice</b></p>
+          <p style="margin-top:8px">Pay within <b>2 hours</b> or tomorrow's linen delivery is cancelled.</p>
+          <div class="bad fragment" data-step="1">↑ Rushes you, so you don't check</div>
+          <p style="margin-top:16px"><span class="pill pink">View invoice →</span></p></div></div>
+      <div class="at panel fragment" data-step="2" style="left:490px;top:40px;width:302px;"><div class="bar"><i data-icon="globe"></i> hotel-mail-login.example</div>
+        <div class="in"><p><b>Sign in to see the invoice</b></p>
+          <div class="field">frontdesk@yourhotel.example</div><div class="field">Password: ••••••••</div>
+          <p style="margin-top:14px"><span class="pill pink">Sign in</span></p>
+          <div class="bad" style="margin-top:8px">A copy of the real page</div></div></div>
+      <div class="node red fragment" data-step="3" style="left:866px;top:95px;width:270px;height:190px"><i data-icon="hook"></i><span>The attacker now has<br>the password</span></div>
+    </div>
+    <p class="in-hotel"><span class="pill pink">In a hotel</span>&ensp;It looks like everyday work: a supplier invoice, a booking request, a guest complaint.</p>
+  </div>
+</section>
+
+<section class="slide" data-note="n042">
+  <h2>Man-in-the-middle</h2>
+  <div class="content">
+    <p style="margin:0;font-size:24px">The attacker <b>secretly sits between two sides</b> and reads or changes what they send.</p>
+    <div class="pic">
+      <svg viewBox="0 0 1136 380" aria-hidden="true"><defs><marker id="m-man-in-the-middle-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1A2B4C"/></marker><marker id="m-man-in-the-middle-atk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EA4335"/></marker></defs>
+        <path class="ok" d="M222 60H902" stroke-dasharray="9 8" marker-end="url(#m-man-in-the-middle-ok)"/>
+        <path class="atk fragment" data-step="2" d="M222 125C330 125 330 215 428 215" marker-end="url(#m-man-in-the-middle-atk)"/>
+        <path class="atk fragment" data-step="2" d="M708 215C806 215 806 125 902 125" marker-end="url(#m-man-in-the-middle-atk)"/>
+      </svg>
+      <div class="at" style="left:362px;top:18px;width:412px;text-align:center;font-size:18px;color:var(--navy)">What the guest sees: a normal connection</div>
+      <div class="node blue" style="left:0px;top:20px;width:212px;height:150px"><i data-icon="smartphone"></i><span>Guest's phone</span></div>
+      <div class="node blue" style="left:912px;top:20px;width:224px;height:150px"><i data-icon="globe"></i><span>Hotel booking website</span></div>
+      <div class="node red fragment" data-step="1" style="left:438px;top:150px;width:260px;height:130px"><i data-icon="wifi"></i><span>Hotel_Free_WiFi<br><small>set up by the attacker</small></span></div>
+      <div class="at fragment" data-step="3" style="left:298px;top:304px;width:540px;box-sizing:border-box;text-align:center;font-size:20px;padding:14px;border-radius:10px;background:var(--chula-red-soft);color:var(--text)"><i data-icon="eye"></i> <b>The attacker reads:</b> name, room 412, password</div>
+    </div>
+    <p class="in-hotel"><span class="pill pink">In a hotel</span>&ensp;A fake Wi-Fi in the lobby, with a name that looks like the real one.</p>
+  </div>
+</section>
+
+<section class="slide" data-note="n043">
+  <h2>Malware</h2>
+  <div class="content">
+    <p style="margin:0;font-size:24px"><b>Harmful software</b> (viruses, worms, trojans, spyware) that damages systems or steals data.</p>
+    <div class="pic">
+      <svg viewBox="0 0 1136 380" aria-hidden="true"><defs><marker id="m-malware-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1A2B4C"/></marker><marker id="m-malware-atk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EA4335"/></marker></defs>
+        <path class="ok" d="M530 190C650 190 650 55 766 55"/>
+        <path class="ok" d="M530 190H766"/>
+        <path class="ok" d="M530 190C650 190 650 325 766 325"/>
+        <path class="atk fragment" data-step="1" d="M196 190H266" marker-end="url(#m-malware-atk)"/>
+        <path class="atk fragment" data-step="2" d="M530 190C650 190 650 55 766 55" marker-end="url(#m-malware-atk)"/>
+        <path class="atk fragment" data-step="3" d="M530 190H766" marker-end="url(#m-malware-atk)"/>
+        <path class="atk fragment" data-step="4" d="M530 190C650 190 650 325 766 325" marker-end="url(#m-malware-atk)"/>
+      </svg>
+      <div class="node red" style="left:0px;top:115px;width:186px;height:150px"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="9" width="10" height="13" rx="2"/><path d="M9 9V3h6v6M11 5.5v1M13 5.5v1"/></svg></span><span>Infected<br>USB stick</span></div>
+      <div class="node blue" style="left:276px;top:115px;width:254px;height:150px"><i data-icon="computer"></i><span>Front-desk PC</span></div>
+      <div class="node red fragment" data-step="1" style="left:276px;top:115px;width:254px;height:150px"><i data-icon="bug"></i><span>Front-desk PC<br><small>infected</small></span></div>
+      <div class="node blue" style="left:776px;top:0px;width:360px;height:110px"><i data-icon="cart"></i><span>Restaurant POS</span></div>
+      <div class="node red fragment" data-step="2" style="left:776px;top:0px;width:360px;height:110px"><i data-icon="bug"></i><span>Restaurant POS<br><small>Card numbers copied</small></span></div>
+      <div class="node blue" style="left:776px;top:135px;width:360px;height:110px"><i data-icon="database"></i><span>Reservations</span></div>
+      <div class="node red fragment" data-step="3" style="left:776px;top:135px;width:360px;height:110px"><i data-icon="bug"></i><span>Reservations<br><small>Guest data stolen</small></span></div>
+      <div class="node blue" style="left:776px;top:270px;width:360px;height:110px"><i data-icon="doc"></i><span>Back office</span></div>
+      <div class="node red fragment" data-step="4" style="left:776px;top:270px;width:360px;height:110px"><i data-icon="bug"></i><span>Back office<br><small>Files damaged</small></span></div>
+    </div>
+    <p class="in-hotel"><span class="pill pink">In a hotel</span>&ensp;A "guest" asks: "Could you print my boarding pass from this USB stick?"</p>
+  </div>
+</section>
+
+<section class="slide" data-note="n044">
+  <h2>Ransomware</h2>
+  <div class="content">
+    <p style="margin:0;font-size:24px">Malware that <b>locks (encrypts) your files</b> and demands money for the key.</p>
+    <div class="pic">
+      <svg viewBox="0 0 1136 380" aria-hidden="true"><defs><marker id="m-ransomware-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1A2B4C"/></marker><marker id="m-ransomware-atk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EA4335"/></marker></defs>
+        <path class="atk fragment" data-step="1" d="M462 125H526" marker-end="url(#m-ransomware-atk)"/>
+      </svg>
+      <div class="at panel" style="left:0px;top:0px;width:450px;"><div class="bar"><b>Reservations</b> · 17:00</div><table><tr><th>Room</th><th>Guest</th><th>Arrives</th></tr><tr><td>412</td><td>Ms Lee</td><td>Today</td></tr><tr><td>415</td><td>Mr Somchai</td><td>Today</td></tr><tr><td>508</td><td>Ms Garcia</td><td>Today</td></tr><tr><td>611</td><td>Mr Tanaka</td><td>Today</td></tr></table></div>
+      <div class="at panel fragment" data-step="1" style="left:536px;top:0px;width:600px;"><div class="bar" style="background:var(--chula-red-soft)"><b>Reservations</b> · 17:05</div><table><tr><th>Room</th><th>Guest</th><th>Arrives</th></tr><tr><td><i data-icon="lock" class="bad"></i></td><td style="font-family:var(--mono);color:var(--muted)">x9#Qz!7f</td><td><i data-icon="lock" class="bad"></i></td></tr><tr><td><i data-icon="lock" class="bad"></i></td><td style="font-family:var(--mono);color:var(--muted)">%kP2@@vL</td><td><i data-icon="lock" class="bad"></i></td></tr><tr><td><i data-icon="lock" class="bad"></i></td><td style="font-family:var(--mono);color:var(--muted)">8&amp;dW$1mR</td><td><i data-icon="lock" class="bad"></i></td></tr><tr><td><i data-icon="lock" class="bad"></i></td><td style="font-family:var(--mono);color:var(--muted)">tY*4^bN0</td><td><i data-icon="lock" class="bad"></i></td></tr></table></div>
+      <div class="at fragment" data-step="2" style="left:536px;top:264px;width:600px;box-sizing:border-box;height:104px;padding:18px 24px;border-radius:10px;background:var(--chula-red);color:#fff"><div style="font-size:23px;font-weight:700"><i data-icon="lock"></i> Your files are locked. Pay 5 Bitcoin.</div><div style="font-size:19px;margin-top:4px">Time left: <b style="font-family:var(--mono)">47:59:12</b></div></div>
+      <div class="at fragment" data-step="3" style="left:0px;top:264px;width:450px;box-sizing:border-box;height:104px;padding:18px 24px;border-radius:10px;background:var(--pastel-yellow-soft);border:1px solid var(--pastel-yellow);font-size:19px;line-height:1.4"><b>At the front desk:</b> no arrivals list, no room numbers, and a queue in the lobby.</div>
+    </div>
+    <p class="in-hotel"><span class="pill pink">In a hotel</span>&ensp;It often strikes at the worst time, such as the night before a full house.</p>
+  </div>
+</section>
+
+<section class="slide" data-note="n045">
+  <h2>Denial of Service (DoS)</h2>
+  <div class="content">
+    <p style="margin:0;font-size:24px">Floods a website or system with <b>so many requests</b> that it can't answer real users.</p>
+    <div class="pic">
+      <svg viewBox="0 0 1136 380" aria-hidden="true"><defs><marker id="m-denial-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1A2B4C"/></marker><marker id="m-denial-atk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#EA4335"/></marker></defs>
+        <path class="ok" d="M172 65C300 65 320 190 428 190" marker-end="url(#m-denial-ok)"/>
+        <path class="ok" d="M172 190C300 190 320 190 428 190" marker-end="url(#m-denial-ok)"/>
+        <path class="ok" d="M172 315C300 315 320 190 428 190" marker-end="url(#m-denial-ok)"/>
+        <path class="atk fragment" data-step="1" d="M850 25C780 25 780 132 716 132" marker-end="url(#m-denial-atk)"/>
+        <path class="atk fragment" data-step="1" d="M850 80C780 80 780 152 716 152" marker-end="url(#m-denial-atk)"/>
+        <path class="atk fragment" data-step="1" d="M850 135C780 135 780 171 716 171" marker-end="url(#m-denial-atk)"/>
+        <path class="atk fragment" data-step="1" d="M850 190C780 190 780 190 716 190" marker-end="url(#m-denial-atk)"/>
+        <path class="atk fragment" data-step="1" d="M850 245C780 245 780 209 716 209" marker-end="url(#m-denial-atk)"/>
+        <path class="atk fragment" data-step="1" d="M850 300C780 300 780 228 716 228" marker-end="url(#m-denial-atk)"/>
+        <path class="atk fragment" data-step="1" d="M850 355C780 355 780 248 716 248" marker-end="url(#m-denial-atk)"/>
+      </svg>
+      <div class="node blue" style="left:0px;top:20px;width:162px;height:90px"><i data-icon="user"></i><span>Guest</span></div>
+      <div class="node blue" style="left:0px;top:145px;width:162px;height:90px"><i data-icon="user"></i><span>Guest</span></div>
+      <div class="node blue" style="left:0px;top:270px;width:162px;height:90px"><i data-icon="user"></i><span>Guest</span></div>
+      <div class="node blue" style="left:438px;top:105px;width:270px;height:170px"><i data-icon="server"></i><span>Booking website</span></div>
+      <div class="at fragment" data-step="1" style="left:862px;top:0;width:274px;height:330px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-size:36px;color:var(--chula-red)"><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="camera"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="computer"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="smartphone"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="sensor"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="computer"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="smartphone"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="sensor"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="camera"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="smartphone"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="sensor"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="camera"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="computer"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="sensor"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="camera"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="computer"></i></span><span style="display:grid;place-items:center;background:var(--chula-red-soft);border-radius:8px"><i data-icon="smartphone"></i></span></div>
+      <div class="at bad fragment" data-step="1" style="left:862px;top:342px;width:274px;text-align:center">Thousands of hacked devices</div>
+      <div class="node red fragment" data-step="2" style="left:438px;top:105px;width:270px;height:170px"><i data-icon="alert"></i><span>Site down<br><small>too many requests</small></span></div>
+      <div class="at fragment" data-step="3" style="left:268px;top:79px;width:38px;height:38px;border-radius:50%;background:var(--chula-red);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700">✕</div>
+      <div class="at fragment" data-step="3" style="left:268px;top:171px;width:38px;height:38px;border-radius:50%;background:var(--chula-red);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700">✕</div>
+      <div class="at fragment" data-step="3" style="left:268px;top:263px;width:38px;height:38px;border-radius:50%;background:var(--chula-red);color:#fff;display:grid;place-items:center;font-size:20px;font-weight:700">✕</div>
+    </div>
+    <p class="in-hotel"><span class="pill pink">In a hotel</span>&ensp;The booking site goes down on the first day of a big sale, so guests book elsewhere.</p>
   </div>
 </section>
 
@@ -298,6 +441,7 @@
       <div class="stat fragment" data-step="5"><div class="num pink" style="font-size:30px">≈ $100 M</div><p class="small" style="margin:0">estimated cost to MGM (company filing), after a phone call of about <b>10 minutes</b>.</p></div>
       <div class="card fragment" data-step="6"><p>A month earlier, <b>Caesars Entertainment</b> was hit the same way and reportedly paid a <b>$15 M</b> ransom.</p></div>
     </div>
+    <p class="source">Sources: <a href="https://www.nbcnews.com/business/business-news/cyberattack-cost-mgm-resorts-100-million-las-vegas-company-says-rcna119138">NBC News: MGM (Oct 2023)</a> · <a href="https://www.techtarget.com/cybersecurity/news/366554695/MGM-faces-100M-loss-from-ransomware-attack">TechTarget: MGM and Caesars (Oct 2023)</a></p>
   </div>
 </section>
 
@@ -342,6 +486,7 @@
         <p class="small" style="margin-top:12px"><b>Answer: B, fake</b>, and C (check first) is the habit that saves you.</p>
       </div>
     </div>
+    <p class="source">Sources: <a href="https://thestar.com.my/tech/tech-news/2024/06/20/bookingcom-sounds-alarm-on-ai-enabled-travel-scams">AFP / The Star (Jun 2024)</a> · <a href="https://www.hospitalitynet.org/news/4126363.html">Microsoft, via Hospitality Net (Mar 2025)</a></p>
   </div>
 </section>
 
@@ -364,6 +509,7 @@
       <div class="block-title">In a hotel</div>
       <div class="block-body">The "general manager" calls the night auditor: "Urgent, transfer the deposit to this new account now." It sounds exactly like her.</div>
     </div>
+    <p class="source">Sources: <a href="https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/">Fortune: Arup (May 2024)</a> · <a href="https://www.dezeen.com/2024/05/17/arup-victim-deepfake-video-scam/">Dezeen: Arup (May 2024)</a> · <a href="https://nationthailand.com/news/general/40045195">The Nation: PM voice scam (Jan 2025)</a></p>
   </div>
 </section>
 
@@ -383,6 +529,7 @@
       <div class="block-title">Key idea</div>
       <div class="block-body">AI makes attacks <b>faster and cheaper</b>, and defenders use the same AI to detect them.</div>
     </div>
+    <p class="source">Source: <a href="https://www.anthropic.com/news/disrupting-AI-espionage">Anthropic (Nov 2025)</a></p>
   </div>
 </section>
 
@@ -597,6 +744,7 @@
         <p class="small" style="margin-top:12px">More fines followed in 2025.</p>
       </div>
     </div>
+    <p class="source">Sources: <a href="https://privacymatters.dlapiper.com/2024/08/thailand-first-pdpa-enforcement-in-thailand-a-landmark-case/">DLA Piper (Aug 2024)</a> · <a href="https://pwc.com/th/en/pwc-tax-insights/2024/legal/eng/2024-pwc-legal-insight-01.pdf">PwC Thailand (2024)</a></p>
   </div>
 </section>
 
@@ -617,7 +765,7 @@
 <section class="slide" data-note="n036">
   <h2>Group activity · Case-study presentations</h2>
   <div class="content">
-    <p class="lead" style="margin:0 0 18px">Research a <b>real case</b> and present it as a lesson for hotels.</p>
+    <p class="lead" style="margin:0 0 18px"><b>Choose a real case</b> from hotels or travel, and present it as a lesson for hotels.</p>
     <div class="cols wide-left" style="align-items:start">
       <ol class="steps">
         <li><span><b>What happened</b>: who, when, how it started</span></li>
@@ -637,18 +785,14 @@
 </section>
 
 <section class="slide" data-note="n037">
-  <h2>Your case</h2>
+  <h2>Choose your case</h2>
   <div class="content">
-    <div class="cols c4 stretch" style="gap:14px">
-      <div class="card"><span class="pill pink">1</span><h3 style="margin-top:8px"><i data-icon="call" class="pink"></i> Caesars, 2023</h3><p>A call to an IT help desk; loyalty database stolen; ransom reportedly ~US$15&nbsp;M</p></div>
-      <div class="card"><span class="pill pink">2</span><h3 style="margin-top:8px"><i data-icon="database" class="pink"></i> Huazhu Hotels, 2018</h3><p>Data on ~130&nbsp;M guests reportedly offered for sale online</p></div>
-      <div class="card"><span class="pill pink">3</span><h3 style="margin-top:8px"><i data-icon="server" class="pink"></i> IHG (Holiday Inn), 2022</h3><p>Booking websites and app down for days</p></div>
-      <div class="card"><span class="pill pink">4</span><h3 style="margin-top:8px"><i data-icon="lock" class="pink"></i> Omni Hotels, 2024</h3><p>Ransomware: room keys, tills and bookings offline for over a week</p></div>
-      <div class="card"><span class="pill pink">5</span><h3 style="margin-top:8px"><i data-icon="key" class="pink"></i> Marriott, 2020</h3><p>Two staff logins misused; up to 5.2&nbsp;M guests' details</p></div>
-      <div class="card"><span class="pill pink">6</span><h3 style="margin-top:8px"><i data-icon="scale" class="pink"></i> Booking.com, 2021</h3><p>€475,000 fine for reporting a breach too late</p></div>
-      <div class="card"><span class="pill pink">7</span><h3 style="margin-top:8px"><i data-icon="eye" class="pink"></i> Cambridge Analytica, 2018</h3><p>A quiz app harvested up to 87&nbsp;M Facebook users' data</p></div>
-      <div class="card blue"><h3><i data-icon="users"></i> Which one is yours?</h3></div>
-    </div>
+    <ol class="steps">
+      <li><span><b>Hotels or travel</b>: a hotel, airline, booking site or restaurant</span></li>
+      <li><span><b>Real</b>, with <b>2 reliable sources</b></span></li>
+      <li><span><b>Not</b> a case from today's lecture</span></li>
+      <li><span><b>One group per case</b>: tell me yours first. First come, first served.</span></li>
+    </ol>
   </div>
 </section>
 
@@ -673,14 +817,14 @@
   <h2>References</h2>
   <div class="content">
     <ul class="clean small">
-          <li>US FTC: Marriott/Starwood order (Dec 2024)</li>
-          <li>MGM Resorts SEC filing (Oct 2023); Wall Street Journal on Caesars</li>
+          <li>Marriott/Starwood: US FTC final order (Dec 2024); New York Attorney General (Oct 2024); UK ICO (Jul 2019)</li>
+          <li>MGM Resorts SEC filing, NBC News, TechTarget (Oct 2023); Wall Street Journal on Caesars</li>
           <li>Microsoft Threat Intelligence: Booking.com-impersonation phishing (Mar 2025)</li>
           <li>AFP interview with Booking.com's CISO (Jun 2024)</li>
-          <li>SCMP / Fortune: Arup deepfake (2024)</li>
+          <li>SCMP / Fortune / Dezeen: Arup deepfake (2024)</li>
           <li>The Nation / Bangkok Post: PM voice-clone scam (Jan 2025)</li>
           <li>Anthropic: "Disrupting the first reported AI-orchestrated cyber espionage campaign" (Nov 2025)</li>
-          <li>PDPC / PwC Thailand: first PDPA administrative fine (Aug 2024)</li>
+          <li>PDPC / DLA Piper / PwC Thailand: first PDPA administrative fine (Aug 2024)</li>
           <li>Vallor, <i>An Introduction to Cybersecurity Ethics</i>; Mercan et al. (2020), IoT in hospitality</li>
         </ul>
   </div>
