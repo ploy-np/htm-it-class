@@ -571,7 +571,67 @@
         <div class="block-title"><i data-icon="users"></i> How it runs</div>
         <div class="block-body">
           <p style="margin:0 0 10px">Show your tables · 6 min + 4 min Q&amp;A</p>
-          <p style="margin:0">The class tries to <b>break it</b>: what can't you store?</p>
+          <p style="margin:0">The class asks: <b>"Where would you store…?"</b></p>
+          <p class="small" style="margin:4px 0 0">a new phone number · a cancellation · a special request</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-note="n034">
+  <h2>Example · Bike rental</h2>
+  <div class="content">
+    <div class="cols stretch" style="gap:28px;align-items:start">
+      <table class="dt fragment" data-step="1">
+        <caption><i data-icon="users"></i> Guests</caption>
+        <tr><th class="pk">guest_id</th><th>name</th><th>phone</th></tr>
+        <tr><td class="pk">G001</td><td>Somchai Jaidee</td><td>081 234 5678</td></tr>
+        <tr><td class="pk">G002</td><td>Yuki Tanaka</td><td>+81 90 1234 5678</td></tr>
+      </table>
+      <table class="dt fragment" data-step="1">
+        <caption><i data-icon="key"></i> Bikes</caption>
+        <tr><th class="pk">bike_id</th><th>type</th><th>price per day (฿)</th></tr>
+        <tr><td class="pk">K01</td><td>City</td><td>200</td></tr>
+        <tr><td class="pk">K02</td><td>Electric</td><td>450</td></tr>
+      </table>
+    </div>
+    <div class="cols mt" style="gap:28px;align-items:start">
+      <table class="dt fragment" data-step="2">
+        <caption><i data-icon="calendar"></i> Rentals <span class="small muted">· links the other two</span></caption>
+        <tr><th class="pk">rental_id</th><th class="fk">guest_id</th><th class="fk">bike_id</th><th>date</th></tr>
+        <tr><td class="pk">R01</td><td class="fk">G002</td><td class="fk">K02</td><td>12 Jan</td></tr>
+        <tr><td class="pk">R02</td><td class="fk">G001</td><td class="fk">K01</td><td>14 Jan</td></tr>
+        <tr><td class="pk">R03</td><td class="fk">G002</td><td class="fk">K01</td><td>15 Jan</td></tr>
+      </table>
+      <div>
+        <p class="small fragment" data-step="3" style="margin:0"><span class="pill green">One question</span> Who rented bike K02 on 12 Jan?<br>Rentals says <b>G002</b>. Guests says G002 is <b>Yuki Tanaka</b>.</p>
+        <p class="small fragment" data-step="4" style="margin:14px 0 0"><span class="pill pink">Personal data</span> <b>name</b> and <b>phone</b>. Only staff who need them should see them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-note="n035">
+  <h2>Example · The class asks</h2>
+  <div class="content">
+    <div class="cols" style="gap:36px;align-items:start">
+      <div class="chat">
+        <div class="bubble user fragment" data-step="1"><div class="who"><i data-icon="question"></i> CLASS</div>Where would you store <b>a new phone number</b>?</div>
+        <div class="bubble ai fragment" data-step="2"><div class="who"><i data-icon="users"></i> GROUP</div>In <b>Guests</b>, in the phone column. We change it once.</div>
+        <div class="bubble user fragment" data-step="3"><div class="who"><i data-icon="question"></i> CLASS</div>Where would you store <b>a cancellation</b>?</div>
+        <div class="bubble ai fragment" data-step="4"><div class="who"><i data-icon="users"></i> GROUP</div>We have no place for it yet. We'd add a <b>status</b> column to Rentals.</div>
+      </div>
+      <div class="fragment" data-step="5">
+        <table class="dt full">
+          <caption><i data-icon="calendar"></i> Rentals <span class="small muted">· improved</span></caption>
+          <tr><th class="pk">rental_id</th><th class="fk">guest_id</th><th class="fk">bike_id</th><th>date</th><th style="background:var(--pastel-green)">status</th></tr>
+          <tr><td class="pk">R01</td><td class="fk">G002</td><td class="fk">K02</td><td>12 Jan</td><td style="background:var(--pastel-green-soft)">Booked</td></tr>
+          <tr><td class="pk">R02</td><td class="fk">G001</td><td class="fk">K01</td><td>14 Jan</td><td style="background:var(--pastel-green-soft)"><b>Cancelled</b></td></tr>
+          <tr><td class="pk">R03</td><td class="fk">G002</td><td class="fk">K01</td><td>15 Jan</td><td style="background:var(--pastel-green-soft)">Booked</td></tr>
+        </table>
+        <div class="block example mt">
+          <div class="block-body"><b>"We'd add a column" is a good answer.</b> No design is perfect the first time.</div>
         </div>
       </div>
     </div>
