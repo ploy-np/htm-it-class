@@ -10,6 +10,7 @@ ch03-ethics-cybersecurity.html   Chapter 3 slides
 ch04-databases.html              Chapter 4 slides
 ch06-internet-of-things.html     Chapter 6 slides
 project1.html                    Project 1 brief (app pitch, Ch 1–4)
+project1-demo.html               Project 1 live demo slides (build a first page with AI)
 chapter-template.html            copy this to start a new chapter
 assets/css/theme.css             the ONE shared theme (colours, layouts, components)
 assets/js/slides.js              slide engine (navigation, steps, footer, dividers)
